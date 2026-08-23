@@ -1,0 +1,246 @@
+{
+  "info": [
+    {
+      "t": "Io n-am putere noaptea. Am gura ziua. Și gura zice {n1}.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "lie": [
+    {
+      "t": "Am visat că {n1} e vinovat. Visul meu e politică publică acum.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "filler": [
+    {
+      "t": "Io zic {n1}. De ce? {inj}, așa simt io, mă mănâncă-n ceafă.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Băi da' {n1} și {n2} se apără unul pe altul. Ori îs frați, ori îs Cartel.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Chitarist de acompaniament, adică prost de serviciu. Da' și prostu' vede că {n1} e strâmb.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu știu note, știu fețe. Fața lu' {n1} e o notă falsă.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Mie îmi place să dau vina. Azi dau pe {n1}. Mâine vedem.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Dacă toți tăcem, câștigă ăia. Deci io țip: {n1}!",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Am trei corzi și zero informații. Corzile zic {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{n1} m-a privit urât la bufet. Asta e probe, în sat la noi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Votez cu stomacu'. Stomacu' zice {n1} e greu de digerat.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu sunt mixer, sunt chitară. Chitara arată spre {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Păi {n1} a râs când a căzut omul. Cine râde la înmormântare e de-al lor.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{n2} e prea palid, {n1} e prea vesel. Veselul pică azi.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io unul mă satur de diplomație. {n1} afară, cântăm mai departe.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Acompaniez orice, mai puțin minciuna lu' {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Trei corzi, zero puteri, o gură. Ajunge pentru {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io zic {n1} că așa simt, {inj}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu știu note, știu fețe. {n1} e fals.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Acompaniez, nu omor. {n1} invers.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Stomacu' zice {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Dacă tăcem, câștigă ăia. Deci {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Chitară, nu mixer. Degetu' tot arată."
+    },
+    {
+      "t": "Visul meu e politică: {n1} e vinovat.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Trei corzi, zero puteri, o gură. Ajunge pentru {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io zic {n1} că așa simt, {inj}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu știu note, știu fețe. {n1} e fals.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Acompaniez, nu omor. {n1} invers.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Stomacu' zice {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Dacă tăcem, câștigă ăia. Deci {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Chitară, nu mixer. Degetu' tot arată."
+    },
+    {
+      "t": "Visul meu e politică: {n1} e vinovat.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Trei corzi, zero puteri, o gură. Ajunge pentru {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io zic {n1} că așa simt, {inj}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu știu note, știu fețe. {n1} e fals.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Acompaniez, nu omor. {n1} invers.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Stomacu' zice {n1}.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "apara": [
+    {
+      "t": "{acuzator} dă în chitarist. Classic. Ăla care n-are putere e țapul.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io n-am omorât pe nimeni, n-am cum, dorm ca un bou. {acuzator} minte.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Dacă mă scoateți, pierdeți un vot cinstit. Felicitări, {acuzator}.",
+      "need": [
+        "acuzator"
+      ]
+    }
+  ]
+}

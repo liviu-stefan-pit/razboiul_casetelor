@@ -1,0 +1,169 @@
+{
+  "info": [
+    {
+      "t": "Azi-noapte am stat la taclale cu {tinta}. N-a mai făcut el treabă, garantez.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "L-am blocat pe {tinta}. Dacă a murit cineva, nu e din cauza lu' ăla. Sau ba, dacă ăla e nevinovat.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta} a fost cu mine toată noaptea. Nu-mi mulțumiți, mi-a fost și mie silă.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Grupista raportează: {tinta} n-a putut să iasă din cabină. Am vorbit de fuste și de crime.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Am închis ușa pe {tinta}. Dacă ăla e Cartel, am făcut bine. Dacă nu, iertați-mă.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{inj}, {tinta} a fost roleblock, cum zic ăștia deștepți. Adică n-a putut omorî pe nimeni.",
+      "need": [
+        "tinta"
+      ]
+    }
+  ],
+  "lie": [
+    {
+      "t": "Am vorbit cu cineva. Nu zic cu cine. A tăcut frumos, ca un miel."
+    },
+    {
+      "t": "Zic că l-am blocat pe {n1}. Poate l-am blocat, poate am visat. Eram obosită.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "N-am blocat pe nimeni important. Sau am blocat exact pe cine trebuia. Haha."
+    }
+  ],
+  "filler": [
+    {
+      "t": "Nu vă uitați așa, io doar vorbesc. Noaptea vorbesc mai tare."
+    },
+    {
+      "t": "Dacă mă țineți în viață, țin și io pe cineva în loc. Asta e târgul."
+    },
+    {
+      "t": "Am voce, am picioare, am o listă. Nu e lista voastră."
+    },
+    {
+      "t": "Cineva m-a făcut agasantă. Mulțumesc, e jobul meu."
+    },
+    {
+      "t": "În Ardeal la noi se stă la masă până cade ăla. Aici se stă în cabină."
+    },
+    {
+      "t": "Vorbesc noaptea ca să tacă alții. E un serviciu public."
+    },
+    {
+      "t": "Dacă vă e frică de gura mea, gândiți-vă la gura Cartelului."
+    },
+    {
+      "t": "Am blocat, am vorbit, am venit cu raport. Voi ce-ați făcut?"
+    },
+    {
+      "t": "Nu omor, enervez. E o meserie."
+    },
+    {
+      "t": "{n1} a tăcut când am tăcut io. Semn.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Dacă plec, nimeni nu mai ține ușa pe Cartel."
+    },
+    {
+      "t": "Am voce, am picioare, am o listă."
+    },
+    {
+      "t": "În cabină se află adevăru'. Ori plictiseala. Ori amândouă."
+    },
+    {
+      "t": "Vorbesc noaptea ca să tacă alții. E un serviciu public."
+    },
+    {
+      "t": "Dacă vă e frică de gura mea, gândiți-vă la gura Cartelului."
+    },
+    {
+      "t": "Am blocat, am vorbit, am venit cu raport. Voi ce-ați făcut?"
+    },
+    {
+      "t": "Nu omor, enervez. E o meserie."
+    },
+    {
+      "t": "{n1} a tăcut când am tăcut io. Semn.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Dacă plec, nimeni nu mai ține ușa pe Cartel."
+    },
+    {
+      "t": "Am voce, am picioare, am o listă."
+    },
+    {
+      "t": "În cabină se află adevăru'. Ori plictiseala. Ori amândouă."
+    },
+    {
+      "t": "Vorbesc noaptea ca să tacă alții. E un serviciu public."
+    },
+    {
+      "t": "Dacă vă e frică de gura mea, gândiți-vă la gura Cartelului."
+    },
+    {
+      "t": "Am blocat, am vorbit, am venit cu raport. Voi ce-ați făcut?"
+    },
+    {
+      "t": "Nu omor, enervez. E o meserie."
+    },
+    {
+      "t": "{n1} a tăcut când am tăcut io. Semn.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Dacă plec, nimeni nu mai ține ușa pe Cartel."
+    },
+    {
+      "t": "Am voce, am picioare, am o listă."
+    }
+  ],
+  "apara": [
+    {
+      "t": "{acuzator}, tu mă acuzi pe mine că vorbesc? Păi asta fac, {inj}.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Dacă plec io, nimeni nu mai ține Cartelu' pe loc. Bravo, {acuzator}, strategie de geniu.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io nu omor, io enervez. {acuzator} n-a înțeles diferența.",
+      "need": [
+        "acuzator"
+      ]
+    }
+  ]
+}

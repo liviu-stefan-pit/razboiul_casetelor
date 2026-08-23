@@ -125,6 +125,33 @@ describe('buildPlayerView / buildTvView', () => {
     assert.equal(theirs.privateResults.length, 0);
   });
 
+  it('does not leak memory, persona, beliefs or botMemory', () => {
+    const state = deckState({ phase: 'day', dayNumber: 1 });
+    state.botMemory = { mentions: {}, accusations: {}, claims: [], recentIntents: [] };
+    for (const p of state.players) {
+      p.memory = { lastNight: null, knowledge: {}, beliefs: { x: { heat: 1 } } };
+      p.persona = { archetype: 'hothead', talkativeness: 1 };
+    }
+    const town = state.players.find((p) => p.faction === 'brigada');
+    const view = buildPlayerView(state, town.id);
+    const tv = buildTvView(state, { joinUrl: 'http://x', qrDataUrl: '', ip: 'x', port: 3000 });
+    const blob = JSON.stringify({ view, tv });
+    assert.equal(blob.includes('botMemory'), false);
+    assert.equal(Object.prototype.hasOwnProperty.call(view, 'botMemory'), false);
+    assert.equal(Object.prototype.hasOwnProperty.call(view.you, 'memory'), false);
+    assert.equal(Object.prototype.hasOwnProperty.call(view.you, 'persona'), false);
+    assert.equal(Object.prototype.hasOwnProperty.call(view.you, 'beliefs'), false);
+    for (const p of view.players) {
+      assert.equal(p.memory, undefined);
+      assert.equal(p.persona, undefined);
+      assert.equal(p.beliefs, undefined);
+    }
+    for (const p of tv.players) {
+      assert.equal(p.memory, undefined);
+      assert.equal(p.persona, undefined);
+    }
+  });
+
   it('la gameover toată lumea vede rolurile', () => {
     const state = deckState({ phase: 'gameover', dayNumber: 4 });
     state.winners = ['brigada'];

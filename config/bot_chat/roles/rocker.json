@@ -1,0 +1,169 @@
+{
+  "info": [
+    {
+      "t": "Azi-noapte am ținut scutu' pe {tinta}. Și a ținut, {inj}. Cineva a vrut să-l stingă.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Rockerul raportează: {tinta} trebuia să moară și n-a murit. Mulțumiți pletelor.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "L-am acoperit pe {tinta}. Atacu' a venit și s-a spart de mine. Asta e informație, nu laudă.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta} e viu din cauza mea. Gândiți-vă cine voia să nu fie.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Scutul a mers. {tinta} a scăpat. Cartelu' s-a enervat, simt io mirosu' de lanț.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Am salvat pe {tinta} azi-noapte. Dacă-l mai acuzați, mă oftic și-l las data viitoare.",
+      "need": [
+        "tinta"
+      ]
+    }
+  ],
+  "lie": [
+    {
+      "t": "Am stat pe {n1} și n-a pățit nimic. Ori n-au atacat acolo, ori sunt zeu.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Zic că am salvat pe cineva. Nu zic pe cine. Vă place misterul, nu?"
+    },
+    {
+      "t": "Pletele mele au oprit un cuțit. Sau o chitară. Nu mai știu, eram beat."
+    }
+  ],
+  "filler": [
+    {
+      "t": "Nu mă pot spăla două zile la rând, nu mă pot proteja două nopți pe mine. Regulament de rocker."
+    },
+    {
+      "t": "Cineva vrea sânge. Io vreau țuică și un om viu dimineața."
+    },
+    {
+      "t": "Dacă mă blochează Grupista, muriți ca proștii. Țineți-o minte."
+    },
+    {
+      "t": "Am bătături, am plete, am o treabă. Nu mă întrebați de partitură."
+    },
+    {
+      "t": "No, în vestiar miroase a spirt și a frică. Frica nu e a mea."
+    },
+    {
+      "t": "Pletele astea țin și de vânt, și de cuțit, când trebuie."
+    },
+    {
+      "t": "Nu mă spăl, nu mint. E un pachet."
+    },
+    {
+      "t": "Scutul e o ușă. Ușa a ținut. Restu' e discuție."
+    },
+    {
+      "t": "Cineva vrea sânge. Io vreau un om viu."
+    },
+    {
+      "t": "{n1} e ușor de acuzat. Greu e să-l ții în viață.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu mă pot spăla două zile, nu mă pot proteja două nopți pe mine."
+    },
+    {
+      "t": "Dacă mă blochează Grupista, muriți ca proștii."
+    },
+    {
+      "t": "Plete, scut, țuică. Alegeți ce credeți."
+    },
+    {
+      "t": "Pletele astea țin și de vânt, și de cuțit, când trebuie."
+    },
+    {
+      "t": "Nu mă spăl, nu mint. E un pachet."
+    },
+    {
+      "t": "Scutul e o ușă. Ușa a ținut. Restu' e discuție."
+    },
+    {
+      "t": "Cineva vrea sânge. Io vreau un om viu."
+    },
+    {
+      "t": "{n1} e ușor de acuzat. Greu e să-l ții în viață.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu mă pot spăla două zile, nu mă pot proteja două nopți pe mine."
+    },
+    {
+      "t": "Dacă mă blochează Grupista, muriți ca proștii."
+    },
+    {
+      "t": "Plete, scut, țuică. Alegeți ce credeți."
+    },
+    {
+      "t": "Pletele astea țin și de vânt, și de cuțit, când trebuie."
+    },
+    {
+      "t": "Nu mă spăl, nu mint. E un pachet."
+    },
+    {
+      "t": "Scutul e o ușă. Ușa a ținut. Restu' e discuție."
+    },
+    {
+      "t": "Cineva vrea sânge. Io vreau un om viu."
+    },
+    {
+      "t": "{n1} e ușor de acuzat. Greu e să-l ții în viață.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu mă pot spăla două zile, nu mă pot proteja două nopți pe mine."
+    }
+  ],
+  "apara": [
+    {
+      "t": "{acuzator} dă în mine, doctoru'. Vrea să moară lumea, ași e?",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Mă votați pe mine, rockeru'? Atunci noaptea viitoare vă pup. Fără scut.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io salvez oameni, {acuzator} îi vânează cu gura. Alegeți.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Dacă pic eu, nu mai are cine să țină ușa. Gândiți, {inj}."
+    }
+  ]
+}

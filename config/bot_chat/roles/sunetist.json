@@ -1,0 +1,204 @@
+{
+  "info": [
+    {
+      "t": "{inj}, l-am pipăit pe {tinta} azi-noapte și iese {rezultat}. Nu-mi bag io picioarele degeaba.",
+      "need": [
+        "tinta",
+        "rezultat"
+      ]
+    },
+    {
+      "t": "Fraților, io va zic sincer: {tinta} e {rezultat}. Mixerul nu minte, oamenii mint.",
+      "need": [
+        "tinta",
+        "rezultat"
+      ]
+    },
+    {
+      "t": "Am ascultat banda lu' {tinta}. Verdict: {rezultat}. Cine zice altfel n-are urechi.",
+      "need": [
+        "tinta",
+        "rezultat"
+      ]
+    },
+    {
+      "t": "Sunetistul raportează: {tinta} → {rezultat}. Scrieți-vă, că io nu repet.",
+      "need": [
+        "tinta",
+        "rezultat"
+      ]
+    },
+    {
+      "t": "Noaptea trecută am fost la {tinta}. {rezultat}, ași. Acum faceți ce vreți.",
+      "need": [
+        "tinta",
+        "rezultat"
+      ]
+    },
+    {
+      "t": "{tinta} la mixer sună {rezultat}. Dacă-l votați degeaba, nu mă mai ascultați a doua oară.",
+      "need": [
+        "tinta",
+        "rezultat"
+      ]
+    },
+    {
+      "t": "Io sunt ăla de la cabluri. {tinta} e {rezultat}, restu' e zgomot.",
+      "need": [
+        "tinta",
+        "rezultat"
+      ]
+    },
+    {
+      "t": "Am pus caseta lu' {tinta} pe treaptă. Iese {rezultat}. Gata expertiza.",
+      "need": [
+        "tinta",
+        "rezultat"
+      ]
+    }
+  ],
+  "lie": [
+    {
+      "t": "Am verificat io pe {n1}. Pare cinstit, prea cinstit. Da' nu zic mai mult.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Mixerul a fost beat. Zice că {n1} e suspect. Poate e, poate am legat greșit cablu'.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Între noi: {n1} mi-a ieșit playback. Nu jur, da' a ieșit.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "N-am auzit bine, da' {n1} nu sună a om de-al nostru.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Zic și io o prostie: {n1} e curat. Sau nu. Am uitat să dau pe play.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "filler": [
+    {
+      "t": "Cablurile astea hârâie. Ca și mincinoșii din sală."
+    },
+    {
+      "t": "Nu strigați în microfon, că io sunt surd, nu prost."
+    },
+    {
+      "t": "Dacă mai trage cineva de jack, îi tai diurna."
+    },
+    {
+      "t": "Io stau la mixer și vă aud pe toți. Unii cântă, unii mint."
+    },
+    {
+      "t": "Mixerul hârâie, oamenii mint, io stau la mijloc."
+    },
+    {
+      "t": "Dacă nu mă credeți azi, nu mă mai întrebați mâine."
+    },
+    {
+      "t": "Cablu' nu minte. {n1} da.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Am urechi, n-am răbdare. {n1} e zgomot.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Raport scurt: sala e plină, adevăru' e rar."
+    },
+    {
+      "t": "Nu strigați, că-mi cad jack-urile și răbdarea."
+    },
+    {
+      "t": "Io am auzit noaptea. Voi ați visat."
+    },
+    {
+      "t": "Dacă pic eu, rămâneți surzi. Gândiți."
+    },
+    {
+      "t": "Mixerul hârâie, oamenii mint, io stau la mijloc."
+    },
+    {
+      "t": "Dacă nu mă credeți azi, nu mă mai întrebați mâine."
+    },
+    {
+      "t": "Cablu' nu minte. {n1} da.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Am urechi, n-am răbdare. {n1} e zgomot.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Raport scurt: sala e plină, adevăru' e rar."
+    },
+    {
+      "t": "Nu strigați, că-mi cad jack-urile și răbdarea."
+    },
+    {
+      "t": "Io am auzit noaptea. Voi ați visat."
+    },
+    {
+      "t": "Dacă pic eu, rămâneți surzi. Gândiți."
+    },
+    {
+      "t": "Mixerul hârâie, oamenii mint, io stau la mijloc."
+    },
+    {
+      "t": "Dacă nu mă credeți azi, nu mă mai întrebați mâine."
+    },
+    {
+      "t": "Cablu' nu minte. {n1} da.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Am urechi, n-am răbdare. {n1} e zgomot.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "apara": [
+    {
+      "t": "{acuzator}, tu pe mine mă bagi la zgomot? Io sunt urechea festivalului, nu Cartelu'.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Mă acuzați pe mine, sunetistu'? Atunci cine vă mai spune cine e {rezultat}? Gândiți.",
+      "need": [
+        "rezultat"
+      ]
+    },
+    {
+      "t": "Dacă mă dați afară, rămâneți orbi și surzi. Bravo, {acuzator}.",
+      "need": [
+        "acuzator"
+      ]
+    }
+  ]
+}

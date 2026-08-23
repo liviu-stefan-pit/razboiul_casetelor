@@ -58,6 +58,10 @@ function formatLookout(targetName, visitorNames) {
   return `Cabina lui ${targetName} a fost vizitată de: ${visitorNames.join(', ')}.`;
 }
 
+function formatProtectSuccess(targetName) {
+  return `Azi-noapte scutul a ținut. ${targetName} a scăpat de atac.`;
+}
+
 function formatNightFall() {
   return 'S-a tăiat curentul la Casa de Cultură. Se aude doar fâșâitul benzii.';
 }
@@ -98,6 +102,7 @@ module.exports = {
   formatInvestigate,
   formatDetect,
   formatLookout,
+  formatProtectSuccess,
   formatNightFall,
   formatMorning,
   formatWin,

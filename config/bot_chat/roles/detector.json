@@ -1,0 +1,181 @@
+{
+  "info": [
+    {
+      "t": "L-am mirosit pe {tinta}: {rezultat}. Detectoru' nu e de geantă, e de nebuni.",
+      "need": [
+        "tinta",
+        "rezultat"
+      ]
+    },
+    {
+      "t": "{tinta} iese {rezultat}. Dacă e de la Melody, nu e neapărat Cartel, e mai rău.",
+      "need": [
+        "tinta",
+        "rezultat"
+      ]
+    },
+    {
+      "t": "Raport: {tinta} → {rezultat}. Debusolații cântă singuri și omoară singuri.",
+      "need": [
+        "tinta",
+        "rezultat"
+      ]
+    },
+    {
+      "t": "Am pus detectoru' pe {tinta}. {rezultat}. Scrieți, nu uitați.",
+      "need": [
+        "tinta",
+        "rezultat"
+      ]
+    },
+    {
+      "t": "{inj}, {tinta} are aer de {rezultat}. Nu e glumă de bufet.",
+      "need": [
+        "tinta",
+        "rezultat"
+      ]
+    },
+    {
+      "t": "Nu e mafia, e altceva: {tinta} e {rezultat}. Nu confundați, băi proștilor.",
+      "need": [
+        "tinta",
+        "rezultat"
+      ]
+    }
+  ],
+  "lie": [
+    {
+      "t": "Zic că {n1} e de la Melody. Sau îmi e foame și îl confund cu salamu'.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{n1} mi-a ieșit cuminte. Prea cuminte. Detectoru' a clipit, da' n-a țipat.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "N-am înțeles aparatu'. {n1} e... ceva. Nu Cartel, nu om. Ceva.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "filler": [
+    {
+      "t": "Eu nu găsesc mafia. Eu găsesc nebuni. E o diferență, învățați-o."
+    },
+    {
+      "t": "Afonu', pirotehnistu', solistu' — ăștia îs prada mea, nu bisnițarii."
+    },
+    {
+      "t": "Dacă mă ascultați, nu votați aiurea. Dacă nu, vă meritați focul."
+    },
+    {
+      "t": "Aparatul ăsta hârâie când e debusolat lângă mine. Acum hârâie? Ascultați."
+    },
+    {
+      "t": "Melody e aproape. Simt neon și rom prost."
+    },
+    {
+      "t": "Bip pentru nebuni, nu pentru bisnițari. Învățați aparatul."
+    },
+    {
+      "t": "Melody e aproape, salonu' e plin, io arăt cu degetul."
+    },
+    {
+      "t": "Dacă zic cuminte, e cuminte. Dacă zic debusolat, fugiți."
+    },
+    {
+      "t": "Nu găsesc mafia. Găsesc nebuni."
+    },
+    {
+      "t": "{n1} e zgomot. Aparatul tace ori țipă, nu e poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Afon, pirotehnist, solist — prada mea."
+    },
+    {
+      "t": "Dacă mă scoateți, confundați nebunu' cu mafiotu'."
+    },
+    {
+      "t": "Bip. Ați auzit? Atunci ascultați."
+    },
+    {
+      "t": "Bip pentru nebuni, nu pentru bisnițari. Învățați aparatul."
+    },
+    {
+      "t": "Melody e aproape, salonu' e plin, io arăt cu degetul."
+    },
+    {
+      "t": "Dacă zic cuminte, e cuminte. Dacă zic debusolat, fugiți."
+    },
+    {
+      "t": "Nu găsesc mafia. Găsesc nebuni."
+    },
+    {
+      "t": "{n1} e zgomot. Aparatul tace ori țipă, nu e poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Afon, pirotehnist, solist — prada mea."
+    },
+    {
+      "t": "Dacă mă scoateți, confundați nebunu' cu mafiotu'."
+    },
+    {
+      "t": "Bip. Ați auzit? Atunci ascultați."
+    },
+    {
+      "t": "Bip pentru nebuni, nu pentru bisnițari. Învățați aparatul."
+    },
+    {
+      "t": "Melody e aproape, salonu' e plin, io arăt cu degetul."
+    },
+    {
+      "t": "Dacă zic cuminte, e cuminte. Dacă zic debusolat, fugiți."
+    },
+    {
+      "t": "Nu găsesc mafia. Găsesc nebuni."
+    },
+    {
+      "t": "{n1} e zgomot. Aparatul tace ori țipă, nu e poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Afon, pirotehnist, solist — prada mea."
+    },
+    {
+      "t": "Dacă mă scoateți, confundați nebunu' cu mafiotu'."
+    }
+  ],
+  "apara": [
+    {
+      "t": "{acuzator} n-are detector, are invidie. Io am bip.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Mă dați afară, pierdeți singuru' om care distinge nebunu' de mafiot.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Detectoru' e cinstit. {acuzator} e zgomot.",
+      "need": [
+        "acuzator"
+      ]
+    }
+  ]
+}

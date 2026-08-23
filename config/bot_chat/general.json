@@ -1,0 +1,1284 @@
+{
+  "deschidere": [
+    {
+      "t": "{inj}, io m-am trezit și deja îmi vine să dau cu microfonu-n perete."
+    },
+    {
+      "t": "Băi oameni, cine-a tras de curent azi-noapte, că io n-am închis un ochi."
+    },
+    {
+      "t": "No, tătă lumea tace. Așa începe ședința de demascare, nu festivalu'"
+    },
+    {
+      "t": "Păi da' voi ați văzut ce s-a întâmplat ori stați ca proștii la bufet?"
+    },
+    {
+      "t": "Io zic să vorbim, că dacă tăcem ne mănâncă Cartelu' pe pâine."
+    },
+    {
+      "t": "Mă, miroase a casetă arsă în sală. Cineva a făcut treabă noaptea."
+    },
+    {
+      "t": "Hai că n-avem toată ziua, se taie curentu' la două și rămânem proști."
+    },
+    {
+      "t": "Aoleu, iar ședință. Da' io am venit să cânt, nu să dau oameni afară."
+    },
+    {
+      "t": "{inj}, cineva dintre noi cântă playback și se preface cinstit."
+    },
+    {
+      "t": "Io beu nechezol și mă uit la voi. Unu' minte, sigur minte."
+    },
+    {
+      "t": "Fraților, hai să nu ne facem de râs în fața județenei."
+    },
+    {
+      "t": "Sandu, nu Sandu... mă, oricum. Cineva e vinovat, simt io."
+    },
+    {
+      "t": "Tăceți că aud militsia pe hol. Ori vorbim noi, ori vorbesc ăia."
+    },
+    {
+      "t": "No, hai frumos, fiecare zice ce știe, nu ce-a visat."
+    },
+    {
+      "t": "Io am o bănuială de azi-dimineață și dacă n-o zic îmi plesnește capu'"
+    },
+    {
+      "t": "Băi, sala e plină de vinovați și de proști. Hai să-i deosebim."
+    },
+    {
+      "t": "Mă, iar am visat curent tăiat. Asta e, începem."
+    },
+    {
+      "t": "Bună dimineața, criminalilor. Glumesc. Ori nu."
+    },
+    {
+      "t": "Cine are cafea, cine are vină. Eu am doar gură."
+    },
+    {
+      "t": "Hai, treziți-vă, că noaptea n-a fost pauză."
+    }
+  ],
+  "acuza": [
+    {
+      "t": "{inj}, {n1} are față de om care vinde casete la colț. Io îl simt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io zic {n1}. De ce? Așa simt io, mă manâncă-n ceafă când vorbește.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Băi da' {n1} și {n2} se apără unul pe altul de dimineață. Ori îs frați, ori îs de la Cartel.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "{n1}, tu de ce taci, {inj}? Cine tace-n ședința asta are ceva de ascuns.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Uitați-vă la {n1}. Prea dă din cap la refren. Încearcă să ascundă ceva.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io pe {n1} nu-l înghit. Are sacou cu pernițe, clar e din Cartelul Playback.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{n1} s-a uitat de trei ori la ceas. Ce e, tovarășe, se taie curentu' la bloc?",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Mă, {n1} a cântat playback până și la proba de sunet. Nu mă păcăliți voi pe mine.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Da' {n1} de ce nu zice nimic de {n2}? Apără pe cine trebuie, ași e?",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Votez {n1} și gata. M-am săturat de teatrul ăsta de amatori.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{inj} {n1}, tu miroși a tutun ieftin și benzină. Ce-ai făcut noaptea, mă?",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu {n2}, băiatule, uită-te la {n1}. Ăla e șeful, ăla râde pe sub mustață.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io l-aș da afară pe {n1} numai pentru fața aia de bisnițar.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{n1} a luat diurnă dublă și acum tace. Așa fac ăștia de la Cartel.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Băi, {n1} a fost prea liniștit când a murit lumea. Asta nu e omenie, e tactică.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Păi {n1} a zis azi-noapte că se duce după siguranțe. Siguranțe, auzi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Măi ardeleni, {n1} nu e de-al nostru. Vorbește prea frumos ca să fie cinstit.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{n1} și {n2} s-au uitat unul la altul când a căzut primul. Io am văzut.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Dă-l încolo pe {n1}, ăsta cântă de când s-a trezit numai ca să nu-l întrebăm.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Hai s-o tăiem scurt: {n1} e vinovat, restu' sunt zgomot de fond.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "No, {n1}, dacă ești curat, zi-ne unde-ai fost azi-noapte. Exact.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io nu zic că {n1} e mafia. Io zic că arată a mafia și-mi ajunge.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{n1} a zâmbit la bilanț. Io nu zâmbesc la cadavre.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Prea curat {n1}. Curatul ăsta e vopsea.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io îl țin minte pe {n1} de ieri. A tăcut atunci, tace și azi.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "apara": [
+    {
+      "t": "Lăsați-l pe {n1}, e curat ca lacrima. Vă uitați aiurea, {inj}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu dați în {n1}, că ăla nici nu știe unde e butonu' de Pause/Play.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{n1} a fost cu mine la bufet. Ori bea și el Cico stricat, ori e nevinovat.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Băi, {n1} plânge de-adevăratelea. Cartelu' nu plânge, Cartelu' rânjește.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io îl apăr pe {n1}. Dacă-l scoatem, rămânem proști și ăia râd în culise.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{acuzator} dă în {n1} ca să scape pielea lui. Ați observat, nu?",
+      "need": [
+        "acuzator",
+        "n1"
+      ]
+    },
+    {
+      "t": "Mă, nu fiți capre. {n1} n-are față de criminal, are față de om care a ratat o notă.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Păi dacă {n1} era Cartel, de ce-ar fi vorbit atâta? Ăia tac și votează.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Lăsați-l, {inj}, {n1} e de-al nostru. Simt io, nu-mi trebuie mixer.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu-l votăm pe {n1}. Asta e diversiune de la județeană, clar.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{n1} e cuminte. Prea cuminte. Da' cuminte nu înseamnă vinovat, băi proștilor.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Apăr pe {n1} și dacă greșesc îmi tai pletele. Așa, ați auzit.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Băi {acuzator}, ți-e frică de {n1} că te-a prins cu mâța-n sac.",
+      "need": [
+        "acuzator",
+        "n1"
+      ]
+    },
+    {
+      "t": "Oameni buni, {n1} a cântat la rece toată noaptea, are bătături, nu cadavre.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Da' voi sunteți nebuni? {n1} abia vorbește românește de emoție, nu de vină.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io zic nu. {n1} rămâne. Căutați-l pe ăla care tace și zâmbește.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "bocet": [
+    {
+      "t": "Păcat de {mort}, avea o voce de bariton... și o geacă frumoasă de blugi.",
+      "need": [
+        "mort"
+      ]
+    },
+    {
+      "t": "{inj}, {mort} a rămas fără bandă la casetofon exact când era soloul mai frumos.",
+      "need": [
+        "mort"
+      ]
+    },
+    {
+      "t": "Încă o victimă a playback-ului mecanic. Până când, tovarăși? {mort} n-o mai cântă.",
+      "need": [
+        "mort"
+      ]
+    },
+    {
+      "t": "I s-a tăiat microfonu' definitiv lu' {mort}. Dumnezeu să-l ierte și pe cenzor să-l ierte și el.",
+      "need": [
+        "mort"
+      ]
+    },
+    {
+      "t": "Azi-noapte a picat {mort}. Io am plâns, da' am și numărat cine n-a plâns.",
+      "need": [
+        "mort"
+      ]
+    },
+    {
+      "t": "{morti}... auziți? Așa se golește festivalu'. Cineva dintre noi lucrează.",
+      "need": [
+        "morti"
+      ]
+    },
+    {
+      "t": "Sărmanul {mort}. Noi bem gazoasă, ăla e rece. Și voi tot tăceți.",
+      "need": [
+        "mort"
+      ]
+    },
+    {
+      "t": "Băi, {mort} n-a făcut nimănui nimic. Asta e treabă de Cartel, nu de accident.",
+      "need": [
+        "mort"
+      ]
+    },
+    {
+      "t": "Mă, când a căzut {mort}, {n1} a zâmbit. Io am văzut, nu sunt beat... nu foarte.",
+      "need": [
+        "mort",
+        "n1"
+      ]
+    },
+    {
+      "t": "Aoleu {mort}. Casa de Cultură rămâne fără un scaun și cu un vinovat în plus.",
+      "need": [
+        "mort"
+      ]
+    },
+    {
+      "t": "No, {mort} s-a dus. Hai să nu-l urmăm ca oile. Cineva trebuie dat afară azi.",
+      "need": [
+        "mort"
+      ]
+    },
+    {
+      "t": "{mort} era cinstit, simt io. Deci ucigașu' e tot printre noi, {inj}.",
+      "need": [
+        "mort"
+      ]
+    },
+    {
+      "t": "I-au luat caseta lu' {mort} și i-au luat și viața. Asta nu e muzică, e crimă.",
+      "need": [
+        "mort"
+      ]
+    },
+    {
+      "t": "Tăceți un minut pentru {mort}. Gata minutul. Acum ziceți cine.",
+      "need": [
+        "mort"
+      ]
+    },
+    {
+      "t": "Dacă {mort} a murit, înseamnă că cineva a câștigat noaptea. Nu noi.",
+      "need": [
+        "mort"
+      ]
+    },
+    {
+      "t": "{inj} ce treabă e asta, {mort} jos și noi ne certăm pe suc la plic.",
+      "need": [
+        "mort"
+      ]
+    }
+  ],
+  "haos": [
+    {
+      "t": "Cine a băut toată gazoasa din culise? Să iasă la rampă."
+    },
+    {
+      "t": "Dacă se taie iar curentu', io mă duc să bag nechezolu' la încălzit."
+    },
+    {
+      "t": "Iar s-a încurcat cablu' de la microfon... ce organizare de șușă."
+    },
+    {
+      "t": "Se dă parizer la bufet după vot ori stăm degeaba aici?"
+    },
+    {
+      "t": "Asta nu e festival, e ședință de demascare în toată regula."
+    },
+    {
+      "t": "Cine a lăsat magnetofonu' pe pauză? Se aude un fâșâit ciudat."
+    },
+    {
+      "t": "Io am bătături la degete și voi mă întrebați de mafia. Mă lăsați?"
+    },
+    {
+      "t": "Mai bine chemăm Miliția și terminăm festivalu' mai devreme."
+    },
+    {
+      "t": "Nu trageți în pianist, a băut și el un Cico stricat."
+    },
+    {
+      "t": "Mă, mi-e foame. Da' dacă zic că mi-e foame, ziceți că sunt Cartel. Taci, foame."
+    },
+    {
+      "t": "Azi-noapte am visat că cântam la Eurovision. M-am trezit în Botoșani. {inj}."
+    },
+    {
+      "t": "Cineva a furat pixu' BIC cu care derulam casetele. Asta e crimă, nu omoru'"
+    },
+    {
+      "t": "Io zic să punem o Irina Loghin și să ne calmează nervii."
+    },
+    {
+      "t": "Băi, toaleta de la Casa de Cultură e mai periculoasă decât Cartelu'"
+    },
+    {
+      "t": "Dacă mai tace cineva, încep să cânt eu. Și nu vreți asta, credeți-mă."
+    },
+    {
+      "t": "No, în Ardeal la noi se bea și se votează. Aici numai se votează. Slab."
+    },
+    {
+      "t": "Am un nod în gât. Ori e emoție, ori e salamul de azi-dimineață."
+    },
+    {
+      "t": "Cine cântă pe nas ăla e vinovat. Stai, ăla sunt io. Scuze."
+    },
+    {
+      "t": "Mă, s-a topit rujul pe scaun. Asta da indiciu. Cineva a stat și a plâns... ori a sărutat."
+    },
+    {
+      "t": "Întrebare sinceră: după festival mai prindem autobuzu' spre târg?"
+    },
+    {
+      "t": "Cineva a furat zahărul de la nechezol. Asta e crima zilei."
+    },
+    {
+      "t": "Dacă se stinge iar lumina, io cânt. Amenințare reală."
+    },
+    {
+      "t": "Am un nod. Ori e emoție, ori e parizerul de ieri."
+    }
+  ],
+  "presiune_vot": [
+    {
+      "t": "Hai că se termină timpul. Votez {n1} și n-am chef de discuții.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{inj}, duceți-l pe {n1} jos de pe scenă, că ne mănâncă noaptea iar.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Ultima șansă: {n1} sau {n2}. Io mă duc pe {n1}, e mai suspect.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Nu vă mai frecați pe la butoane. {lider} are cele mai multe, hai după ăla.",
+      "need": [
+        "lider"
+      ]
+    },
+    {
+      "t": "Băi, dacă nu votăm pe cineva, noaptea vine cu toporu'. {n1}, gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Timpul fuge ca banda când e stricată. {n1} afară, restu' cântăm."
+    },
+    {
+      "t": "Io m-am hotărât: {n1}. Cine nu votează e laș ori e coleg cu ăla.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Hai, tovarăși, o huiduială sănătoasă pe {n1} și ne vedem la bufet.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Se închide urnele, cum zice cenzoru'. {n1} e alegerea mea, {inj}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu mai schimbați votu' ca pe casete. Țineți-l pe {lider}.",
+      "need": [
+        "lider"
+      ]
+    },
+    {
+      "t": "{n1} trebuie să plece AZI. Mâine poate fi târziu și fără microfon.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Mă, votați odată. {n2} e momeală, {n1} e treaba serioasă.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Dacă iese egal, rămânem toți și murim frumos. Așa că {n1}, dați-i."
+    },
+    {
+      "t": "No, gata vorba. Mâna sus pe {n1}. Cine n-are mână e mort ori e mafia.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Ultimul refren: {n1} e vinovat. Bis. Bis. Afară.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cronometru' urlă. Io url și io: {n1} jos.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "paranoia": [
+    {
+      "t": "Văd umbre. Văd playback. Văd pe {n1} cum se preface om.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cineva dintre noi cântă pe buze. Io aud banda, nu vocea."
+    },
+    {
+      "t": "{inj}, parcă toți îs vinovați. Asta e, am înnebunit ori am dreptate."
+    },
+    {
+      "t": "Mă uit la {n1} și {n2} și nu știu pe cine să urăsc prima dată.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Azi-noapte a bătut cineva la ușa mea. Ori a fost Grupista, ori am visat, ori amândouă."
+    },
+    {
+      "t": "Dacă {n1} e curat, atunci io sunt Ceaușescu. Și nu sunt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Paranoia mea are nume: {n1}. Și o voce. Și un lanț de aur, parol.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu mai cred pe nimeni. Nici pe mine. Mai ales pe {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Băi, ăsta nu e festival, e capcană. Și {n1} ține ușa.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Am numărat morții, am numărat vorbele, nu iese socoteala. Cineva minte de îngheață cablurile."
+    },
+    {
+      "t": "Dacă tace {n1}, e vinovat. Dacă vorbește {n2}, e vinovat. Io sunt obosit.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Mă, s-a pus cenzura pe noi. Ori Cartelu'. Ori amândouă, {inj}."
+    },
+    {
+      "t": "Simt un microfon ascuns. Simt un cuțit. Simt că {n1} râde.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "De ce zâmbește {n1}? Oamenii cinstiți nu zâmbesc la înmormântare de casete.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io unul nu mai dorm. Paznicu' doarme, Cartelu' nu. Alegeți."
+    },
+    {
+      "t": "Azi câștigă ăla care minte mai frumos. Deci nu io. Deci {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Mă, dacă {n1} e curat, atunci sala e Vatican. Nu e.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Aud pași. Aud casete. Aud pe {n1} cum înghite aer.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Noaptea e lungă, ziua e scurtă, {n1} e prea vesel.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cineva a schimbat banda. Cineva a schimbat fața. {n1}.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "agree": [
+    {
+      "t": "De acord cu {vorbitor}. A zis-o mai bine decât mine.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Așa e, {vorbitor}. Ține-l, nu-l slăbi.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Corect. {vorbitor} are dreptate, io doar dau din cap.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Da, boss. Ce-a zis {vorbitor}, aia e.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Și io zic la fel. {vorbitor} n-a inventat, a văzut.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Exact. Nu mai complicați, {vorbitor} a tăiat nodu'.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Bravo, {vorbitor}. Rareori aud ceva cu cap azi.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Da frate, {vorbitor} a nimerit-o. Restu' e zgomot.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Tine-l. {vorbitor} a pus degetu' unde trebuie.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "De acord. Dacă {vorbitor} minte, mint și mixeru'.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Așa-i. Io semnez ce-a zis {vorbitor}.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Da. Scurt: {vorbitor} are dreptate, gata.",
+      "need": [
+        "vorbitor"
+      ]
+    }
+  ],
+  "disagree": [
+    {
+      "t": "Ba nu, {vorbitor}. Te-ai încurcat ca o bandă invers.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Prostii, {vorbitor}. Asta e diversiune de bufet.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Nu e așa. {vorbitor} trage de microfon în gol.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Hai sictir cu teoria lu' {vorbitor}. Nu ține.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Nu-l votați pe ăla. {vorbitor} vrea să scape pielea lui.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Aiurea. {vorbitor} vorbește ca să se audă, nu ca să aibă dreptate.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Nu cred. {vorbitor} e prea grăbit, grăbitu' e vinovat.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Ba minciună. {aliat} n-are treabă, căutați altundeva.",
+      "need": [
+        "vorbitor",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Nu țineți ce zice {vorbitor}. E zgomot, nu probă.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Te înșeli, {vorbitor}. Io am stat lângă {aliat}, e curat.",
+      "need": [
+        "vorbitor",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Nu e el. {vorbitor} arată cu degetu' ca să nu-l întrebe nimeni.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Ba nu. Asta e ședință, nu vânătoare de {aliat}.",
+      "need": [
+        "aliat"
+      ]
+    }
+  ],
+  "swear_back": [
+    {
+      "t": "{inj} {vorbitor}, tu pe mine? Io îți arăt playback-ul pe față.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Zi-mi iar, {vorbitor}, să-ți număr dinții cu microfonu'.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "{vorbitor}, {inj}. Ai gură mare și creier de casetă goală.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Înapoi la tine, {vorbitor}. {inj} și-o huiduială.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Mă, {vorbitor}, {inj}. Nu-mi vorbi mie de sus, că n-ai scenă.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "{inj}. {vorbitor} a deschis gura și a căzut un rahat.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Hai sictir, {vorbitor}. Io nu-s covorul tău de la bufet.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "{vorbitor} {inj}. Mai zici o dată și te votez din principiu.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Pe mine? {inj}. {vorbitor} e curajos când e departe.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Futu-ți gura, {vorbitor}. Io am venit să cânt, nu să te-ascult.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "{inj} da' tu cine ești, {vorbitor}? Cenzoru' de la toaletă?",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Îți dau dreptate la o chestie, {vorbitor}: ești {inj}.",
+      "need": [
+        "vorbitor"
+      ]
+    }
+  ],
+  "react_swear": [
+    {
+      "t": "Aoleu, {vorbitor} a început cu {inj}. Semn că n-are argumente.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "{vorbitor} înjură. Ăia curați explică. Notați-vă.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Frumos vocabular, {vorbitor}. Cartelu' are dicționar?",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Dacă {vorbitor} înjură așa, e fie beat, fie vinovat. Ori amândouă.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "{inj}, sala a devenit toaletă. Mulțumim, {vorbitor}.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Îl las pe {vorbitor} să se răcească. Căldura e de la vină.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Da, {vorbitor}, {inj}. Acum zi și un nume, nu doar fum.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Cine înjură primul e {vorbitor}. Cine minte, tot ăla.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Hai că ne-am descărcat. Acum vot, nu {inj}."
+    },
+    {
+      "t": "{vorbitor} are nervi. Nervii mint noaptea, ziua se văd.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Înjurătura lu' {vorbitor} nu e probă. E zgomot de fond.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io râd. {vorbitor} {inj} și se crede judecător.",
+      "need": [
+        "vorbitor"
+      ]
+    }
+  ],
+  "defend_other": [
+    {
+      "t": "Lăsați-l pe {aliat}. E de-al nostru, simt io, nu-mi trebuie mixer.",
+      "need": [
+        "aliat"
+      ]
+    },
+    {
+      "t": "{aliat} e curat. {vorbitor} trage de el ca să scape.",
+      "need": [
+        "aliat",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Nu {aliat}. Dacă-l scoatem, rămânem proști.",
+      "need": [
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io îl apăr pe {aliat}. Dacă greșesc, îmi tai pletele.",
+      "need": [
+        "aliat"
+      ]
+    },
+    {
+      "t": "{aliat} a fost cu mine la bufet. Ori bem amândoi, ori e nevinovat.",
+      "need": [
+        "aliat"
+      ]
+    },
+    {
+      "t": "Băi, {aliat} plânge de-adevăratelea. Cartelu' nu plânge.",
+      "need": [
+        "aliat"
+      ]
+    },
+    {
+      "t": "Nu dați în {aliat}, {inj}. Căutați-l pe ăla care tace.",
+      "need": [
+        "aliat"
+      ]
+    },
+    {
+      "t": "{vorbitor} dă în {aliat} ca la manual. Prea frumos ca să fie cinstit.",
+      "need": [
+        "vorbitor",
+        "aliat"
+      ]
+    },
+    {
+      "t": "{aliat} n-are față de criminal, are față de om care a ratat o notă.",
+      "need": [
+        "aliat"
+      ]
+    },
+    {
+      "t": "Păi dacă {aliat} era Cartel, de ce-ar fi vorbit? Ăia tac.",
+      "need": [
+        "aliat"
+      ]
+    },
+    {
+      "t": "Lasă-l pe {aliat}. Diversiune de județeană, clar.",
+      "need": [
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io zic nu. {aliat} rămâne. {n1} e altă discuție.",
+      "need": [
+        "aliat",
+        "n1"
+      ]
+    }
+  ],
+  "short": [
+    {
+      "t": "da"
+    },
+    {
+      "t": "ok"
+    },
+    {
+      "t": "votez {n1}",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{n1}",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{inj}"
+    },
+    {
+      "t": "hmm"
+    },
+    {
+      "t": "nu"
+    },
+    {
+      "t": "{n1} afara",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "da {vorbitor}",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "lasati-l pe {aliat}",
+      "need": [
+        "aliat"
+      ]
+    },
+    {
+      "t": "ce"
+    },
+    {
+      "t": "serios"
+    },
+    {
+      "t": "{n1} e ăla",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "taceti"
+    },
+    {
+      "t": "vot"
+    },
+    {
+      "t": "{inj} {n1}",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "nu {n1}",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "poate"
+    },
+    {
+      "t": "io tac"
+    },
+    {
+      "t": "gata"
+    }
+  ],
+  "question": [
+    {
+      "t": "{n1}, unde-ai fost azi-noapte? Exact, nu poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{vorbitor}, tu de ce taci acum? Ai zis și-ai fugit?",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Cine l-a văzut pe {n1} la cabină? Să iasă la rampă.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{n1}, ești {rol} ori te prefaci? Zi o dată.",
+      "need": [
+        "n1",
+        "rol"
+      ]
+    },
+    {
+      "t": "De ce {n1} și {n2} se uită unul la altul? Ce-aveți?",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "{aliat}, tu ce zici? Că io nu mai înțeleg sala.",
+      "need": [
+        "aliat"
+      ]
+    },
+    {
+      "t": "Cine votează {n1} din convingere și cine din turmă?",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{n1}, ai dormit? Ori ai umblat? Răspuns scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Păi și {vorbitor}? Tu ce-ai făcut noaptea, mă?",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Cine e {rol} de-adevăratelea? Că s-au anunțat doi.",
+      "need": [
+        "rol"
+      ]
+    },
+    {
+      "t": "{n1}, de ce nu-l aperi pe {n2}? Frică ori tactică?",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Mă, {n1}, tu cânti ori minți? Alege una.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "scold": [
+    {
+      "t": "Gata cu {inj}. Vorbiți ca oamenii, că avem morți."
+    },
+    {
+      "t": "{vorbitor}, lasă înjurăturile. Zi un nume sau taci.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Nu e toaletă, e scenă. {vorbitor}, calmează-te.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Destul. Dacă mai înjurați, votez la întâmplare și meritați."
+    },
+    {
+      "t": "Băi, un pic de cap. {inj} nu e argument."
+    },
+    {
+      "t": "{vorbitor}, ești artist, nu portar. Vorbește frumos ori deloc.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Tăceți cu rahaturile. Avem {n1} de discutat, nu vocabularul.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io nu stau la ședință de piețe. Argumente, {vorbitor}.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Gata, {inj}. Acum votul, nu teatrul."
+    },
+    {
+      "t": "Lăsați-l pe {vorbitor} să se răcească. Restu', la treabă.",
+      "need": [
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Nu vă mai scuipați. Cartelu' râde în culise."
+    },
+    {
+      "t": "Un minut de liniște. Apoi {n1} sau altcineva, dar cu cap.",
+      "need": [
+        "n1"
+      ]
+    }
+  ]
+}

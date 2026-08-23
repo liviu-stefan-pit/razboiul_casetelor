@@ -1,10 +1,14 @@
 'use strict';
 
-const botLines = require('../config/bot_lines.json');
 const { getRole } = require('./roles');
 const { shuffle } = require('./roleAssignment');
 const { tallyVotes } = require('./dayResolver');
-const { pushChat } = require('./gameState');
+const { runBotChatWave } = require('./botChat');
+const { suspicionScore, weightedPick } = require('./botMemory');
+const { pickBeliefTarget } = require('./botBelief');
+const { getPersona } = require('./botPersona');
+const { runReactionsSync } = require('./botReact');
+const { lastAccuser } = require('./botMemory');
 
 function pick(list, rng) {
   if (!list || list.length === 0) return null;
@@ -32,6 +36,38 @@ function randomValidTarget(state, actor, rng, opts = {}) {
   return pick(candidates, rng);
 }
 
+function beliefNoise(state) {
+  const cfg = state && state._botChatCfg;
+  if (cfg && cfg.beliefNoise != null) return cfg.beliefNoise;
+  return 0.25;
+}
+
+function validCandidates(state, actor, opts = {}) {
+  const meta = getRole(actor.role);
+  let candidates = state.players.filter((p) => p.alive);
+  if (!meta || meta.canTargetSelf === false) {
+    candidates = candidates.filter((p) => p.id !== actor.id);
+  }
+  if (actor.role === 'rocker' && actor.selfProtectedLastNight) {
+    candidates = candidates.filter((p) => p.id !== actor.id);
+  }
+  if (opts.excludeFaction) {
+    const filtered = candidates.filter((p) => p.faction !== opts.excludeFaction);
+    if (filtered.length) candidates = filtered;
+  }
+  if (opts.excludeIds) {
+    const skip = new Set(opts.excludeIds);
+    const filtered = candidates.filter((p) => !skip.has(p.id));
+    if (filtered.length) candidates = filtered;
+  }
+  if (opts.uninvestigated) {
+    const knowledge = (actor.memory && actor.memory.knowledge) || {};
+    const fresh = candidates.filter((p) => p.id !== actor.id && !knowledge[p.id]);
+    if (fresh.length) candidates = fresh;
+  }
+  return candidates;
+}
+
 function choosePyroAction(state, actor, rng) {
   const alive = state.players.filter((p) => p.alive);
   const dousedOthers = alive.filter((p) => p.doused && p.id !== actor.id);
@@ -41,7 +77,7 @@ function choosePyroAction(state, actor, rng) {
   const undoused = alive.filter((p) => p.id !== actor.id && !p.doused);
   const pool = undoused.length ? undoused : alive.filter((p) => p.id !== actor.id);
   if (!pool.length) return { action: 'ignite' };
-  const target = pick(pool, rng);
+  const target = pickBeliefTarget(state, actor, pool, rng, 'town', beliefNoise(state)) || pick(pool, rng);
   return { action: 'douse', targetId: target.id };
 }
 
@@ -61,9 +97,38 @@ function chooseNightAction(state, actor, rng, { mafiaTarget } = {}) {
     return choosePyroAction(state, actor, rng);
   }
 
-  const target = randomValidTarget(state, actor, rng, {
+  const noise = beliefNoise(state);
+  let kind = 'heat';
+  const opts = {
     excludeFaction: meta.nightAction === 'mafia_kill' ? 'cartel' : null,
-  });
+  };
+  if (actor.role === 'sunetist' || actor.role === 'detector') {
+    kind = 'heat';
+    opts.uninvestigated = true;
+  } else if (actor.role === 'rocker') {
+    kind = 'protect';
+    const accused = lastAccuser(state, actor.id);
+    if (accused && meta.canTargetSelf && !actor.selfProtectedLastNight && rng() < 0.4) {
+      return { targetId: actor.id };
+    }
+  } else if (actor.role === 'grupista') {
+    kind = 'cartel';
+  } else if (actor.role === 'paznic') {
+    kind = 'heat';
+  } else if (meta.nightAction === 'mafia_kill') {
+    kind = 'town';
+    opts.excludeFaction = 'cartel';
+  } else if (actor.role === 'solist') {
+    kind = 'heat';
+    const accuser = lastAccuser(state, actor.id);
+    if (accuser && accuser.alive && accuser.id !== actor.id && rng() < 0.6) {
+      return { targetId: accuser.id };
+    }
+  }
+
+  const candidates = validCandidates(state, actor, opts);
+  const target = pickBeliefTarget(state, actor, candidates, rng, kind, noise)
+    || randomValidTarget(state, actor, rng, opts);
   if (!target) return {};
   return { targetId: target.id };
 }
@@ -79,7 +144,8 @@ function followGodfatherTarget(state, targetId) {
   }
 }
 
-function applyBotNightActions(state, rng) {
+function applyBotNightActions(state, rng, config) {
+  if (config && config.botChat) state._botChatCfg = config.botChat;
   const gf = state.players.find((p) => p.role === 'bisnitar');
   let mafiaTarget = null;
 
@@ -101,33 +167,10 @@ function applyBotNightActions(state, rng) {
   }
 }
 
-function pickChatCategory(state, rng) {
-  if (state.lastNightDeaths && state.lastNightDeaths.length > 0) return 'D';
-  return pick(['A', 'B', 'C'], rng);
-}
-
-function applyBotDayChat(state, rng, config = {}) {
-  const chance = config.botChatChance != null ? config.botChatChance : 0.3;
-  const messages = [];
-  const now = Date.now();
-  for (const bot of state.players) {
-    if (!bot.isBot || !bot.alive) continue;
-    if (rng() >= chance) continue;
-    const category = pickChatCategory(state, rng);
-    const lines = botLines[category] || botLines.C;
-    const text = pick(lines, rng);
-    if (!text) continue;
-    const msg = {
-      channel: 'public',
-      from: bot.name,
-      fromId: bot.id,
-      text,
-      at: now,
-    };
-    pushChat(state, msg);
-    messages.push(msg);
-  }
-  return messages;
+function applyBotDayChat(state, rng, config = {}, waveIndex = 0) {
+  const messages = runBotChatWave(state, rng, config, waveIndex);
+  const extra = runReactionsSync(state, messages, rng, config);
+  return messages.concat(extra);
 }
 
 function voteLeaderId(state) {
@@ -152,19 +195,32 @@ function applyBotVotes(state, rng) {
   for (const bot of bots) {
     const roll = rng();
     if (roll < 0.1) continue;
-    const others = state.players.filter((p) => p.alive && p.id !== bot.id);
+    let others = state.players.filter((p) => p.alive && p.id !== bot.id);
     if (others.length === 0) continue;
-    if (roll < 0.7) {
+    const knowledge = (bot.memory && bot.memory.knowledge) || {};
+    const persona = getPersona(bot);
+    if (roll < 0.7 && rng() >= persona.contrarian * 0.5) {
       const leader = voteLeaderId(state);
-      if (leader && leader !== bot.id) {
-        const living = state.players.find((p) => p.id === leader && p.alive);
+      if (leader && leader !== bot.id && knowledge[leader] !== 'cinstit') {
+        const living = others.find((p) => p.id === leader);
         if (living) {
           state.votes[bot.id] = leader;
           continue;
         }
       }
     }
-    const target = pick(others, rng);
+    if (bot.faction === 'cartel' && rng() < 0.3) {
+      const nonCartel = others.filter((p) => p.faction !== 'cartel');
+      if (nonCartel.length) others = nonCartel;
+    }
+    const dumbTown = bot.role === 'chitarist' || bot.role === 'cenzor' || bot.role === 'trombonist';
+    const weights = others.map((p) => {
+      if (knowledge[p.id] === 'cinstit') return 0.1;
+      if (knowledge[p.id] === 'suspect' || knowledge[p.id] === 'debusolat') return 5;
+      if (dumbTown) return 1;
+      return 1 + suspicionScore(state, bot, p) * 0.15;
+    });
+    const target = weightedPick(others, weights, rng);
     if (target) state.votes[bot.id] = target.id;
   }
 }

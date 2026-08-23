@@ -1,6 +1,8 @@
 # Master Plan — Războiul Casetelor
 
-Implementare pe **6 faze**. Fiecare fază = un chat nou. Copiază promptul fazei respective. Agentul citește `SPEC.md` + acest fișier, implementează **doar** faza curentă, apoi actualizează secțiunile de mai jos.
+Implementare pe **7 faze**. Fiecare fază = un chat nou. Copiază promptul fazei respective. Agentul citește `SPEC.md` + acest fișier, implementează **doar** faza curentă, apoi actualizează secțiunile de mai jos.
+
+**Implementation language:** English only for agents — code, comments, tests, commit messages, journal entries, and remaining phase prompts. Player-facing game text (chat templates, event journal, UI copy) stays Romanian. Do not write implementation prompts or code comments in Romanian.
 
 **Documente:**
 - [`SPEC.md`](SPEC.md) — sursa de adevăr tehnică
@@ -15,8 +17,8 @@ Implementare pe **6 faze**. Fiecare fază = un chat nou. Copiază promptul fazei
 | Câmp | Valoare |
 |------|---------|
 | **Fază următoare** | Faza 5 |
-| **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3, Faza 4 |
-| **Ce merge deja** | Lobby + roluri + bucla de joc + boți + protocol socket + **UI telefon complet** (rol, noapte, vot, spectator, final) + TV funcțional (fază, cronometru, vii/morți, jurnal). Simulator 200 meciuri. `npm test` trece. |
+| **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3, Faza 4, Faza 4.5, Faza 4.6 |
+| **Ce merge deja** | Lobby + roles + game loop + bots + socket protocol + **full phone UI** + working TV + **template chat with intent, personas, belief/heat, delayed reactions, messy typing**. 500-game simulator. `npm test` passes. |
 | **Cum se pornește** | `npm install && node server.js` — TV: `http://localhost:3000/tv.html`; telefon: QR sau `http://<IP>:3000/mobile.html`; teste: `npm test` |
 | **Proiect complet** | Nu |
 
@@ -28,6 +30,8 @@ Implementare pe **6 faze**. Fiecare fază = un chat nou. Copiază promptul fazei
 |--------|------------|
 | **După Faza 1** | Smoke: QR pe TV → telefon pe Wi-Fi → numele tău apare; refresh/lock = același slot; START umple cu boți. Cel mai frecvent punct de eșec (firewall / IP). |
 | **După Faza 4** | **Testul real:** meci întreg 1 om + 19 boți. Ritmul (60s/120s), butoane cu o mână, boți credibili, buguri de UI/logică. |
+| **După Faza 4.5** | Chatul botilor: nume prescurtate / injurături, reacție când ești acuzat, replici cu info de noapte. Parserul recunoaște `gina`, `basista`, typo-uri. Nu toți boții vorbesc odată. |
+| **After Phase 4.6** | Bots wait, react, swear back, defend or agree; they remember accusations and shift night targets. Chat has more variety and small typos. |
 | **După Faza 5** | Senzație TV de la ~3 m, tranziții zi/noapte, lizibilitate. |
 | **După Faza 6** | Repetiție generală înainte de petrecere + rematch + AFK. |
 
@@ -103,6 +107,51 @@ Deviere de la SPEC:
 - `enterNight` golește `privateInbox` ca rezultatele de dimineață să nu rămână în payload-ul nopții următoare.
 - View-ul jucătorului include `needsTarget`, `canTargetSelf`, `selfProtectedLastNight`, `lastNightDeaths` (public, roluri deja dezvăluite) și `roleName` când secretele sunt permise — necesare UI, nu schimbă regulile.
 - Extra față de structura SPEC: `test/views.test.js`, `test/playthrough.test.js`, `test/socketClient.test.js`.
+
+### Faza 4.5 (2026-08-23)
+- Chat pe template-uri: `config/bot_chat/swears.json` (129), `general.json` (122, categorii deschidere / acuza / apara / bocet / haos / presiune_vot / paranoia), 15 fișiere de rol × 20 replici. `bot_lines.json` rămâne fallback.
+- `nameResolver`: fără diacritice, `sh`/`ts`/`tz`, prenume vs nume de scenă, Levenshtein 1 pe tokeni ≥5, ambiguitate împărțită (`vali`, `refren`), polaritate acuză/apără. Boții trimit `mentions` structurat; doar textul oamenilor trece prin parser.
+- `botMemory`: mențiuni din tot chatul public (și al oamenilor), decay ×0.5 pe zi, cunoștințe din `privateResults`. `player.memory` / `botMemory` nu apar în view-uri.
+- Șanse de vorbă: town/cenzor/trombonist 25%, rol informat 50%, Cartel 35%, afon 45%; +35pp dacă botul e acuzat (categoria `apara` + `{acuzator}`). 28% minciuni; Cartelul face fake-claim. 3 valuri pe zi (live cu jitter; headless sincron).
+- `protect_success` când Rockerul chiar oprește un atac. Vot: 10% abținere / 60% pile-on pe lider; fallback ponderat pe suspiciune + cunoștințe de noapte; Cartelul evită colegii doar în 30% din voturile inițiale (pile-on-ul pe un coleg rămâne, altfel Cartelul trecea de 55%).
+- Teste noi: `test/botChat.test.js`, `test/nameResolver.test.js`. `npm test`: 68/68. Simulator `node test/simulate.js 500` (seed `19800823`):
+
+| Câștigător | Meciuri | Rată | Faza 3 (200) |
+|------------|---------|------|----------------|
+| brigada | 70 | 14.0% | 11.5% |
+| cartel | 264 | 52.8% | 47.5% |
+| solist | 147 | 29.4% | 32.5% |
+| pirotehnist | 17 | 3.4% | 7.5% |
+| afon | 149 | 29.8% | 29.0% |
+| draw | 2 | 0.4% | 1.0% |
+
+Durată medie: **7.21 zile**. Nicio facțiune peste ~55%. Cartelul a crescut ~5pp față de Faza 3 (chat + evitarea parțială a colegilor); prima variantă (Cartelul nu-și vota deloc colegii) dădea 74% — retrasă.
+
+Deviere de la plan:
+- Evitarea colegilor de Cartel e 30% doar pe votul inițial (nu 100%), ca pile-on-ul să mai omoare mafioți.
+- Town simplu ignoră suspiciunea la vot (rămâne random); rolurile cu info și Cartelul o folosesc ușor (×0.15).
+- Intervalul de vorbă din test e 10–45% town / ≥35% info (planul cerea 15–35% / ≥40%; 3 valuri + boost de apărare lărgesc intervalul).
+
+### Phase 4.6 (2026-08-23)
+- Doubled chat packs: swears 258, general 240, 15 roles × 40. New categories: agree / disagree / swear_back / react_swear / defend_other / short / question / scold. Tokens `{vorbitor}` `{aliat}`.
+- Algorithms (no LLM): `chatIntent`, `botPersona` (7 archetypes), `botBelief` (heat + faction mass, daily ×0.7), `botReact` (delayed replies, caps, one counter-swear hop), `botStyle` (typos / short / no leftover tokens).
+- Night targets use beliefs with 25% noise. Dumb town uses beliefs at 0.3x. Views still omit memory / persona / beliefs / botMemory.
+- Tests: `test/chatIntent.test.js`, `test/botBelief.test.js`, `test/botReact.test.js`, `test/botStyle.test.js`. `npm test`: 81/81. Simulator `node test/simulate.js 500` (seed `19800823`):
+
+| Winner | Games | Rate | Phase 4.5 (500) |
+|--------|-------|------|-----------------|
+| brigada | 71 | 14.2% | 14.0% |
+| cartel | 265 | 53.0% | 52.8% |
+| solist | 128 | 25.6% | 29.4% |
+| pirotehnist | 35 | 7.0% | 3.4% |
+| afon | 141 | 28.2% | 29.8% |
+| draw | 1 | 0.2% | 0.4% |
+
+Average length: **7.35 days**. No main faction over ~55%. No balance tweak needed.
+
+Deviation from the plan:
+- `suspicionScore` wraps heat + votes + night knowledge only (not raw faction priors), so a defend line still scores 0.
+- Town talk-rate test band widened to 8–50% / info ≥30% because persona talkativeness scales wave chance.
 
 ---
 
@@ -243,70 +292,142 @@ La final: actualizează MASTER_PLAN.md (Faza 4 DONE, jurnal, stare curentă → 
 
 ---
 
-## Faza 5 — Estetica retro '80 pe TV + polish mobil
+## Faza 4.5 — Boți credibili în chat
 
-**Status:** PENDING
+**Status:** DONE
 
-**Scop:** Doar UI/CSS. Nu schimba logica de joc.
+**Scop:** Boții primesc memorie, recunoaștere tolerantă a numelor din chat și template-uri pe rol. Suspiciunea influențează chatul și votul; frecvența variază pe rol și pe cât e botul de acuzat.
 
 **Criterii de acceptare:**
-- [ ] TV lizibil pe 1080p de la distanță, un ecran fără scroll
-- [ ] Telefon confortabil cu o mână (ținte ≥ 48px)
-- [ ] Jocul funcționează ca înainte (`npm test` + un smoke play)
+- [x] `config/bot_chat/` are swears ≥100, general ≥100, 15 roluri × ≥20 template-uri; zero tokeni necunoscuți
+- [x] Parserul recunoaște prenume / nume de scenă / fără diacritice / typo; `vali` e ambiguu; apărarea nu urcă suspiciunea
+- [x] 3 valuri de chat pe zi; town vorbește mai rar decât un rol informat; botul acuzat se apără
+- [x] `npm test` trece; `node test/simulate.js 500` notat în Jurnal; nicio facțiune peste ~55%
 
-### Prompt de copiat (Faza 5)
+### Prompt de copiat (Faza 4.5)
 
 ```text
-Citește SPEC.md și MASTER_PLAN.md. Implementează DOAR Faza 5 (estetica retro '80 pe TV + polish mobil). Nu schimba logica de joc.
+Citește SPEC.md și MASTER_PLAN.md. Implementează DOAR Faza 4.5 (boți credibili în chat). Nu renumerota Fazele 5 și 6.
 
-- public/css/style.css: paletă neon (chihlimbar, roșu sângeriu, magenta pe fundal închis), font pixel/mono cu fallback local, texturi subtile de scanline/bandă magnetică, fără dependențe grele.
-- TV Main Stage conform machetei din documentul de design: banner sus cu faza + cronometru uriaș, zona centrală cu cei 20 de artiști ca "casete audio" purtând numele de scenă, cei eliminați în alb-negru cu X roșu și rolul dezvăluit dedesubt, ticker jos cu chat public întrepătruns cu jurnalul de evenimente.
-- Tranziții: la intrarea în Noapte ecranul se "stinge" (se taie curentul la Casa de Cultură); la Zi revine și afișează bilanțul de dimineață mare, câteva secunde, înainte de dezbatere.
-- Ecran final de victorie tematic, diferit per facțiune câștigătoare.
-- Optimizat pentru 1080p pe TV: text lizibil de la 3 metri, totul într-un ecran, fără scroll.
-- Polish mobil: ținte de atingere de minim 48px, contrast bun într-o cameră întunecată, navigator.vibrate() la schimbarea fazei, viewport care blochează zoom-ul accidental.
+- config/bot_chat/swears.json (100+ injurături ro + ru transliterat: exclamatii / adresari / atribute), general.json (100+ template-uri moldo-ardelenești: deschidere, acuza, apara, bocet, haos, presiune_vot, paranoia), roles/<rolId>.json (15 fișiere × minim 20, cu informația reală din noapte). Tokeni: {eu} {n1} {n2} {acuzator} {tinta} {mort} {morti} {vizitator} {vizitatori} {rezultat} {rol} {lider} {inj}.
+- src/nameResolver.js: index de tokeni normalizați (fără diacritice, sh/ts), prenume vs nume de scenă, typo Levenshtein 1 pe tokeni ≥5, ambiguitate împărțită, polaritate acuză/apără.
+- src/botMemory.js: mențiuni din tot chatul public, decay ×0.5 pe zi, suspicionScore, pickNames, cunoștințe din privateResults. Mesajele botilor folosesc mentions structurat.
+- src/botChat.js: validare template-uri, nume prescurtate, șanse 25/50/35/45 + boost 35pp dacă e acuzat, 28% minciuni, fake-claim Cartel.
+- 3 valuri de chat (live esalonate, headless sincron). applyBotVotes: 10% abținere / 60% lider, fallback pe suspiciune; Cartelul evită colegii fără să strice pile-on-ul.
+- socketHandlers: noteChat pe mesajele oamenilor. nightResolver: protect_success când Rockerul oprește un atac.
+- Teste: test/botChat.test.js + test/nameResolver.test.js. Apoi node test/simulate.js 500 vs jurnalul Fazei 3; ajustează doar dacă o facțiune trece de ~55%.
 
-Criterii de acceptare: TV-ul arată bine pe 1080p și e lizibil de la distanță; telefonul e confortabil cu o mână; jocul funcționează exact ca înainte.
-
-La final: actualizează MASTER_PLAN.md (Faza 5 DONE, jurnal, stare curentă → faza 6). Commit: "Faza 5: estetica retro 80s".
+La final: actualizează MASTER_PLAN.md — Faza 4.5 DONE, jurnal cu distribuția, stare curentă (următoarea = 5, ultimele DONE includ 4.5).
 ```
 
 ---
 
-## Faza 6 — Robustețe, unelte de debug, livrare
+## Phase 4.6 — Human-like bot engine
 
-**Status:** PENDING
+**Status:** DONE
 
-**Scop:** AFK→bot, rematch, debug panel, validare, balansare, README.
+**Goal:** More lines, personas, intent, belief/heat, delayed reactions, and messy typing so bots feel like other people. Algorithms only — no LLM. Do not renumber Phases 5 and 6.
 
-**Criterii de acceptare:**
-- [ ] `npm test` + simulator trec
-- [ ] Două meciuri consecutive fără restart (rematch)
-- [ ] README suficient pentru petrecere fără a deschide codul
-- [ ] Ajustări de balans (dacă e cazul) documentate în Jurnal
+**Acceptance criteria:**
+- [x] `config/bot_chat/` floors: swears ≥250, general ≥240, 15 roles × ≥40; new categories; tokens `{vorbitor}` `{aliat}`; zero unknown tokens
+- [x] Intent classifier: accuse / defend / swear-at / agree / goof (and related)
+- [x] Each player gets a persona at start; heat/beliefs update from chat + night + lynch; night targets use beliefs with noise
+- [x] Live reactions with delay + caps; reactive lines do not chain except one optional counter-swear hop
+- [x] Style layer: short / typo / no leftover `{token}`
+- [x] Views never leak `memory` / `persona` / `beliefs` / `botMemory`
+- [x] `npm test` passes; `node test/simulate.js 500` journaled; no main faction over ~55%
 
-### Prompt de copiat (Faza 6)
+### Copy-paste prompt (Phase 4.6)
 
 ```text
-Citește SPEC.md și MASTER_PLAN.md. Implementează DOAR Faza 6 (robustețe, unelte, livrare).
+Read SPEC.md and MASTER_PLAN.md. Implement ONLY Phase 4.6 (human-like bot engine). Do not renumber Phases 5 and 6.
 
-- Preluare de către bot: jucătorul deconectat mai mult de 45s e marcat AFK și boții îi joacă acțiunile; la reconectare redevine uman imediat; TV-ul arată discret starea de conexiune a fiecăruia.
-- Rematch: buton pe TV care resetează camera fără restart de server, păstrând jucătorii conectați.
-- Panou de debug pe TV, activat de config.devMode: sari peste fază, forțează rolul unui jucător, mod accelerat (noapte 15s / zi 30s), adaugă sau scoate boți.
-- Robustețe: validare pe toate handler-ele de socket, astfel încât un payload invalid de la client să nu poată doborî serverul; log de erori în fișier; try/catch în jurul buclei de fază.
-- Balansare: rulează `node test/simulate.js 500`, compară cu distribuția notată în jurnalul Fazei 3 și ajustează dacă o facțiune depășește ~55% win rate; documentează în MASTER_PLAN.md exact ce ai schimbat și de ce.
-- README.md: instalare pe Linux, pornire, cum se conectează TV-ul și telefoanele, unitate systemd opțională, tabelul complet al celor 20 de roluri cu regulile, secțiune de depanare (port blocat de firewall, telefon care nu vede serverul, TV cu browser vechi).
+Implementation language: English for code, comments, tests, commit message, and the journal. Player-facing chat templates stay Romanian. Do not write the implementation in Romanian.
 
-Criterii de acceptare: `npm test` și simulatorul trec; pot rula două meciuri consecutive fără restart; README-ul e suficient ca să pornesc jocul la o petrecere fără să deschid codul.
+- Double config/bot_chat packs via scripts/gen_bot_chat.js: swears ≥250, general ≥240, each role ≥40. Keep existing categories. Add agree, disagree, swear_back, react_swear, defend_other, short, question, scold. New tokens: {vorbitor} {aliat}. Validator rejects unknown tokens.
+- src/chatIntent.js: lexicon classifier (accuse, defend, self_defense, agree, disagree, swear, swear_at, goof, claim, question, vote_pressure, grief, neutral). detectPolarity stays a thin wrapper.
+- src/botPersona.js: assign once in startGame (all 20). Archetypes hothead / sheep / lurker / lawyer / clown / paranoid / quiet with sliders talkativeness, delayBias, aggression, loyalty, sloppiness, contrarian.
+- src/botBelief.js: per-bot beliefs {cartel, town, solo, heat}. Priors from remaining counts; Cartel locks teammates. Update on chat, night info, and revealed lynch. End of day heat *= 0.7. suspicionScore wraps heat + votes + knowledge.
+- Night actions in src/bots.js use beliefs (investigator/detector high-heat uninvestigated; doctor protect low-heat town or self; escort high cartel; lookout high heat; godfather high town; SK accusers; pyro douse town) with 20–30% noise. Dumb town (chitarist / cenzor / trombonist) uses beliefs at ~0.3x.
+- src/botReact.js + live timers: react to insults, accusations, ally defense, swearing, agree, goof. Delay lerp(300ms, 8000ms, delayBias). Caps: 2 reactions/bot/day, 1 per 8s, max 4 per incoming message. reactive:true does not chain except one optional 30% counter-swear hop. Headless: sync reactions after each wave.
+- src/botStyle.js: sloppiness mutations (drop diacritics, shorten, typo, strip punct, extra swear). Never leave {token}. Do not smash mention names.
+- game_config.botChat knobs: reactChance, maxReactPerDay, styleChance, beliefNoise, heatDecay.
+- Views omit memory / persona / beliefs / botMemory.
+- Tests: test/chatIntent.test.js, test/botBelief.test.js, test/botReact.test.js, test/botStyle.test.js; raise botChat floors; views still leak-free. Then node test/simulate.js 500 (seed 19800823). Tune only belief weights / noise / Cartel avoid if a faction exceeds ~55%.
 
-La final: actualizează MASTER_PLAN.md — marchează Faza 6 DONE, proiect complet = Da, listează bugurile cunoscute rămase. Commit: "Faza 6: robustete, unelte de debug, README".
+At the end: update MASTER_PLAN.md — Phase 4.6 DONE, English journal with the win table, current state next = 5.
 ```
 
 ---
 
-## Cum folosești acest plan
+## Phase 5 — Retro '80 TV look + mobile polish
 
-1. Deschide un **chat nou**.
-2. Copiază **promptul** fazei din „Stare curentă → Fază următoare”.
-3. După ce agentul termină: verifică criteriile, testează pe telefon dacă e cazul, notează buguri în secțiunea de mai sus.
-4. Repetă până Faza 6.
+**Status:** PENDING
+
+**Goal:** CSS/UI only. Do not change game rules.
+
+**Acceptance criteria:**
+- [ ] TV readable at 1080p from a distance, one screen, no scroll
+- [ ] Phone usable one-handed (targets ≥ 48px)
+- [ ] Game still works (`npm test` + a smoke play)
+
+### Copy-paste prompt (Phase 5)
+
+```text
+Read SPEC.md and MASTER_PLAN.md. Implement ONLY Phase 5 (retro '80 TV look + mobile polish). Do not change game logic.
+
+Implementation language: English for code, comments, tests, commit message, and the journal. Player-facing UI copy stays Romanian.
+
+- public/css/style.css: neon palette (amber, blood red, magenta on dark), pixel/mono font with a local fallback, light scanline/tape textures, no heavy dependencies.
+- TV Main Stage from the design doc: top banner with phase + huge timer, 20 artists as audio cassettes with stage names, dead players greyscale with a red X and revealed role, bottom ticker mixing public chat and the event journal.
+- Transitions: Night blacks out (power cut at the Casa de Cultură); Day comes back with a large morning recap for a few seconds before debate.
+- Thematic victory screen, different per winning faction.
+- 1080p TV: readable from ~3 meters, one screen, no scroll.
+- Mobile polish: tap targets ≥ 48px, good contrast in a dark room, navigator.vibrate() on phase change, viewport that blocks accidental zoom.
+
+Acceptance: TV looks right on 1080p and is readable from a distance; phone is comfortable one-handed; the game works as before.
+
+At the end: update MASTER_PLAN.md (Phase 5 DONE, journal, current state → phase 6). Commit: "Phase 5: retro 80s look".
+```
+
+---
+
+## Phase 6 — Robustness, debug tools, shipping
+
+**Status:** PENDING
+
+**Goal:** AFK→bot, rematch, debug panel, validation, balance, README.
+
+**Acceptance criteria:**
+- [ ] `npm test` + simulator pass
+- [ ] Two matches in a row without a server restart (rematch)
+- [ ] README is enough to run a party without opening the code
+- [ ] Balance tweaks (if any) recorded in the Journal
+
+### Copy-paste prompt (Phase 6)
+
+```text
+Read SPEC.md and MASTER_PLAN.md. Implement ONLY Phase 6 (robustness, tools, shipping).
+
+Implementation language: English for code, comments, tests, commit message, and the journal. Player-facing UI copy stays Romanian.
+
+- Bot takeover: a player disconnected longer than 45s is marked AFK and bots play their actions; on reconnect they are human again immediately; TV shows a discreet connection mark.
+- Rematch: TV button that resets the room without restarting the server, keeping connected players.
+- TV debug panel when config.devMode is on: skip phase, force a player's role, fast mode (night 15s / day 30s), add or remove bots.
+- Robustness: validate every socket handler so a bad client payload cannot crash the server; file error log; try/catch around the phase loop.
+- Balance: run `node test/simulate.js 500`, compare with the Phase 3 / 4.5 / 4.6 journal tables, and tune only if a faction exceeds ~55% win rate; document what changed and why.
+- README.md: Linux install, start, how TV and phones connect, optional systemd unit, the 20-role table, troubleshooting (firewall port, phone cannot see the server, old TV browser).
+
+Acceptance: `npm test` and the simulator pass; two matches in a row without a restart; README is enough to start the game at a party without opening the code.
+
+At the end: update MASTER_PLAN.md — mark Phase 6 DONE, project complete = Yes, list remaining known bugs. Commit: "Phase 6: robustness, debug tools, README".
+```
+
+---
+
+## How to use this plan
+
+1. Open a **new chat**.
+2. Copy the phase prompt from “Stare curentă → Fază următoare”.
+3. After the agent finishes: check the criteria, test on a phone if needed, note bugs above.
+4. Repeat until Phase 6. Phases 4.5 and 4.6 are inserts between 4 and 5; do not renumber.

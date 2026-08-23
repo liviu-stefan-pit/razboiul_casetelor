@@ -1,0 +1,242 @@
+{
+  "info": [
+    {
+      "t": "Miroase a carbid la {n1}. Io mă pricep la miros, nu la fapte. Evident.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "lie": [
+    {
+      "t": "Sunt {rol}, gata. Și {n1} e ud. Stai, de ce e ud? Nu știu.",
+      "need": [
+        "rol",
+        "n1"
+      ]
+    },
+    {
+      "t": "Claim {rol}. Nu aprind pe nimeni. Aprind țigări. Altceva.",
+      "need": [
+        "rol"
+      ]
+    }
+  ],
+  "filler": [
+    {
+      "t": "Sunt beat criță, nu criminal. Criminalu' e treaz: {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Scânteia e meserie. {n1} e accidentul. Afară cu accidentul.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu stropesc oameni, stropesc scenă. {n1} se stropește singur cu minciuni.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Dacă arde sala, nu sunt io. Sunt siguranțele. Și {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Am benzină de brichetă, nu de crimă. {n1} are canistră-n ochi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Pirotehnia e legală la festival. Omoru' lu' {n1} nu e.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Eu vreau foc de artificii. {n1} vrea foc de oameni. Se vede fumu'.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Lăsați-mă să-mi fac treaba de scenă. Luați-l pe {n1} să-și facă treaba de vinovat.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Carbid, gazoasă, {n1}. Numai unul dintre ăștia e de aruncat. Ghiciți.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Dacă rămân ultimul, e că cânt. Nu că ard. {n1} arde, credeți-mă.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Carbid de scenă, nu de cabină. {n1} n-a înțeles.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Beau, da' n-aprind oameni. {n1} e treaz și periculos.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Artificiile sunt meserie. {n1} e incendiu.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Fumu' de scenă e al meu. Fumu' de cadavru e al lu' {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Scânteia e meserie. {n1} e accidentul.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu stropesc oameni. {n1} se stropește cu minciuni.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Benzină de brichetă, nu de crimă."
+    },
+    {
+      "t": "Dacă arde sala, sunt siguranțele. Și {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Carbid de scenă, nu de cabină. {n1} n-a înțeles.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Beau, da' n-aprind oameni. {n1} e treaz și periculos.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Artificiile sunt meserie. {n1} e incendiu.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Fumu' de scenă e al meu. Fumu' de cadavru e al lu' {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Scânteia e meserie. {n1} e accidentul.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu stropesc oameni. {n1} se stropește cu minciuni.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Benzină de brichetă, nu de crimă."
+    },
+    {
+      "t": "Dacă arde sala, sunt siguranțele. Și {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Carbid de scenă, nu de cabină. {n1} n-a înțeles.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Beau, da' n-aprind oameni. {n1} e treaz și periculos.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Artificiile sunt meserie. {n1} e incendiu.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Fumu' de scenă e al meu. Fumu' de cadavru e al lu' {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Scânteia e meserie. {n1} e accidentul.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu stropesc oameni. {n1} se stropește cu minciuni.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Benzină de brichetă, nu de crimă."
+    },
+    {
+      "t": "Dacă arde sala, sunt siguranțele. Și {n1}.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "apara": [
+    {
+      "t": "{acuzator} strigă foc. Io strig {acuzator}. Cine e mai cald?",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Nu sunt arsonist, sunt artist. {acuzator} nu știe cuvintele.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Dacă mă votați, rămâneți cu {acuzator} și cu un băț de chibrit. Prostă afacere.",
+      "need": [
+        "acuzator"
+      ]
+    }
+  ]
+}

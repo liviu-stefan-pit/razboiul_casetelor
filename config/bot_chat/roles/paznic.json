@@ -1,0 +1,181 @@
+{
+  "info": [
+    {
+      "t": "Am pândit cabina lu' {tinta}. Au bătut la ușă: {vizitatori}. Notați-vă.",
+      "need": [
+        "tinta",
+        "vizitatori"
+      ]
+    },
+    {
+      "t": "{tinta} a avut musafir: {vizitator}. Noaptea nu se fac vizite de curtoazie.",
+      "need": [
+        "tinta",
+        "vizitator"
+      ]
+    },
+    {
+      "t": "Paznicu' raportează: la {tinta} a venit {vizitator}. Ăla n-avea treabă acolo.",
+      "need": [
+        "tinta",
+        "vizitator"
+      ]
+    },
+    {
+      "t": "Am stat cu bâta la {tinta}. Vizitatori: {vizitatori}. Gata procesu'-verbal.",
+      "need": [
+        "tinta",
+        "vizitatori"
+      ]
+    },
+    {
+      "t": "Cine a fost la {tinta}? {vizitatori}. Cine minte că n-a fost, e prost ori e vinovat.",
+      "need": [
+        "tinta",
+        "vizitatori"
+      ]
+    },
+    {
+      "t": "{inj}, {vizitator} s-a plimbat la {tinta} azi-noapte. Io nu dorm, ăla nu e înger.",
+      "need": [
+        "tinta",
+        "vizitator"
+      ]
+    }
+  ],
+  "lie": [
+    {
+      "t": "Am păzit pe {tinta} și n-a venit nimeni. Ori e plictisitor, ori ucigașu' a fost altundeva.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Cabina lu' {tinta} a rămas pustie. Asta e și o veste, nu numai tăcere.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Niciun pas la {tinta}. Deci moartea a bătut la altă ușă.",
+      "need": [
+        "tinta"
+      ]
+    }
+  ],
+  "filler": [
+    {
+      "t": "Am insomnie și bâta. Voi aveți vinovați. Târg corect."
+    },
+    {
+      "t": "Nu mă întrebați ce-am visat. N-am visat. Am pândit."
+    },
+    {
+      "t": "Ușa care nu scârțâie e ușa pe care n-am fost io."
+    },
+    {
+      "t": "Casa de Cultură are un paznic. Are și morți. Paznicu' e treaz, morții nu."
+    },
+    {
+      "t": "Insomnia mea e slujbă. A voastră e frică."
+    },
+    {
+      "t": "Am văzut uși. Am văzut oameni. Am văzut mincinoși."
+    },
+    {
+      "t": "Bâta stă, ochii nu."
+    },
+    {
+      "t": "Noaptea e a mea. Ziua v-o dau vouă, nu o stricați."
+    },
+    {
+      "t": "Proces-verbal, nu poezie. {n1} e în el ori nu e.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Ușa care nu scârțâie e ușa pe care n-am fost."
+    },
+    {
+      "t": "Dacă pic, rămâneți fără ochi."
+    },
+    {
+      "t": "Am pândit. Voi ați dormit. Diferență."
+    },
+    {
+      "t": "Insomnia mea e slujbă. A voastră e frică."
+    },
+    {
+      "t": "Am văzut uși. Am văzut oameni. Am văzut mincinoși."
+    },
+    {
+      "t": "Bâta stă, ochii nu."
+    },
+    {
+      "t": "Noaptea e a mea. Ziua v-o dau vouă, nu o stricați."
+    },
+    {
+      "t": "Proces-verbal, nu poezie. {n1} e în el ori nu e.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Ușa care nu scârțâie e ușa pe care n-am fost."
+    },
+    {
+      "t": "Dacă pic, rămâneți fără ochi."
+    },
+    {
+      "t": "Am pândit. Voi ați dormit. Diferență."
+    },
+    {
+      "t": "Insomnia mea e slujbă. A voastră e frică."
+    },
+    {
+      "t": "Am văzut uși. Am văzut oameni. Am văzut mincinoși."
+    },
+    {
+      "t": "Bâta stă, ochii nu."
+    },
+    {
+      "t": "Noaptea e a mea. Ziua v-o dau vouă, nu o stricați."
+    },
+    {
+      "t": "Proces-verbal, nu poezie. {n1} e în el ori nu e.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Ușa care nu scârțâie e ușa pe care n-am fost."
+    },
+    {
+      "t": "Dacă pic, rămâneți fără ochi."
+    },
+    {
+      "t": "Am pândit. Voi ați dormit. Diferență."
+    }
+  ],
+  "apara": [
+    {
+      "t": "{acuzator} zice că mint. Io am proces-verbal. El are gură.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Dacă pic paznicu', rămâneți fără ochi. {acuzator} vrea întuneric, ași e?",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Bâta mea nu minte. {acuzator} minte. Alegeți unealta.",
+      "need": [
+        "acuzator"
+      ]
+    }
+  ]
+}

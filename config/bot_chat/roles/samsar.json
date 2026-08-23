@@ -1,0 +1,252 @@
+{
+  "info": [
+    {
+      "t": "Biletele astea nu mint. {n1} mint. Așa, am zis-o.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "lie": [
+    {
+      "t": "Zic drept: io sunt {rol}. Cine nu crede, să vină să-mi vadă mâinile.",
+      "need": [
+        "rol"
+      ]
+    },
+    {
+      "t": "Claim: {rol}. Gata, am zis-o, n-am de ce să mint, {inj}.",
+      "need": [
+        "rol"
+      ]
+    },
+    {
+      "t": "Fraților, io fac treaba de {rol}. {n1} e problema, nu io.",
+      "need": [
+        "rol",
+        "n1"
+      ]
+    },
+    {
+      "t": "Da, sunt {rol}. Vreți raport, vi-l dau. Vreți sânge, luați-l pe {n1}.",
+      "need": [
+        "rol",
+        "n1"
+      ]
+    }
+  ],
+  "filler": [
+    {
+      "t": "Io, samsaru', zic că {n1} e de vină. Simt lanțul, da' nu al meu. Al lui.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cartelu'? Ce Cartel, băi? Io cânt. {n1} nu cântă, {n1} calculează.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "{inj}, hai s-o lăsăm pe {n1}, că ăla tace de se aude banda lui.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu fiți proști, {n1} e prea curat ca să fie curat.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io am dormit. {n1} n-a dormit. Oamenii care n-au dormit au treabă.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Am anulat io un loc la spectacol, nu un om. {n1} anulează oameni.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Votu' e sfânt. Al lu' {n1} e fals, simt cernelu'.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cine se joacă cu urnele e {n1}, nu samsaru' de bilete.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Eu vând locuri. {n1} vinde suflete. Diferență de preț.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Biletul e număr. {n1} e problemă. Problemele se anulează la zi, nu noaptea.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Urna e a noastră. {n1} o vrea a lui.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Am anulat un loc, nu un om. {n1} anulează oameni.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Votu' e sfânt. Al lu' {n1} e fals.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cine se joacă cu urnele e {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Eu vând locuri. {n1} vinde suflete.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cerneala mint. {n1} mint mai tare.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Bilet, ștampilă, {n1}. Ghiciți cine pică.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Biletul e număr. {n1} e problemă. Problemele se anulează la zi, nu noaptea.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Urna e a noastră. {n1} o vrea a lui.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Am anulat un loc, nu un om. {n1} anulează oameni.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Votu' e sfânt. Al lu' {n1} e fals.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cine se joacă cu urnele e {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Eu vând locuri. {n1} vinde suflete.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cerneala mint. {n1} mint mai tare.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Bilet, ștampilă, {n1}. Ghiciți cine pică.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Biletul e număr. {n1} e problemă. Problemele se anulează la zi, nu noaptea.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Urna e a noastră. {n1} o vrea a lui.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Am anulat un loc, nu un om. {n1} anulează oameni.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Votu' e sfânt. Al lu' {n1} e fals.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cine se joacă cu urnele e {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Eu vând locuri. {n1} vinde suflete.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "apara": [
+    {
+      "t": "{acuzator} dă în mine ca să nu dăm în el. Manual de Cartel, pagina unu. Stai, nu sunt Cartel.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Dacă eram ăla rău, tăceam. Io vorbesc. {acuzator} n-a înțeles psihologia.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Mă, {acuzator}, ți-e frică de votu' meu, nu de vina mea.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "{acuzator} zice că-i anulez votu'. Păi dacă ți-e frică de vot, ești vinovat.",
+      "need": [
+        "acuzator"
+      ]
+    }
+  ]
+}

@@ -7,6 +7,7 @@ const {
   formatInvestigate,
   formatDetect,
   formatLookout,
+  formatProtectSuccess,
 } = require('./events');
 
 const RESULT_INNOCENT = 'Cinstit';
@@ -184,11 +185,16 @@ function resolveNight(state, actions = {}) {
     });
   }
 
+  const blockedSaves = [];
+
   function applyBasicAttack(target, cause) {
     if (!target || !target.alive) return;
     const meta = getRole(target.role);
     if (meta && meta.immunities.basicAttack) return;
-    if (target.protected) return;
+    if (target.protected) {
+      blockedSaves.push({ targetId: target.id, name: target.name, cause });
+      return;
+    }
     addDeath(target, cause);
   }
 
@@ -227,6 +233,19 @@ function resolveNight(state, actions = {}) {
       if (player.alive && player.doused) {
         addDeath(player, 'ignite');
       }
+    }
+  }
+
+  if (isAlive(rocker) && blockedSaves.length) {
+    const act = getAct(actions, rocker.id);
+    const saved = blockedSaves.filter((s) => act && s.targetId === act.targetId);
+    if (saved.length) {
+      privateResults.push({
+        playerId: rocker.id,
+        kind: 'protect_success',
+        text: formatProtectSuccess(saved[0].name),
+        data: { targetId: saved[0].targetId, saved: true },
+      });
     }
   }
 

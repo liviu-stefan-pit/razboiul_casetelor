@@ -1,0 +1,251 @@
+{
+  "info": [
+    {
+      "t": "Solistu' rebutat zice: {n1} e fals. Io sunt rebutat, nu fals. E diferență.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "lie": [
+    {
+      "t": "Sunt {rol}. Am zis-o. Acum uitați-vă la {n1}, că ăla chiar e.",
+      "need": [
+        "rol",
+        "n1"
+      ]
+    },
+    {
+      "t": "Claim: {rol}. Preselecția m-a dat afară, voi nu. Încă.",
+      "need": [
+        "rol"
+      ]
+    }
+  ],
+  "filler": [
+    {
+      "t": "Am fost dat afară la preselecție, nu din viață. {n1} merită inversu'.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cânt singur, omor... metafore. {n1} omoară oameni. Se aude diferența.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Imun la Cartel, nu imun la prostie. Prostia e {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Dacă mafia nu mă poate lua, voi puteți lua pe {n1}. E un târg.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Soloul meu e noaptea. Al lu' {n1} e minciuna de zi. Tăiați minciuna.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Rebutatu' trăiește. {n1} n-ar trebui. Asta e critică muzicală.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu lucrez cu Cartelu'. Lucrez împotriva tuturor. Da' azi împotriva lu' {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Vocea mea e tăiată, a lu' {n1} e furată. Furatu' se huiduie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Lăsați-mă să cânt. Luați-l pe {n1} să tacă definitiv, din vot, nu din cuțit.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Un solist rebutat tot e solist. {n1} e rebut fără voce.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Preselecția m-a tăiat. Voi tăiați pe {n1}. Echitate.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Imun noaptea la Cartel, nu ziua la {n1}. Luați-l.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Soloul meu nu e al vostru. Vinovatul vostru e {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Rebutatu' rămâne. {n1} nu merită refren.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cânt singur, omor metafore. {n1} omoară oameni.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Mafia nu mă poate lua. Voi puteți lua pe {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Vocea mea e tăiată, a lu' {n1} e furată.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Un solist rebutat tot e solist. {n1} e rebut.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Preselecția m-a tăiat. Voi tăiați pe {n1}. Echitate.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Imun noaptea la Cartel, nu ziua la {n1}. Luați-l.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Soloul meu nu e al vostru. Vinovatul vostru e {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Rebutatu' rămâne. {n1} nu merită refren.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cânt singur, omor metafore. {n1} omoară oameni.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Mafia nu mă poate lua. Voi puteți lua pe {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Vocea mea e tăiată, a lu' {n1} e furată.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Un solist rebutat tot e solist. {n1} e rebut.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Preselecția m-a tăiat. Voi tăiați pe {n1}. Echitate.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Imun noaptea la Cartel, nu ziua la {n1}. Luați-l.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Soloul meu nu e al vostru. Vinovatul vostru e {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Rebutatu' rămâne. {n1} nu merită refren.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cânt singur, omor metafore. {n1} omoară oameni.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Mafia nu mă poate lua. Voi puteți lua pe {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Vocea mea e tăiată, a lu' {n1} e furată.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Un solist rebutat tot e solist. {n1} e rebut.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "apara": [
+    {
+      "t": "{acuzator} n-are imunitate la prostie. Io am la atac. Ghici cine e mai periculos ziua.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Mă votați, rămâne Cartelu'. Mă țineți, aveți un aliat ciudat. {acuzator} n-are ofertă.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Nu sunt mafia, {acuzator}. Mafia mă urăște. Asta ar trebui să vă încălzească.",
+      "need": [
+        "acuzator"
+      ]
+    }
+  ]
+}

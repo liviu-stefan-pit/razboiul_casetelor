@@ -12,6 +12,7 @@ const {
   pushChat,
   allowedChatChannels,
 } = require('./gameState');
+const { noteChat } = require('./botMemory');
 
 const ROLE_INFO = Object.fromEntries(rolesJson.map((r) => [r.id, r]));
 const MAX_CHAT = 200;
@@ -278,6 +279,10 @@ function attachSocketHandlers(io, state, meta) {
         at: Date.now(),
       };
       pushChat(state, msg);
+      if (channel === 'public') {
+        noteChat(state, msg);
+        runtime.onPublicChat(msg);
+      }
       emitChatBroadcast(io, state, msg);
       broadcastViews(io, state, meta);
     });

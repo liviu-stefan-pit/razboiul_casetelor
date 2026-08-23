@@ -1,0 +1,154 @@
+{
+  "info": [
+    {
+      "t": "Da, io sunt vinovat. Dați-mă afară. Serios. De ce râdeți?"
+    },
+    {
+      "t": "Votează-mă. Am pile, am voce de lemn, merită huiduiala."
+    }
+  ],
+  "lie": [
+    {
+      "t": "Sunt {rol}! Uitați, am zis-o. Acum dați-mă afară că mint prea frumos.",
+      "need": [
+        "rol"
+      ]
+    },
+    {
+      "t": "Claim de {rol} și dacă nu mă credeți, și mai bine. Votați."
+    }
+  ],
+  "filler": [
+    {
+      "t": "Io cânt urât și dorm bine. {n1} cântă frumos și omoară. Alegeți urâtul.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Dacă mă lăsați în viață, vă stric festivalu' cu vocea. E o amenințare artistică."
+    },
+    {
+      "t": "Afonu' vrea scenă. Scena de huiduială. Hai, nu fiți zgârciți."
+    },
+    {
+      "t": "M-a pus mama să cânt. M-ați pus voi să mor. E corect, dați-i."
+    },
+    {
+      "t": "{n1} e vinovat. Și io. Da' io sunt mai ușor de scos, recunoașteți.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Am pile la județeană. De aia trebuie dat afară, că pilele strică muzica."
+    },
+    {
+      "t": "Dacă tot cade lumea noaptea, dați-mă pe mine ziua, să se termine cu mine."
+    },
+    {
+      "t": "Nu sunt Cartel. Sunt mai rău: sunt fals. Falsu' se huiduie, nu se omoară."
+    },
+    {
+      "t": "Haideți, o huiduială pentru Afon. Bis. Io aplaud cu voi."
+    },
+    {
+      "t": "{inj}, dacă nu mă votați, cânt bisul. Nu vreți bisul."
+    },
+    {
+      "t": "O huiduială, vă rog. E tot ce cer. Și un microfon, să-l stric."
+    },
+    {
+      "t": "Pilele mele sunt reale. Vocea nu. Votați vocea."
+    },
+    {
+      "t": "Dacă rămân, cânt. Asta e amenințarea maximă."
+    },
+    {
+      "t": "Da, sunt suspect. Votați. Ce stați?"
+    },
+    {
+      "t": "Nu mă apărați. Apărarea mă omoară."
+    },
+    {
+      "t": "{n1} e vinovat. Și io. Da' io sunt mai ușor.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Bis nedorit. Asta e oferta mea."
+    },
+    {
+      "t": "Sunt fals. Falsu' se huiduie, nu se omoară."
+    },
+    {
+      "t": "O huiduială, vă rog. E tot ce cer. Și un microfon, să-l stric."
+    },
+    {
+      "t": "Pilele mele sunt reale. Vocea nu. Votați vocea."
+    },
+    {
+      "t": "Dacă rămân, cânt. Asta e amenințarea maximă."
+    },
+    {
+      "t": "Da, sunt suspect. Votați. Ce stați?"
+    },
+    {
+      "t": "Nu mă apărați. Apărarea mă omoară."
+    },
+    {
+      "t": "{n1} e vinovat. Și io. Da' io sunt mai ușor.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Bis nedorit. Asta e oferta mea."
+    },
+    {
+      "t": "Sunt fals. Falsu' se huiduie, nu se omoară."
+    },
+    {
+      "t": "O huiduială, vă rog. E tot ce cer. Și un microfon, să-l stric."
+    },
+    {
+      "t": "Pilele mele sunt reale. Vocea nu. Votați vocea."
+    },
+    {
+      "t": "Dacă rămân, cânt. Asta e amenințarea maximă."
+    },
+    {
+      "t": "Da, sunt suspect. Votați. Ce stați?"
+    },
+    {
+      "t": "Nu mă apărați. Apărarea mă omoară."
+    },
+    {
+      "t": "{n1} e vinovat. Și io. Da' io sunt mai ușor.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Bis nedorit. Asta e oferta mea."
+    }
+  ],
+  "apara": [
+    {
+      "t": "{acuzator} are dreptate. Sunt suspect. Votați. Ce stați?",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Nu mă apărați, {inj}. Apărarea mă omoară mai rău decât Cartelu'"
+    },
+    {
+      "t": "Da, {acuzator}, dă-i în mine. Asta e prima idee bună de azi.",
+      "need": [
+        "acuzator"
+      ]
+    }
+  ]
+}

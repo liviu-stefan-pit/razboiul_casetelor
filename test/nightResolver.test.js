@@ -25,6 +25,11 @@ describe('nightResolver', () => {
     }));
     assert.equal(result.newState.players.find((p) => p.id === 'victim').alive, true);
     assert.equal(result.deaths.length, 0);
+    const priv = privateOf(result, state, 'rocker');
+    assert.ok(priv);
+    assert.equal(priv.kind, 'protect_success');
+    assert.equal(priv.data.saved, true);
+    assert.equal(priv.data.targetId, 'victim');
   });
 
   it('Rockerul salvează de la atacul de bază al Solistului', () => {

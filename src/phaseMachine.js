@@ -1,13 +1,24 @@
 'use strict';
 
-const { createGameState, startGame, adoptResolvedState, hasNightAction, getPlayerById } = require('./gameState');
+const {
+  createGameState,
+  startGame,
+  adoptResolvedState,
+  hasNightAction,
+  getPlayerById,
+  pushChat,
+} = require('./gameState');
 const { resolveNight } = require('./nightResolver');
 const { resolveVotes } = require('./dayResolver');
 const { checkWin } = require('./winConditions');
 const { applyBotNightActions, applyBotDayChat, applyBotVotes, followGodfatherTarget } = require('./bots');
+const { maybeBotLine } = require('./botChat');
+const { ingestNightKnowledge, noteChat } = require('./botMemory');
+const { applyLynchBelief, decayHeats } = require('./botBelief');
+const { resetDayReacts, collectReactions, produceReaction } = require('./botReact');
 const { getRole } = require('./roles');
 const { formatWin, formatNightFall } = require('./events');
-const { randomFn } = require('./roleAssignment');
+const { randomFn, shuffle } = require('./roleAssignment');
 
 const RESOLVE_MS = 2500;
 
@@ -38,6 +49,7 @@ function enterDay(state) {
   state.phase = 'day';
   state.votes = {};
   state.endsAt = null;
+  resetDayReacts(state);
 }
 
 function enterGameOver(state, winners) {
@@ -64,8 +76,10 @@ function gameOverPayload(state) {
 }
 
 function resolveNightPhase(state, extra = {}) {
+  const actionsSnapshot = { ...(state.nightActions || {}) };
   const result = resolveNight(state, state.nightActions || {});
   adoptResolvedState(state, result.newState);
+  ingestNightKnowledge(state, result.privateResults, actionsSnapshot);
   state.nightActions = {};
   state.lastNightDeaths = result.deaths || [];
   state.privateInbox = {};
@@ -83,7 +97,12 @@ function resolveDayPhase(state, extra = {}) {
   adoptResolvedState(state, result.newState);
   state.votes = {};
   appendEvents(state, result.publicEvents);
-  if (result.eliminated) recordDeaths(extra.deathsByRole, [result.eliminated]);
+  if (result.eliminated) {
+    recordDeaths(extra.deathsByRole, [result.eliminated]);
+    applyLynchBelief(state, result.eliminated);
+  }
+  const decay = extra.heatDecay != null ? extra.heatDecay : 0.7;
+  decayHeats(state, decay);
   return result;
 }
 
@@ -168,15 +187,23 @@ function runHeadlessGame(config, seed) {
       throw new Error(`Meciul nu s-a terminat (seed=${seed}, zi=${state.dayNumber}, faza=${state.phase})`);
     }
     if (state.phase === 'night') {
-      applyBotNightActions(state, rng);
-      resolveNightPhase(state, { deathsByRole });
+      applyBotNightActions(state, rng, config);
+      resolveNightPhase(state, {
+        deathsByRole,
+        heatDecay: config.botChat && config.botChat.heatDecay,
+      });
       const win = checkWin(state);
       if (win.over) enterGameOver(state, win.winners);
       else enterDay(state);
     } else if (state.phase === 'day') {
-      applyBotDayChat(state, rng, config);
+      applyBotDayChat(state, rng, config, 0);
+      applyBotDayChat(state, rng, config, 1);
+      applyBotDayChat(state, rng, config, 2);
       applyBotVotes(state, rng);
-      resolveDayPhase(state, { deathsByRole });
+      resolveDayPhase(state, {
+        deathsByRole,
+        heatDecay: config.botChat && config.botChat.heatDecay,
+      });
       const win = checkWin(state);
       if (win.over) enterGameOver(state, win.winners);
       else {
@@ -249,6 +276,61 @@ function createPhaseRuntime(state, config, hooks = {}) {
     broadcast();
   }
 
+  function emitBotChat(msg) {
+    if (!msg) return;
+    pushChat(state, msg);
+    noteChat(state, msg);
+    if (hooks.onChat) hooks.onChat(msg);
+    broadcast();
+  }
+
+  function scheduleReactions(msg, opts = {}) {
+    if (!msg || state.phase !== 'day') return;
+    const picked = collectReactions(state, msg, rng, config, opts);
+    for (const item of picked) {
+      const jt = setTimeout(() => {
+        if (state.phase !== 'day') return;
+        const bot = state.players.find((p) => p.id === item.botId);
+        const reply = produceReaction(state, bot, item.trigger, rng, config);
+        if (!reply) return;
+        emitBotChat(reply);
+        if (!opts.chain && item.trigger.kind === 'insulted' && rng() < 0.3) {
+          scheduleReactions(reply, { chain: true, onlyCounterSwear: true });
+        }
+      }, item.delayMs);
+      timers.chat.push(jt);
+    }
+  }
+
+  function onPublicChat(msg) {
+    scheduleReactions(msg);
+  }
+
+  function scheduleChatWaves(dayMs) {
+    const fractions = [0.08, 0.42, 0.72];
+    for (let wave = 0; wave < 3; wave++) {
+      const base = Math.floor(dayMs * fractions[wave]);
+      const t = setTimeout(() => {
+        if (state.phase !== 'day') return;
+        const bots = shuffle(state.players.filter((p) => p.isBot && p.alive), rng);
+        let acc = 0;
+        for (const bot of bots) {
+          const delay = acc;
+          acc += 250 + Math.floor(rng() * 800);
+          const jt = setTimeout(() => {
+            if (state.phase !== 'day') return;
+            const msg = maybeBotLine(state, bot, rng, config, wave);
+            if (!msg) return;
+            emitBotChat(msg);
+            scheduleReactions(msg);
+          }, delay);
+          timers.chat.push(jt);
+        }
+      }, base);
+      timers.chat.push(t);
+    }
+  }
+
   function enterDayLive() {
     enterDay(state);
     state._botsVoted = false;
@@ -256,11 +338,8 @@ function createPhaseRuntime(state, config, hooks = {}) {
     const voteWindow = (config.botVoteWindowSec || 10) * 1000;
     state.endsAt = Date.now() + dayMs;
     emitPhase();
-    const chats = applyBotDayChat(state, rng, config);
-    if (hooks.onChat) {
-      for (const msg of chats) hooks.onChat(msg);
-    }
     broadcast();
+    scheduleChatWaves(dayMs);
 
     const untilVote = Math.max(0, dayMs - voteWindow);
     timers.botVote = setTimeout(() => {
@@ -280,7 +359,7 @@ function createPhaseRuntime(state, config, hooks = {}) {
     enterNight(state);
     const nightMs = (config.nightDurationSec || 60) * 1000;
     state.endsAt = Date.now() + nightMs;
-    applyBotNightActions(state, rng);
+    applyBotNightActions(state, rng, config);
     appendEvents(state, [{ type: 'night', text: formatNightFall() }]);
     emitEvents([{ type: 'night', text: formatNightFall() }]);
     emitPhase();
@@ -309,7 +388,10 @@ function createPhaseRuntime(state, config, hooks = {}) {
     if (state.phase !== 'day') return;
     clearTimers();
     ensureBotVotes();
-    const result = resolveDayPhase(state, { deathsByRole });
+    const result = resolveDayPhase(state, {
+      deathsByRole,
+      heatDecay: config.botChat && config.botChat.heatDecay,
+    });
     emitEvents(result.publicEvents);
     const win = checkWin(state);
     if (win.over) {
@@ -395,6 +477,7 @@ function createPhaseRuntime(state, config, hooks = {}) {
     begin,
     submitNightAction,
     submitVote,
+    onPublicChat,
     destroy,
     deathsByRole,
   };

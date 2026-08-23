@@ -4,6 +4,9 @@ const crypto = require('crypto');
 const names = require('../config/names.json');
 const { assignRoles, randomFn } = require('./roleAssignment');
 const { getRole } = require('./roles');
+const { resetBotMemory } = require('./botMemory');
+const { assignPersona } = require('./botPersona');
+const { initBeliefs } = require('./botBelief');
 
 function usedNameSet(players) {
   return new Set(players.map((p) => p.name.toLowerCase()));
@@ -34,6 +37,7 @@ function createPlayer({ name, isBot = false, id = null }) {
     protected: false,
     doused: false,
     selfProtectedLastNight: false,
+    memory: { lastNight: null, knowledge: {} },
   };
 }
 
@@ -56,6 +60,7 @@ function createGameState(config) {
     cancelledVoteIds: [],
     visits: {},
     afonWon: false,
+    botMemory: null,
   };
 }
 
@@ -207,8 +212,15 @@ function startGame(state, opts = {}) {
     player.doused = false;
     player.selfProtectedLastNight = false;
     player.revealedRole = null;
+    player.memory = { lastNight: null, knowledge: {}, beliefs: {}, reactsToday: 0, lastReactAt: 0 };
+    assignPersona(player, rng);
   }
   resetLoopFields(state);
+  resetBotMemory(state);
+  for (const player of state.players) {
+    if (!player.persona) assignPersona(player, rng);
+    initBeliefs(player, state);
+  }
   state.phase = 'night';
   state.dayNumber = 1;
   state.endsAt = null;

@@ -1,0 +1,184 @@
+{
+  "info": [
+    {
+      "t": "Votul meu contează dublu. Țineți minte când vă uitați la {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cenzura zice: {n1} iese din program. Am semnat, am ștampilat.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "lie": [
+    {
+      "t": "Am un dosar pe {n1}. Nu vi-l arăt. E secret de județeană.",
+      "need": [
+        "n1"
+      ]
+    }
+  ],
+  "filler": [
+    {
+      "t": "Tovarăși, păstrați linia partidului: un vinovat pe zi, nu doi."
+    },
+    {
+      "t": "Eu nu cânt noaptea. Eu cânt la urne. Și cânt tare."
+    },
+    {
+      "t": "Dacă egalați, rămâneți toți. Eu nu accept egal la huiduială."
+    },
+    {
+      "t": "Cenzoru' e treaz. Cartelu' speră că dorm. Nu dorm."
+    },
+    {
+      "t": "Am ștampilă, am nervi, am două voturi. Folosiți-mă ca lumea."
+    },
+    {
+      "t": "Nu-mi place playback-ul. Nu-mi place tăcerea. Nu-mi place {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Județeana mă întreabă cine e vinovat. Io zic {n1} și semnez.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Un vot de-al meu face cât două guri. {n1}, te-am numărat de două ori.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu sunt doctor, nu sunt mixer. Sunt birou. Și biroul zice afară cu {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Se aprobă huiduiala pe {n1}. Se respinge mila.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Ștampila mea e grea. Folosiți-o pe cine trebuie."
+    },
+    {
+      "t": "Două voturi, un nerv, zero răbdare."
+    },
+    {
+      "t": "Cenzura nu doarme. Cartelu' speră că da."
+    },
+    {
+      "t": "Se aprobă huiduiala pe {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Egalul e lașitate. Alegeți."
+    },
+    {
+      "t": "Biroul zice {n1}. Semnez.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu cânt noaptea. Cânt la urne."
+    },
+    {
+      "t": "Linia partidului: un vinovat pe zi."
+    },
+    {
+      "t": "Ștampila mea e grea. Folosiți-o pe cine trebuie."
+    },
+    {
+      "t": "Două voturi, un nerv, zero răbdare."
+    },
+    {
+      "t": "Cenzura nu doarme. Cartelu' speră că da."
+    },
+    {
+      "t": "Se aprobă huiduiala pe {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Egalul e lașitate. Alegeți."
+    },
+    {
+      "t": "Biroul zice {n1}. Semnez.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu cânt noaptea. Cânt la urne."
+    },
+    {
+      "t": "Linia partidului: un vinovat pe zi."
+    },
+    {
+      "t": "Ștampila mea e grea. Folosiți-o pe cine trebuie."
+    },
+    {
+      "t": "Două voturi, un nerv, zero răbdare."
+    },
+    {
+      "t": "Cenzura nu doarme. Cartelu' speră că da."
+    },
+    {
+      "t": "Se aprobă huiduiala pe {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Egalul e lașitate. Alegeți."
+    },
+    {
+      "t": "Biroul zice {n1}. Semnez.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu cânt noaptea. Cânt la urne."
+    }
+  ],
+  "apara": [
+    {
+      "t": "{acuzator} vrea să taie cenzura. Asta e linie dușmană, tovarăși.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Mă votați pe mine, omul cu două voturi? Atunci meritați noaptea.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Dosarul meu e curat. Al lu' {acuzator} nu. Simt miros de tuș și de minciună.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Cenzoru' nu se dă afară la mijlocul festivalului. E nelogic, e {acuzator}.",
+      "need": [
+        "acuzator"
+      ]
+    }
+  ]
+}
