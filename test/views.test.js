@@ -275,6 +275,30 @@ describe('buildPlayerView / buildTvView', () => {
     assert.equal(view.announcement.subjects[0].role, 'chitarist');
   });
 
+  it('dead players carry a public killed-by gloss, living players do not', () => {
+    const state = deckState({ phase: 'day', dayNumber: 2 });
+    const dead = state.players.find((p) => p.role === 'chitarist');
+    const living = state.players.find((p) => p.role === 'sunetist');
+    dead.alive = false;
+    dead.revealedRole = dead.role;
+    dead.deathCause = 'mafia';
+    dead.deathCauses = ['mafia'];
+    const view = buildPlayerView(state, living.id);
+    const deadRow = view.players.find((p) => p.id === dead.id);
+    const liveRow = view.players.find((p) => p.id === living.id);
+    assert.equal(deadRow.killedBy[0].plain, 'Mafia');
+    assert.equal(liveRow.killedBy, undefined);
+    assert.equal(view.lastNightDeaths.length, 0);
+    state.lastNightDeaths = [{
+      name: dead.name,
+      role: dead.role,
+      cause: 'sk',
+      causes: ['sk'],
+    }];
+    const morning = buildPlayerView(state, living.id);
+    assert.equal(morning.lastNightDeaths[0].killedBy[0].plain, 'Serial Killer');
+  });
+
   it('la gameover toată lumea vede rolurile', () => {
     const state = deckState({ phase: 'gameover', dayNumber: 4 });
     state.winners = ['brigada'];
@@ -284,5 +308,30 @@ describe('buildPlayerView / buildTvView', () => {
     for (const p of view.players) {
       assert.ok(p.role);
     }
+    assert.ok(view.deck && view.deck.length);
+    assert.ok(view.rules && view.rules.cumSeJoaca);
+    assert.ok(view.winLabels.brigada.plain);
+    assert.equal(view.you.won, true);
+  });
+
+  it('you.won is false for Cartel when town wins, true when Cartel wins', () => {
+    const townWin = deckState({ phase: 'gameover', dayNumber: 4 });
+    townWin.winners = ['brigada'];
+    const maf = townWin.players.find((p) => p.faction === 'cartel');
+    const town = townWin.players.find((p) => p.faction === 'brigada');
+    assert.equal(buildPlayerView(townWin, maf.id).you.won, false);
+    assert.equal(buildPlayerView(townWin, town.id).you.won, true);
+
+    const cartelWin = deckState({ phase: 'gameover', dayNumber: 3 });
+    cartelWin.winners = ['cartel'];
+    assert.equal(buildPlayerView(cartelWin, maf.id).you.won, true);
+
+    const afonWin = deckState({ phase: 'gameover', dayNumber: 2 });
+    afonWin.winners = ['afon', 'brigada'];
+    const afon = afonWin.players.find((p) => p.role === 'afon');
+    const afonTown = afonWin.players.find((p) => p.faction === 'brigada');
+    assert.equal(buildPlayerView(afonWin, afon.id).you.won, true);
+    assert.equal(buildPlayerView(afonWin, afonTown.id).you.won, true);
+    assert.ok(buildTvView(townWin, { joinUrl: 'http://x', qrDataUrl: '', ip: 'x', port: 3000 }).deck.length);
   });
 });

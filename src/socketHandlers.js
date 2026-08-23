@@ -1,7 +1,8 @@
 'use strict';
 
 const rolesJson = require('../config/roles.json');
-const { getRole, formatRoleLabel } = require('./roles');
+const { getRole, formatRoleLabel, getDeckSummary } = require('./roles');
+const { publicRules, playerWon, reasonText, winLabelsMap, killedByList } = require('./rulesCopy');
 const { tallyVotes } = require('./dayResolver');
 const { createPhaseRuntime, gameOverPayload } = require('./phaseMachine');
 const {
@@ -49,6 +50,9 @@ function publicPlayer(p, viewer, state) {
     revealedRoleName: p.revealedRole ? roleDisplayName(p.revealedRole) : null,
     mentionAliases: mentionAliases(p.name),
   };
+  if (!p.alive && (p.deathCause || (p.deathCauses && p.deathCauses.length))) {
+    base.killedBy = killedByList(p.deathCauses && p.deathCauses.length ? p.deathCauses : [p.deathCause]);
+  }
   if (state.phase === 'lobby') {
     base.isBot = p.isBot;
   }
@@ -122,13 +126,23 @@ function buildPlayerView(state, playerId) {
       role: d.role,
       roleName: roleDisplayName(d.role),
       cause: d.cause,
+      killedBy: killedByList(d.causes || [d.cause]),
     })),
     lastNightBulletin: (state.lastNightBulletin || []).map((e) => ({
       type: e.type,
       text: e.text,
     })),
     winners: state.winners || [],
+    winReason: state.winReason || null,
+    winReasonText: reasonText(state.winReason),
+    winLabels: winLabelsMap(),
+    rules: publicRules(),
+    deck: getDeckSummary(state.gameMode),
   };
+  if (state.phase === 'gameover') {
+    view.you.won = playerWon(me, state.winners);
+    view.you.winReason = state.winReason || null;
+  }
   if (me.faction === 'cartel') {
     view.you.teammates = state.players
       .filter((p) => p.faction === 'cartel' && p.id !== me.id)
@@ -164,6 +178,11 @@ function buildTvView(state, meta) {
     defenseTarget: defenseTargetView(state),
     announcement: state.announcement || null,
     winners: state.winners || [],
+    winReason: state.winReason || null,
+    winReasonText: reasonText(state.winReason),
+    winLabels: winLabelsMap(),
+    rules: publicRules(),
+    deck: getDeckSummary(state.gameMode),
   };
 }
 

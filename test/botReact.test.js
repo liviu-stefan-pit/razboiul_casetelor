@@ -232,11 +232,97 @@ describe('botReact', () => {
     assert.equal(insultOk, true);
   });
 
+  it('plain Romanian insult at a named bot is insulted', () => {
+    const human = P('h', 'Gina Basistă', { isBot: false });
+    const bot = P('b', 'Vali Playback', { persona: hothead });
+    const state = { phase: 'day', dayNumber: 1, players: [human, bot], chat: { public: [] } };
+    initBeliefs(bot, state);
+    const picked = collectReactions(state, {
+      channel: 'public',
+      fromId: 'h',
+      fromBot: false,
+      text: 'Vali esti un prost',
+    }, () => 0, { botChat: { reactChance: 1, maxReactPerDay: 2 } });
+    assert.equal(picked.length, 1);
+    assert.equal(picked[0].trigger.kind, 'insulted');
+    assert.equal(picked[0].botId, 'b');
+  });
+
+  it('nameless swear still finds a taker', () => {
+    const human = P('h', 'Gina Basistă', { isBot: false });
+    const bot = P('b', 'Vali Playback', { persona: hothead });
+    const state = { phase: 'day', dayNumber: 1, players: [human, bot], chat: { public: [] } };
+    initBeliefs(bot, state);
+    const picked = collectReactions(state, {
+      channel: 'public',
+      fromId: 'h',
+      fromBot: false,
+      text: 'muie',
+    }, () => 0, { botChat: { reactChance: 1, maxReactPerDay: 4 } });
+    assert.ok(picked.length >= 1);
+    assert.ok(picked[0].trigger.kind === 'join_swear' || picked[0].trigger.kind === 'scold');
+  });
+
+  it('human replies are not blocked by a spent bot-wave budget', () => {
+    const human = P('h', 'Gina Basistă', { isBot: false });
+    const bot = P('b', 'Vali Playback', { persona: hothead });
+    ensurePlayerMemory(bot).reactsToday = 4;
+    const state = { phase: 'day', dayNumber: 1, players: [human, bot], chat: { public: [] } };
+    initBeliefs(bot, state);
+    const picked = collectReactions(state, {
+      channel: 'public',
+      fromId: 'h',
+      fromBot: false,
+      text: 'ce zici Vali?',
+    }, () => 0, { botChat: { reactChance: 1, maxReactPerDay: 2, maxHumanReactsPerDay: 6 } });
+    assert.equal(picked.length, 1);
+    assert.equal(picked[0].trigger.kind, 'addressed');
+  });
+
+  it('addressed replies name the human speaker', () => {
+    const human = P('h', 'Gina Basistă', { isBot: false });
+    const bot = P('b', 'Vali Playback', { persona: hothead });
+    const state = {
+      phase: 'day',
+      dayNumber: 1,
+      players: [human, bot],
+      chat: { public: [] },
+      botMemory: { mentions: {}, accusations: {}, defenses: {}, claims: [], recentIntents: [], daySeen: 1 },
+    };
+    initBeliefs(bot, state);
+    const reply = produceReaction(state, bot, {
+      kind: 'addressed',
+      score: 0.7,
+      speakerId: 'h',
+      humanSpeaker: true,
+    }, rngFrom(3), { botChat: { styleChance: 0 } });
+    assert.ok(reply);
+    assert.ok(reply.mentions.includes('h'), `expected speaker mention in: ${reply.text}`);
+  });
+
+  it('caps bot-to-bot reactions at one', () => {
+    const speaker = P('a', 'Gina Basistă', { persona: hothead });
+    const vali = P('b', 'Vali Playback', { persona: hothead });
+    const dan = P('c', 'Dan Șlagăr', { persona: hothead });
+    const state = { phase: 'day', dayNumber: 1, players: [speaker, vali, dan], chat: { public: [] } };
+    initBeliefs(vali, state);
+    initBeliefs(dan, state);
+    const picked = collectReactions(state, {
+      channel: 'public',
+      fromId: 'a',
+      fromBot: true,
+      text: 'suka blyat Vali',
+      mentions: ['b'],
+    }, () => 0, { botChat: { reactChance: 1, botReactChance: 1, maxReactPerDay: 8 } });
+    assert.ok(picked.length <= 1);
+  });
+
   it('assignPersona sticks an archetype', () => {
     const p = P('x', 'Rodica Refren', { persona: null });
     delete p.persona;
     assignPersona(p, rngFrom(1));
     assert.ok(p.persona.archetype);
+    assert.ok(p.persona.region);
     assert.ok(p.persona.talkativeness >= 0 && p.persona.talkativeness <= 1);
   });
 });

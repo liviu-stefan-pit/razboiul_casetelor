@@ -21,18 +21,32 @@
 
   <section id="lobby">
     <h2>Lobby</h2>
-    <p>Scanează QR-ul de pe telefon (aceeași rețea Wi-Fi):</p>
-    <img id="qr" alt="Cod QR pentru join" width="240" height="240">
-    <p id="join-url">—</p>
-    <p id="count">Jucători: 0/20</p>
-    <p id="mode-label" class="muted">Festival (20)</p>
-    <ul id="player-list"></ul>
-    <p id="mode-row" class="row">
-      <button type="button" id="mode-festival" data-mode="festival" aria-pressed="true">Festival (20)</button>
-      <button type="button" id="mode-concert-mic" data-mode="concert_mic" aria-pressed="false">Concert mic (10)</button>
-      <button type="button" id="start-btn">START</button>
-    </p>
-    <p id="status"></p>
+    <div class="tv-lobby-grid">
+      <div>
+        <p>Scanează QR-ul de pe telefon (aceeași rețea Wi-Fi):</p>
+        <img id="qr" alt="Cod QR pentru join" width="240" height="240">
+        <p id="join-url">—</p>
+        <p id="count">Jucători: 0/20</p>
+        <p id="mode-label" class="muted">Festival (20)</p>
+        <ul id="player-list"></ul>
+        <p id="mode-row" class="row">
+          <button type="button" id="mode-festival" data-mode="festival" aria-pressed="true">Festival (20)</button>
+          <button type="button" id="mode-concert-mic" data-mode="concert_mic" aria-pressed="false">Concert mic (10)</button>
+          <button type="button" id="start-btn">START</button>
+        </p>
+        <p id="status"></p>
+      </div>
+      <aside id="tv-rules-col" class="card tv-rules-col">
+        <h2>Reguli</h2>
+        <ol data-rules="how"></ol>
+        <h2>Cum câștigi</h2>
+        <ul data-rules="wins"></ul>
+        <h2>Glosar</h2>
+        <ul data-rules="gloss"></ul>
+        <h2>Roluri în acest joc</h2>
+        <div data-rules="deck"></div>
+      </aside>
+    </div>
   </section>
 
   <div id="announce-overlay" hidden>
@@ -86,6 +100,7 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="/js/chatFormat.js"></script>
+  <script src="/js/rulesPanel.js"></script>
   <script src="/js/announceOverlay.js"></script>
   <script src="/js/tv_app.js"></script>
 </body>

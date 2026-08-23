@@ -38,15 +38,20 @@ function intensityFrom(folded, flags) {
   return Math.max(0, Math.min(1, n));
 }
 
-function lastPublicSpeakerId(state, exceptId) {
+function lastPublicSpeaker(state, exceptId) {
   if (!state) return null;
   const list = (state.chat && state.chat.public) || [];
   for (let i = list.length - 1; i >= 0; i--) {
     const item = list[i];
     if (!item || !item.fromId || item.fromId === exceptId) continue;
-    return item.fromId;
+    return { id: item.fromId, at: item.at };
   }
   return null;
+}
+
+function lastPublicSpeakerId(state, exceptId) {
+  const last = lastPublicSpeaker(state, exceptId);
+  return last ? last.id : null;
 }
 
 function classifyIntent(text, mentions, opts = {}) {
@@ -57,9 +62,14 @@ function classifyIntent(text, mentions, opts = {}) {
       .map((m) => (m && typeof m === 'object' ? m.id : m))
       .filter(Boolean),
   );
-  const swore = detectSwear(folded) || SWEAR_RE.test(folded);
-  if (swore && !mentionIds.length && isSecondPerson(folded) && opts.lastSpeakerId) {
-    mentionIds = [opts.lastSpeakerId];
+  const swore = detectSwear(folded);
+  if (swore && !mentionIds.length && opts.lastSpeakerId) {
+    const now = opts.now != null ? opts.now : Date.now();
+    const at = opts.lastSpeakerAt;
+    const recent = at == null || now - at < 20000;
+    if (isSecondPerson(folded) || recent) {
+      mentionIds = [opts.lastSpeakerId];
+    }
   }
   const accuse = ACCUSE_RE.test(folded);
   const defend = DEFEND_RE.test(folded);
@@ -103,9 +113,14 @@ function classifyMessage(msg, players, opts = {}) {
   } else if (players) {
     mentions = resolveMentions(msg.text || '', players, { onlyAlive: false });
   }
-  const lastSpeakerId = opts.lastSpeakerId
-    || lastPublicSpeakerId(opts.state, msg.fromId);
-  const classified = classifyIntent(msg.text || '', mentions, { lastSpeakerId });
+  const last = lastPublicSpeaker(opts.state, msg.fromId);
+  const lastSpeakerId = opts.lastSpeakerId || (last && last.id);
+  const lastSpeakerAt = opts.lastSpeakerAt != null ? opts.lastSpeakerAt : (last && last.at);
+  const classified = classifyIntent(msg.text || '', mentions, {
+    lastSpeakerId,
+    lastSpeakerAt,
+    now: opts.now != null ? opts.now : msg.at,
+  });
   return {
     ...classified,
     fromId: msg.fromId || null,

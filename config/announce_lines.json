@@ -198,5 +198,27 @@
       "Reflectoarele mor. Rămâne fâșâitul.",
       "S-a tăiat lumina. Noaptea își face treaba."
     ]
+  },
+  "final": {
+    "titles": [
+      "Final de festival",
+      "Cine urcă la bis",
+      "S-a stins microfonul",
+      "Verdictul sălii",
+      "Aplauze și fluierături",
+      "Gazoasă caldă, scenă goală",
+      "Casa de Cultură închide",
+      "Ultimul refren"
+    ],
+    "lines": [
+      "Festivalul s-a închis. Uite cine urcă la bis.",
+      "Microfonul e jos. Sala a ales câștigătorii.",
+      "S-a tăiat curentul de tot. Rămân doar numele de pe afiș.",
+      "Cenzura a închis registrul. Asta e lista de la bis.",
+      "Reflectoarele găsesc învingătorii. Restul coboară.",
+      "Banda s-a terminat. Aplauze, fluierături, gazoasă caldă.",
+      "Casa de Cultură stinge lumina. Cine a câștigat e pe card.",
+      "Ultimul refren. Iată cine rămâne pe scenă."
+    ]
   }
 }

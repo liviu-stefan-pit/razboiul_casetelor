@@ -322,10 +322,12 @@ function resolveNight(state, actions = {}) {
     const player = byId(newState, death.playerId);
     player.alive = false;
     player.revealedRole = player.role;
+    player.deathCause = death.cause;
+    player.deathCauses = death.causes.slice();
     deaths.push(death);
     publicEvents.push({
       type: 'death',
-      text: formatDeath(player, death.cause),
+      text: formatDeath(player, death.cause, death.causes),
       playerId: player.id,
       role: player.role,
       cause: death.cause,

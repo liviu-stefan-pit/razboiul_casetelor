@@ -27,11 +27,17 @@ function dropDiacritics(text) {
 }
 
 function shorten(text, rng) {
-  const parts = text.split(/[.!?]/).map((s) => s.trim()).filter(Boolean);
-  if (parts.length > 1 && rng() < 0.6) return parts[0];
-  const words = text.split(/\s+/);
-  if (words.length > 6) return words.slice(0, 3 + Math.floor(rng() * 3)).join(' ');
+  const parts = text.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
+  if (parts.length > 1 && rng() < 0.7) return parts[0];
   return text;
+}
+
+function drunkTrail(text, rng) {
+  const raw = String(text || '').trim();
+  if (!raw) return raw;
+  if (raw.endsWith('...')) return raw;
+  if (rng() < 0.55) return `${raw.replace(/[.!]+$/, '')}...`;
+  return raw;
 }
 
 function typo(text, rng) {
@@ -56,15 +62,20 @@ function applyStyle(text, persona, rng, opts = {}) {
   const raw = String(text || '').trim();
   if (!raw) return raw;
   const sloppiness = persona && persona.sloppiness != null ? persona.sloppiness : 0.3;
-  const styleChance = opts.styleChance != null ? opts.styleChance : 0.35;
-  if (rng() > sloppiness * styleChance * 1.5) return raw;
+  const drunkness = persona && persona.drunkness != null ? persona.drunkness : 0.35;
+  const styleChance = opts.styleChance != null ? opts.styleChance : 0.28;
+  if (rng() > sloppiness * styleChance * 1.4) {
+    if (drunkness > 0.62 && rng() < drunkness * 0.18) return drunkTrail(raw, rng);
+    return raw;
+  }
 
   const held = placeholders(raw, opts.protect || []);
   let out = held.text;
   const roll = rng();
-  if (roll < 0.3) out = dropDiacritics(out);
-  else if (roll < 0.5) out = shorten(out, rng);
-  else if (roll < 0.7) out = typo(out, rng);
+  if (roll < 0.28) out = dropDiacritics(out);
+  else if (roll < 0.48) out = shorten(out, rng);
+  else if (roll < 0.72) out = typo(out, rng);
+  else if (drunkness > 0.5 && roll < 0.86) out = drunkTrail(out, rng);
   else out = stripPunct(out);
 
   out = restore(out, held.map).replace(/\s+/g, ' ').trim();

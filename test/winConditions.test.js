@@ -19,7 +19,7 @@ describe('winConditions', () => {
     assert.equal(win.over, true);
   });
 
-  it('cartel câștigă la greutate de vot >= restul, fără SK/Pirotehnist', () => {
+  it('cartel câștigă la greutate de vot > restul, fără SK/Pirotehnist', () => {
     const state = makeState([
       makePlayer('bisnitar'),
       makePlayer('bataus'),
@@ -225,7 +225,7 @@ describe('winConditions', () => {
     assert.equal(win.over, true);
   });
 
-  it('1 Cartel cu kill vs 1 town: Cartelul închide', () => {
+  it('1 Cartel cu kill vs 1 town: jocul continuă (vot 1 = 1, noaptea se joacă)', () => {
     const state = makeState([
       makePlayer('bisnitar'),
       makePlayer('chitarist'),
@@ -233,7 +233,8 @@ describe('winConditions', () => {
       makePlayer('pirotehnist', { alive: false }),
     ]);
     const win = checkWin(state);
-    assert.deepEqual(win.winners, ['cartel']);
+    assert.deepEqual(win.winners, []);
+    assert.equal(win.over, false);
   });
 
   it('1 Cartel cu kill vs Cenzor: jocul continuă (vot 1 < 2)', () => {
@@ -248,19 +249,33 @@ describe('winConditions', () => {
     assert.equal(win.over, false);
   });
 
-  it('2 Cartel cu kill vs Cenzor: Cartelul închide (2 = 2 + kill)', () => {
+  it('2 Cartel vs Cenzor: huiduiala e 2/2, jocul continuă noaptea', () => {
     const state = makeState([
       makePlayer('bisnitar'),
-      makePlayer('bataus'),
+      makePlayer('impostor'),
       makePlayer('cenzor'),
       makePlayer('solist', { alive: false }),
       makePlayer('pirotehnist', { alive: false }),
     ]);
     const win = checkWin(state);
-    assert.deepEqual(win.winners, ['cartel']);
+    assert.deepEqual(win.winners, []);
+    assert.equal(win.over, false);
   });
 
-  it('3 Cartel vs Cenzor + town: Cartelul închide (3 = 3 + kill)', () => {
+  it('după ce Cenzorul moare noaptea, 2 Cartel închid', () => {
+    const state = makeState([
+      makePlayer('bisnitar'),
+      makePlayer('impostor'),
+      makePlayer('cenzor', { alive: false }),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, ['cartel']);
+    assert.equal(win.over, true);
+  });
+
+  it('3 Cartel vs Cenzor + town: vot 3 = 3, jocul continuă', () => {
     const state = makeState([
       makePlayer('bisnitar'),
       makePlayer('bataus'),
@@ -271,7 +286,8 @@ describe('winConditions', () => {
       makePlayer('pirotehnist', { alive: false }),
     ]);
     const win = checkWin(state);
-    assert.deepEqual(win.winners, ['cartel']);
+    assert.deepEqual(win.winners, []);
+    assert.equal(win.over, false);
   });
 
   it('Cartel fără kill vs town 1v1: remiză, nu victorie pe capete', () => {
@@ -369,5 +385,82 @@ describe('winConditions', () => {
       makePlayer('afon', { alive: false }),
     ], { afonWon: true });
     assert.deepEqual(abandonWinners(state), ['afon', 'solist']);
+  });
+
+  it('every closing path has a reason code with copy', () => {
+    const rules = require('../config/rules.json');
+    const cases = [
+      {
+        reason: 'town_cleared',
+        state: makeState([
+          makePlayer('chitarist'),
+          makePlayer('bisnitar', { alive: false }),
+          makePlayer('solist', { alive: false }),
+          makePlayer('pirotehnist', { alive: false }),
+        ]),
+      },
+      {
+        reason: 'cartel_majority',
+        state: makeState([
+          makePlayer('bisnitar'),
+          makePlayer('bataus'),
+          makePlayer('chitarist'),
+          makePlayer('solist', { alive: false }),
+          makePlayer('pirotehnist', { alive: false }),
+        ]),
+      },
+      {
+        reason: 'last_alive',
+        state: makeState([
+          makePlayer('solist'),
+          makePlayer('chitarist', { alive: false }),
+        ]),
+      },
+      {
+        reason: 'duo_solo',
+        state: makeState([
+          makePlayer('afon'),
+          makePlayer('solist'),
+        ]),
+      },
+      {
+        reason: 'stalemate',
+        state: makeState([
+          makePlayer('afon'),
+          makePlayer('trombonist'),
+          makePlayer('solist', { alive: false }),
+          makePlayer('pirotehnist', { alive: false }),
+        ]),
+      },
+      {
+        reason: 'max_days',
+        state: makeState([
+          makePlayer('chitarist'),
+          makePlayer('bisnitar'),
+          makePlayer('solist'),
+        ], { dayNumber: 20, maxDays: 20 }),
+      },
+      {
+        reason: 'no_survivors',
+        state: makeState([
+          makePlayer('solist', { alive: false }),
+          makePlayer('pirotehnist', { alive: false }),
+          makePlayer('chitarist', { alive: false }),
+        ]),
+      },
+    ];
+    for (const item of cases) {
+      const win = checkWin(item.state);
+      assert.equal(win.reason, item.reason);
+      assert.ok(rules.motive[win.reason], win.reason);
+    }
+    const mid = checkWin(makeState([
+      makePlayer('chitarist'),
+      makePlayer('chitarist'),
+      makePlayer('bisnitar'),
+      makePlayer('afon', { alive: false }),
+    ], { afonWon: true }));
+    assert.equal(mid.over, false);
+    assert.equal(mid.reason, 'afon_lynched');
   });
 });

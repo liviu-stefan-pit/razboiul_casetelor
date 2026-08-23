@@ -9,16 +9,32 @@ function nowMs() {
   return Date.now();
 }
 
-function reactionDelayMs(persona, rng) {
+function reactionDelayMs(persona, rng, opts = {}) {
   const t = persona && persona.delayBias != null ? persona.delayBias : 0.4;
   const mid = 300 + (8000 - 300) * t;
   const jitter = 500;
-  return Math.max(300, Math.min(8000, Math.floor(mid + (rng() - 0.5) * jitter * 2)));
+  let delay = Math.max(300, Math.min(8000, Math.floor(mid + (rng() - 0.5) * jitter * 2)));
+  if (opts.humanDirected) delay = Math.min(delay, 3500);
+  return delay;
 }
 
 function canReact(state, bot, now, config, opts = {}) {
   const mem = ensurePlayerMemory(bot);
   const cfg = (config && config.botChat) || {};
+  if (opts.humanSpeaker) {
+    const maxHuman = cfg.maxHumanReactsPerDay != null ? cfg.maxHumanReactsPerDay : 6;
+    if ((mem.humanReactsToday || 0) >= maxHuman) return false;
+    if (opts.insulted) {
+      const cooldown = cfg.insultCooldownMs != null ? cfg.insultCooldownMs : 2000;
+      if (mem.lastInsultReactAt && now - mem.lastInsultReactAt < cooldown) return false;
+      return true;
+    }
+    const cooldown = opts.addressed
+      ? (cfg.addressedCooldownMs != null ? cfg.addressedCooldownMs : 2500)
+      : 8000;
+    if (mem.lastReactAt && now - mem.lastReactAt < cooldown) return false;
+    return true;
+  }
   if (opts.insulted) {
     const maxInsult = cfg.maxInsultReactsPerDay != null ? cfg.maxInsultReactsPerDay : 6;
     if ((mem.insultReactsToday || 0) >= maxInsult) return false;
@@ -26,10 +42,10 @@ function canReact(state, bot, now, config, opts = {}) {
     if (mem.lastInsultReactAt && now - mem.lastInsultReactAt < cooldown) return false;
     return true;
   }
-  const maxPerDay = cfg.maxReactPerDay != null ? cfg.maxReactPerDay : 2;
+  const maxPerDay = cfg.maxReactPerDay != null ? cfg.maxReactPerDay : 4;
   if ((mem.reactsToday || 0) >= maxPerDay) return false;
   const cooldown = opts.addressed
-    ? (cfg.addressedCooldownMs != null ? cfg.addressedCooldownMs : 4000)
+    ? (cfg.addressedCooldownMs != null ? cfg.addressedCooldownMs : 2500)
     : 8000;
   if (mem.lastReactAt && now - mem.lastReactAt < cooldown) return false;
   return true;
@@ -38,6 +54,9 @@ function canReact(state, bot, now, config, opts = {}) {
 function markReacted(bot, at, opts = {}) {
   const mem = ensurePlayerMemory(bot);
   mem.lastReactAt = at != null ? at : nowMs();
+  if (opts.humanSpeaker) {
+    mem.humanReactsToday = (mem.humanReactsToday || 0) + 1;
+  }
   if (opts.insulted) {
     mem.insultReactsToday = (mem.insultReactsToday || 0) + 1;
     mem.lastInsultReactAt = mem.lastReactAt;
@@ -52,6 +71,7 @@ function resetDayReacts(state) {
     if (mem) {
       mem.reactsToday = 0;
       mem.insultReactsToday = 0;
+      mem.humanReactsToday = 0;
     }
   }
 }
@@ -120,9 +140,9 @@ function pickTrigger(bot, classified, msg, state) {
 
   if (classified.hasSwear && !me) {
     if (persona.aggression > 0.6) {
-      return { kind: 'join_swear', score: persona.aggression * 0.15, speakerId: msg.fromId };
+      return { kind: 'join_swear', score: persona.aggression * 0.35, speakerId: msg.fromId };
     }
-    return { kind: 'scold', score: (1 - persona.aggression) * 0.12, speakerId: msg.fromId };
+    return { kind: 'scold', score: (1 - persona.aggression) * 0.28, speakerId: msg.fromId };
   }
 
   if (intent === 'goof') {
@@ -150,8 +170,14 @@ function collectReactions(state, msg, rng, config, opts = {}) {
   const onlyCounter = !!opts.onlyCounterSwear;
   const now = opts.now != null ? opts.now : nowMs();
   const cfg = (config && config.botChat) || {};
-  const reactChance = cfg.reactChance != null ? cfg.reactChance : 0.85;
-  const maxPerMsg = 4;
+  const speaker = (state.players || []).find((p) => p.id === msg.fromId);
+  const humanSpeaker = msg.fromBot === true ? false : !(speaker && speaker.isBot);
+  const reactChance = humanSpeaker
+    ? (cfg.reactChance != null ? cfg.reactChance : 0.85)
+    : (cfg.botReactChance != null ? cfg.botReactChance : 0.4);
+  const maxPerMsg = humanSpeaker
+    ? (cfg.maxReactPerHumanMsg != null ? cfg.maxReactPerHumanMsg : 3)
+    : (cfg.maxReactPerBotMsg != null ? cfg.maxReactPerBotMsg : 1);
   const scored = [];
 
   for (const bot of state.players || []) {
@@ -161,15 +187,20 @@ function collectReactions(state, msg, rng, config, opts = {}) {
     if (chain && trigger.kind !== 'insulted') continue;
     if (onlyCounter && trigger.kind !== 'insulted') continue;
     const insulted = trigger.kind === 'insulted';
+    trigger.humanSpeaker = humanSpeaker;
     if (!canReact(state, bot, now, config, {
       addressed: trigger.kind === 'addressed',
       insulted,
+      humanSpeaker,
     })) continue;
     if (!insulted && rng() >= trigger.score * reactChance) continue;
+    const humanDirected = humanSpeaker && (
+      insulted || trigger.kind === 'accused' || trigger.kind === 'addressed'
+    );
     scored.push({
       botId: bot.id,
       trigger,
-      delayMs: reactionDelayMs(getPersona(bot), rng),
+      delayMs: reactionDelayMs(getPersona(bot), rng, { humanDirected }),
     });
   }
 
@@ -183,7 +214,10 @@ function produceReaction(state, bot, trigger, rng, config) {
   const msg = maybeBotLine(state, bot, rng, config, 1, { force: true, trigger });
   if (!msg) return null;
   msg.reactive = true;
-  markReacted(bot, undefined, { insulted: trigger.kind === 'insulted' });
+    markReacted(bot, undefined, {
+      insulted: trigger.kind === 'insulted',
+      humanSpeaker: !!trigger.humanSpeaker,
+    });
   return msg;
 }
 

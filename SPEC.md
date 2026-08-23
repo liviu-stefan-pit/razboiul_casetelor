@@ -202,21 +202,21 @@ LOBBY (QR, join, START → umple boți → atribuie roluri)
   → [dacă liderul s-a schimbat, o singură dată] ANNOUNCE retarget → DEFENSE (25s)
   → ANNOUNCE lynch / no_lynch
   → ANNOUNCE nightfall
-  → NIGHT | GAMEOVER
+  → NIGHT | ANNOUNCE final → GAMEOVER
 ```
 
 | Fază | Durată default | Note |
 |------|----------------|------|
 | `lobby` | — | START de pe TV |
 | `night` | 60s | Acțiuni pe telefon; boții acționează |
-| `announce` | 3–5s (config `announce`) | Pauză cu card de text (acuzat / retarget / bilanț / noapte / dimineață). Fără chat public, fără vot, fără acțiuni de noapte. |
+| `announce` | 3–6s (config `announce`) | Pauză cu card de text (acuzat / retarget / bilanț / noapte / dimineață / **final**). Fără chat public, fără vot, fără acțiuni de noapte. |
 | `day` | 120s | Chat public + vot; boții votează în ultimele 10s |
 | `defense` | 25s | Acuzatul vorbește; votul rămâne schimbabil |
-| `gameover` | — | Ecran final; Rematch (Faza 6) |
+| `gameover` | — | Ecran final cu nume tematic + glosă clară + motiv; Rematch (Faza 6) |
 
 **Apărare, o singură mutare:** la finalul primei apărări, dacă `peekLynchTarget` e alt jucător viu, acuzatul coboară și noul lider primește un stand complet (25s) + card `retarget`. O a doua schimbare de lider **nu** deschide un al treilea stand: se merge la bilanț, apoi noapte. Boții după retarget pot doar să părăsească noul acuzat (spare-only, un swing), nu să se întoarcă sau să îngrămădească.
 
-`resolve` nu mai e fază live; linger-ul e `announce`.
+`resolve` nu mai e fază live; linger-ul e `announce`. Închiderea meciului trece prin cardul `final` (~6s) înainte de `gameover`. `checkWin` întoarce și `reason` (`town_cleared`, `cartel_majority`, `last_alive`, `duo_solo`, `afon_lynched`, `stalemate`, `max_days`, `no_survivors`); abandonul fără oameni vii folosește `abandoned`.
 
 Timerele sunt **autoritative pe server**. Clienții primesc `endsAt` (timestamp ms) și doar afișează. Avans automat la expirare **și** avans imediat când toți jucătorii vii eligibili și-au trimis acțiunea/votul.
 
@@ -281,7 +281,7 @@ Verificate după fiecare rezolvare de noapte și după fiecare eliminare de zi.
 | Câștigător | Condiție |
 |------------|----------|
 | **brigada** | 0 cartel / 0 `solist` / 0 `pirotehnist` vii ȘI cel puțin un membru Brigadă viu |
-| **cartel** | 0 `solist` / 0 `pirotehnist` vii ȘI (vot Cartel > vot rest SAU vot Cartel ≥ vot rest cu kill de noapte rămas). Cenzorul = 2. Paritate fără kill ≠ victorie. |
+| **cartel** | 0 `solist` / 0 `pirotehnist` vii ȘI vot Cartel **>** vot rest. Cenzorul = 2. Paritate (ex. 2 Cartel vs Cenzor = 2/2) → se joacă huiduiala / noaptea; kill-ul nu închide singur. |
 | **solist** | e singurul jucător viu |
 | **pirotehnist** | e singurul jucător viu |
 | **afon** | a fost votat afară (câștig individual; nu blochează victoria Brigăzii) |
@@ -303,7 +303,7 @@ Prioritate la conflict SK vs Pirotehnist ultimii doi: dacă unul îl omoară pe 
 
 ### `buildPlayerView(playerId)` — principii
 
-**Jucător viu:** propriul rol + descriere; colegii de Cartel dacă e mafia; lista publică (nume, alive, revealedRole dacă mort); faza, `endsAt`, chat permis; rezultate private ale nopții anterioare; voturi agregate (fără cine a votat pe cine, opțional doar tally pe ținte); **fără** rolurile secret ale celorlalți vii.
+**Jucător viu:** propriul rol + descriere; colegii de Cartel dacă e mafia; lista publică (nume, alive, revealedRole dacă mort); faza, `endsAt`, chat permis; rezultate private ale nopții anterioare; voturi agregate (fără cine a votat pe cine, opțional doar tally pe ținte); **pachet public** `deck` + `rules` + `winLabels` (fără atribuiri); **fără** rolurile secret ale celorlalți vii. La `gameover`: `you.won` + `you.winReason` (calculate pe server).
 
 **Spectator / mort:** toate rolurile; chat `dead`.
 
@@ -384,12 +384,14 @@ razboiul_casetelor/
 │   ├── roles.json
 │   ├── bot_lines.json
 │   ├── announce_lines.json
+│   ├── rules.json
 │   └── game_config.json
 ├── src/
 │   ├── gameState.js
 │   ├── announce.js
 │   ├── phaseMachine.js
 │   ├── roles.js
+│   ├── rulesCopy.js
 │   ├── roleAssignment.js
 │   ├── nightResolver.js
 │   ├── dayResolver.js
@@ -410,6 +412,7 @@ razboiul_casetelor/
     │   └── style.css
     └── js/
         ├── announceOverlay.js
+        ├── rulesPanel.js
         ├── tv_app.js
         └── mobile_app.js
 ```
@@ -421,11 +424,12 @@ razboiul_casetelor/
 | `server.js` | HTTP static, Socket.io, IP LAN, QR, boot |
 | `gameState.js` | Starea camerei, players, flags, mutatori |
 | `phaseMachine.js` | Tranziții de fază + timere |
-| `roles.js` | Metadata roluri |
+| `roles.js` | Metadata roluri + `getDeckSummary(mode)` (public, fără atribuiri) |
+| `rulesCopy.js` | Copie de reguli / glose de victorie din `config/rules.json` |
 | `roleAssignment.js` | Shuffle + alocare fixă (seed opțional) |
 | `nightResolver.js` | `resolveNight(state, actions)` pur |
 | `dayResolver.js` | `resolveVotes(state, votes)` pur |
-| `winConditions.js` | `checkWin(state)` |
+| `winConditions.js` | `checkWin(state)` → `{ winners, over, reason }` |
 | `bots.js` | Decizii boți |
 | `events.js` | Texte narative RO pentru jurnal |
 | `announce.js` | Carduri de anunț (picker + durate); pachet `config/announce_lines.json` |
@@ -436,16 +440,19 @@ razboiul_casetelor/
 ## 13. UI — cerințe funcționale
 
 ### TV
-- Lobby: QR + IP + listă jucători X/N (N = `playerCount` al modului) + Festival (20) / Concert mic (10) + START
+- Lobby: QR + IP + listă jucători X/N (N = `playerCount` al modului) + Festival (20) / Concert mic (10) + START + coloană reguli / roluri (pachetul public al modului)
 - In-game: banner fază + cronometru; N „casete” cu nume; morți alb-negru + X + rol dezvăluit; ticker chat + jurnal
 - Noapte: ecran „se stinge curentul”; Zi: bilanț dimineață apoi dezbatere
-- Anunțuri: card simplu (kicker + nume + linie) pe TV și telefon în faza `announce` — animațiile vin la Faza 5
-- Game over: tematic per facțiune
+- Anunțuri: card simplu (kicker + nume + linie) pe TV și telefon în faza `announce` — animațiile vin la Faza 5. Dimineața / huiduiala: ucis de cine, cu glosă clară (`Mafia`, `Serial Killer`, `Arsonist`, `Lynch`)
+- Game over: tematic per facțiune + glosă clară în paranteze (`Mafia`, `Town`…) + motivul închiderii
+- Card `final` înainte de ecranul de victorie
 
 ### Mobile
+- Lobby + HUD: `Reguli & Roluri` (overlay: cum se joacă, cum câștigi, glosar, lista de roluri din pachetul curent, cu numere)
+- HUD: rezumat `12 Brigada · 5 Cartel · 3 Debusolați` (static pe tot meciul)
 - Card rol la start (nume, rol, facțiune, abilitate; colegi Cartel)
 - Noapte: butoane mari ținte; Pirotehnist douse/ignite; confirmare + schimbare până la final fază
-- Dimineață: rezultate private
+- Dimineață: cine a căzut, ucis de cine (Cartel/Mafia, Solist/SK, Scânteie/Arsonist), rol dezvăluit, rezultate private
 - Zi: chat + vot cu tally live + retragere
 - Spectator: toate rolurile din cameră (lista reală, nu un 20 hardcodat) + chat morți
 - Reconnect: resync complet din `stateUpdate`

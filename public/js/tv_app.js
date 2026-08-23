@@ -12,15 +12,6 @@ const PHASE_LABELS = {
   gameover: 'Final',
 };
 
-const WIN_LABELS = {
-  brigada: 'Brigada „Cântăm pe O Ciorbă și Trei Aplauze”',
-  cartel: 'Cartelul „Mișcă Buzele că Merge Banda”',
-  solist: 'Solistul Rebutat la Preselecție',
-  pirotehnist: 'Pirotehnistul Beat Criță',
-  afon: 'Cântărețul Afon cu Pile',
-  draw: 'Remiză — s-a tăiat curentul de tot',
-};
-
 let view = null;
 
 function formatRemain(endsAt) {
@@ -124,7 +115,9 @@ function fillTable(tbody, players) {
     const stTd = document.createElement('td');
     stTd.textContent = p.alive ? 'viu' : 'eliminat';
     const roleTd = document.createElement('td');
-    roleTd.textContent = p.roleName || p.revealedRoleName || p.role || p.revealedRole || '???';
+    const role = p.roleName || p.revealedRoleName || p.role || p.revealedRole || '???';
+    const how = !p.alive && window.RulesPanel ? RulesPanel.formatKilledBy(p.killedBy) : '';
+    roleTd.textContent = how ? `${role} — ${how}` : role;
     tr.append(nameTd, stTd, roleTd);
     tbody.appendChild(tr);
   }
@@ -185,14 +178,34 @@ function render(next) {
   }
   AnnounceOverlay.render(document.getElementById('announce-overlay'), view.announcement, view.phase);
 
+  const rulesCol = document.getElementById('tv-rules-col');
+  if (inLobby && rulesCol) RulesPanel.fillColumn(rulesCol, view);
+
   if (over) {
     const box = document.getElementById('tv-winners');
     const winners = view.winners || [];
+    box.innerHTML = '';
     if (winners.length === 0) {
-      box.textContent = 'Remiză. Festivalul se închide fără bis.';
+      const p = document.createElement('p');
+      p.textContent = 'Remiză. Festivalul se închide fără bis.';
+      box.appendChild(p);
     } else {
-      const names = winners.map((w) => WIN_LABELS[w] || w);
-      box.innerHTML = `<p>Câștigători:</p><ul>${names.map((n) => `<li>${n}</li>`).join('')}</ul>`;
+      const lead = document.createElement('p');
+      lead.textContent = 'Câștigători:';
+      box.appendChild(lead);
+      const ul = document.createElement('ul');
+      for (const id of winners) {
+        const li = document.createElement('li');
+        RulesPanel.appendWinner(li, id, view.winLabels);
+        ul.appendChild(li);
+      }
+      box.appendChild(ul);
+    }
+    if (view.winReasonText) {
+      const why = document.createElement('p');
+      why.className = 'win-reason';
+      why.textContent = view.winReasonText;
+      box.appendChild(why);
     }
     fillTable(document.getElementById('tv-final-table').querySelector('tbody'), view.players);
     renderJournal(document.getElementById('tv-final-journal'), view.events);

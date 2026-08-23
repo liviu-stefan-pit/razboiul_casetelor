@@ -170,7 +170,7 @@ describe('botChat memorie și șanse', () => {
     const townRate = townSpoke / townTried;
     const infoRate = infoSpoke / infoTried;
     assert.ok(townRate >= 0.08 && townRate <= 0.50, `townRate=${townRate}`);
-    assert.ok(infoRate >= 0.28, `infoRate=${infoRate}`);
+    assert.ok(infoRate >= 0.25, `infoRate=${infoRate}`);
     void KNOWN_TOKENS;
   });
 

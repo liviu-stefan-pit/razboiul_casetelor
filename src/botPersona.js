@@ -61,8 +61,38 @@ const ARCHETYPES = {
 
 const ARCHETYPE_KEYS = Object.keys(ARCHETYPES);
 
+const REGIONS = {
+  moldova_ro: {
+    label: 'moldovean',
+    talk: 'io, măi, păi — Moldova din România',
+  },
+  basarabia: {
+    label: 'basarabean',
+    talk: 'băi, da da, ce tu — de peste Prut',
+  },
+  ardeal: {
+    label: 'ardelean',
+    talk: 'no, tăt, măi — Ardeal',
+  },
+  sud: {
+    label: 'sudist',
+    talk: 'bă, mă, bre — Muntenia / Oltenia',
+  },
+};
+
+const REGION_KEYS = Object.keys(REGIONS);
+
 function clamp01(value) {
   return Math.max(0, Math.min(1, value));
+}
+
+function regionFromName(name) {
+  const s = String(name || '');
+  let h = 0;
+  for (let i = 0; i < s.length; i += 1) {
+    h = (Math.imul(31, h) + s.charCodeAt(i)) | 0;
+  }
+  return REGION_KEYS[Math.abs(h) % REGION_KEYS.length];
 }
 
 function jitter(base, rng) {
@@ -72,12 +102,14 @@ function jitter(base, rng) {
 function defaultPersona() {
   return {
     archetype: 'sheep',
+    region: 'sud',
     talkativeness: 0.5,
     delayBias: 0.4,
     aggression: 0.35,
     loyalty: 0.45,
     sloppiness: 0.3,
     contrarian: 0.2,
+    drunkness: 0.4,
   };
 }
 
@@ -86,12 +118,14 @@ function assignPersona(player, rng = Math.random) {
   const base = ARCHETYPES[key];
   player.persona = {
     archetype: key,
+    region: regionFromName(player && player.name),
     talkativeness: jitter(base.talkativeness, rng),
     delayBias: jitter(base.delayBias, rng),
     aggression: jitter(base.aggression, rng),
     loyalty: jitter(base.loyalty, rng),
     sloppiness: jitter(base.sloppiness, rng),
     contrarian: jitter(base.contrarian, rng),
+    drunkness: clamp01(0.28 + rng() * 0.55),
   };
   return player.persona;
 }
@@ -108,8 +142,11 @@ function assignAllPersonas(state, rng = Math.random) {
 
 module.exports = {
   ARCHETYPES,
+  REGIONS,
+  REGION_KEYS,
   assignPersona,
   assignAllPersonas,
   getPersona,
   defaultPersona,
+  regionFromName,
 };

@@ -13,12 +13,32 @@
     <div>
       <strong id="hud-name"></strong>
       <div id="hud-role" class="muted"></div>
+      <div id="hud-deck" class="muted"></div>
     </div>
     <div class="hud-right">
+      <button type="button" id="hud-rules-btn" class="rules-btn">Reguli</button>
       <div id="hud-phase"></div>
       <div id="timer" class="timer">—</div>
     </div>
   </header>
+
+  <div id="rules-overlay" hidden>
+    <div class="rules-card card">
+      <div class="rules-head">
+        <h2>Reguli &amp; roluri</h2>
+        <button type="button" id="rules-close">Închide</button>
+      </div>
+      <p class="sub">Citește înainte să intre START. Poți redeschide oricând.</p>
+      <h3>Cum se joacă</h3>
+      <ol data-rules="how"></ol>
+      <h3>Cum câștigi</h3>
+      <ul data-rules="wins"></ul>
+      <h3>Glosar</h3>
+      <ul data-rules="gloss"></ul>
+      <h3>Roluri în acest joc</h3>
+      <div data-rules="deck"></div>
+    </div>
+  </div>
 
   <p id="status">Se conectează…</p>
 
@@ -34,6 +54,10 @@
     </p>
     <p id="you-lobby"></p>
     <p id="lobby-count"></p>
+    <p>
+      <button type="button" id="lobby-rules-btn">Reguli &amp; Roluri</button>
+    </p>
+    <div id="lobby-deck" class="card" hidden></div>
     <ul id="lobby-list"></ul>
   </section>
 
@@ -121,6 +145,7 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="/js/chatFormat.js"></script>
+  <script src="/js/rulesPanel.js"></script>
   <script src="/js/announceOverlay.js"></script>
   <script src="/js/mobile_app.js"></script>
 </body>

@@ -1,13 +1,68 @@
 {
   "info": [
     {
-      "t": "Da, io sunt vinovat. Dați-mă afară. Serios. De ce râdeți?"
+      "t": "ba votați-mă in plm",
+      "r": "moldova_ro"
     },
     {
-      "t": "Votează-mă. Am pile, am voce de lemn, merită huiduiala."
+      "t": "ba votați-mă na hui",
+      "r": "basarabia"
     },
     {
-      "t": "O huiduială, vă rog. Ori pe mine, ori pe {n1}.",
+      "t": "no votați-mă blyat",
+      "r": "ardeal"
+    },
+    {
+      "t": "plm votați-mă blyat",
+      "r": "sud"
+    },
+    {
+      "t": "io zic votați-mă bro",
+      "r": "moldova_ro"
+    },
+    {
+      "t": "da ce votați-mă wtf",
+      "r": "basarabia"
+    },
+    {
+      "t": "wait votați-mă in plm",
+      "r": "ardeal"
+    },
+    {
+      "t": "bre da-mă afară muie",
+      "r": "sud"
+    },
+    {
+      "t": "măi da-mă afară blyat",
+      "r": "moldova_ro"
+    },
+    {
+      "t": "blyat da-mă afară suka",
+      "r": "basarabia"
+    },
+    {
+      "t": "măi da-mă afară wtf",
+      "r": "ardeal"
+    },
+    {
+      "t": "wtf da-mă afară da-l in plm",
+      "r": "sud"
+    },
+    {
+      "t": "păi da-mă afară da-l",
+      "r": "moldova_ro"
+    },
+    {
+      "t": "amu da-mă afară davai",
+      "r": "basarabia"
+    },
+    {
+      "t": "ba da-mă afară bro",
+      "r": "ardeal"
+    },
+    {
+      "t": "plm eu vreau afară ori {n1} fuck",
+      "r": "sud",
       "need": [
         "n1"
       ]
@@ -15,213 +70,382 @@
   ],
   "lie": [
     {
-      "t": "Sunt {rol}! Uitați, am zis-o. Acum dați-mă afară că mint prea frumos.",
+      "t": "ba sunt {rol} dați-mă afară in plm",
+      "r": "moldova_ro",
       "need": [
         "rol"
       ]
     },
     {
-      "t": "Claim de {rol} și dacă nu mă credeți, și mai bine. Votați."
+      "t": "ba sunt {rol} dați-mă afară na hui",
+      "r": "basarabia",
+      "need": [
+        "rol"
+      ]
     },
     {
-      "t": "Pilele sunt reale. Vocea nu. Votați vocea."
+      "t": "no sunt {rol} dați-mă afară blyat",
+      "r": "ardeal",
+      "need": [
+        "rol"
+      ]
+    },
+    {
+      "t": "plm sunt {rol} dați-mă afară blyat",
+      "r": "sud",
+      "need": [
+        "rol"
+      ]
+    },
+    {
+      "t": "io zic sunt {rol} dați-mă afară bro",
+      "r": "moldova_ro",
+      "need": [
+        "rol"
+      ]
+    },
+    {
+      "t": "da ce sunt {rol} dați-mă afară wtf",
+      "r": "basarabia",
+      "need": [
+        "rol"
+      ]
+    },
+    {
+      "t": "wait sunt {rol} dați-mă afară in plm",
+      "r": "ardeal",
+      "need": [
+        "rol"
+      ]
+    },
+    {
+      "t": "bre votează-mă pls muie",
+      "r": "sud"
+    },
+    {
+      "t": "măi votează-mă pls blyat",
+      "r": "moldova_ro"
+    },
+    {
+      "t": "blyat votează-mă pls suka",
+      "r": "basarabia"
+    },
+    {
+      "t": "măi votează-mă pls wtf",
+      "r": "ardeal"
+    },
+    {
+      "t": "wtf votează-mă pls da-l in plm",
+      "r": "sud"
+    },
+    {
+      "t": "păi votează-mă pls da-l",
+      "r": "moldova_ro"
+    },
+    {
+      "t": "amu votează-mă pls davai",
+      "r": "basarabia"
+    },
+    {
+      "t": "ba votează-mă pls bro",
+      "r": "ardeal"
     }
   ],
   "filler": [
     {
-      "t": "Io cânt urât și dorm bine. {n1} cântă frumos și omoară. Alegeți urâtul.",
+      "t": "ba votați-mă in plm in plm",
+      "r": "moldova_ro"
+    },
+    {
+      "t": "ba votați-mă in plm na hui",
+      "r": "basarabia"
+    },
+    {
+      "t": "no votați-mă in plm blyat",
+      "r": "ardeal"
+    },
+    {
+      "t": "plm votați-mă in plm blyat",
+      "r": "sud"
+    },
+    {
+      "t": "io zic votați-mă in plm bro",
+      "r": "moldova_ro"
+    },
+    {
+      "t": "da ce votați-mă in plm wtf",
+      "r": "basarabia"
+    },
+    {
+      "t": "wait votați-mă in plm in plm",
+      "r": "ardeal"
+    },
+    {
+      "t": "bre eu cânt urât votați-mă muie",
+      "r": "sud"
+    },
+    {
+      "t": "măi eu cânt urât votați-mă blyat",
+      "r": "moldova_ro"
+    },
+    {
+      "t": "blyat eu cânt urât votați-mă suka",
+      "r": "basarabia"
+    },
+    {
+      "t": "măi eu cânt urât votați-mă wtf",
+      "r": "ardeal"
+    },
+    {
+      "t": "wtf eu cânt urât votați-mă da-l in plm",
+      "r": "sud"
+    },
+    {
+      "t": "păi eu cânt urât votați-mă da-l",
+      "r": "moldova_ro"
+    },
+    {
+      "t": "amu eu cânt urât votați-mă davai",
+      "r": "basarabia"
+    },
+    {
+      "t": "ba eu cânt urât votați-mă bro",
+      "r": "ardeal"
+    },
+    {
+      "t": "plm {n1} e ok pe mine da-mă fuck",
+      "r": "sud",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Dacă mă lăsați în viață, vă stric festivalu' cu vocea. E o amenințare artistică."
-    },
-    {
-      "t": "Afonu' vrea scenă. Scena de huiduială. Hai, nu fiți zgârciți."
-    },
-    {
-      "t": "M-a pus mama să cânt. M-ați pus voi să mor. E corect, dați-i."
-    },
-    {
-      "t": "{n1} e vinovat. Și io. Da' io sunt mai ușor de scos, recunoașteți.",
+      "t": "io zic {n1} e ok pe mine da-mă wtf",
+      "r": "moldova_ro",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Am pile la județeană. De aia trebuie dat afară, că pilele strică muzica."
-    },
-    {
-      "t": "Dacă tot cade lumea noaptea, dați-mă pe mine ziua, să se termine cu mine."
-    },
-    {
-      "t": "Nu sunt Cartel. Sunt mai rău: sunt fals. Falsu' se huiduie, nu se omoară."
-    },
-    {
-      "t": "Haideți, o huiduială pentru Afon. Bis. Io aplaud cu voi."
-    },
-    {
-      "t": "{inj}, dacă nu mă votați, cânt bisul. Nu vreți bisul."
-    },
-    {
-      "t": "Dacă rămân, cânt. {n1} e alternativa.",
+      "t": "da ce {n1} e ok pe mine da-mă pizdec",
+      "r": "basarabia",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "O huiduială, vă rog. E tot ce cer. Și un microfon, să-l stric."
-    },
-    {
-      "t": "Pilele mele sunt reale. Vocea nu. Votați vocea."
-    },
-    {
-      "t": "Dacă rămân, cânt. Asta e amenințarea maximă."
-    },
-    {
-      "t": "Da, sunt suspect. Votați. Ce stați?"
-    },
-    {
-      "t": "Nu mă apărați. Apărarea mă omoară."
-    },
-    {
-      "t": "{n1} e vinovat. Și io. Da' io sunt mai ușor.",
+      "t": "wait {n1} e ok pe mine da-mă no",
+      "r": "ardeal",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Bis nedorit. Asta e oferta mea."
-    },
-    {
-      "t": "Sunt fals. Falsu' se huiduie, nu se omoară."
-    },
-    {
-      "t": "Dacă rămân, cânt. Asta e oferta."
-    },
-    {
-      "t": "Pilele sunt reale. Vocea nu."
-    },
-    {
-      "t": "Nu mă apărați. Mă omoară."
-    },
-    {
-      "t": "Sunt fals. {n1} se preface cinstit.",
+      "t": "băi {n1} e ok pe mine da-mă wtf",
+      "r": "sud",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "O huiduială, vă rog."
-    },
-    {
-      "t": "Bis nedorit. Asta vând."
-    },
-    {
-      "t": "Falsu' se huiduie, nu se omoară."
-    },
-    {
-      "t": "{n1} e alternativa civilizată.",
+      "t": "wait {n1} e ok pe mine da-mă idk",
+      "r": "moldova_ro",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Votați vocea. Ori votați-mă, da' grăbiți-vă."
-    },
-    {
-      "t": "Apărarea mă ține în viață. Nu vreau."
-    },
-    {
-      "t": "Urechile voastre merită pace. Ori pe mine, ori pe {n1}.",
+      "t": "suka {n1} e ok pe mine da-mă in plm",
+      "r": "basarabia",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Sunt ușor. {n1} e greu. Alegeți greu.",
+      "t": "stai {n1} e ok pe mine da-mă idk",
+      "r": "ardeal",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Pile la cenzor, zero la ureche."
+      "t": "wtf hai kill me blyat",
+      "r": "sud"
     },
     {
-      "t": "Amenințarea mea e un solo."
+      "t": "păi hai kill me bro",
+      "r": "moldova_ro"
     },
     {
-      "t": "Nu sunt Cartel. Sunt o problemă de urechi."
+      "t": "amu hai kill me wtf",
+      "r": "basarabia"
     },
     {
-      "t": "Huiduiți-mă dacă vreți show. Luați-l pe {n1} dacă vreți noapte.",
+      "t": "ba hai kill me in plm",
+      "r": "ardeal"
+    },
+    {
+      "t": "plm votez {n1} blyat",
+      "r": "sud",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Vocea mea e arma. A lu' {n1} e alta.",
+      "t": "stai hai kill me in plm",
+      "r": "moldova_ro"
+    },
+    {
+      "t": "wait hai kill me na hui",
+      "r": "basarabia"
+    },
+    {
+      "t": "păi hai kill me blyat",
+      "r": "ardeal"
+    },
+    {
+      "t": "bre {n1} e ăla muie",
+      "r": "sud",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Rămân și cânt. Plec și tăceți. Alegeți."
-    },
-    {
-      "t": "Afon cu pile. Nu afon cu cuțit."
-    },
-    {
-      "t": "O notă falsă, un vot cinstit. Pe mine."
-    },
-    {
-      "t": "Urechea voastră e martor. Vocea mea e proba."
-    },
-    {
-      "t": "Nu cer milă. Cer huiduială."
-    },
-    {
-      "t": "Dacă mă țineți, cânt. Ați fost preveniți."
-    },
-    {
-      "t": "O huiduială, vă rog. E tot ce cer. Și {n1}, dacă tot sunteți aici.",
+      "t": "ba votez {n1} in plm",
+      "r": "moldova_ro",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Pilele sunt reale. Vocea nu. Votați vocea. Ori votați-mă pe mine, da' grăbiți-vă."
-    },
-    {
-      "t": "Dacă rămân, cânt. Asta e amenințarea. {n1} e alternativa civilizată.",
+      "t": "ba votez {n1} na hui",
+      "r": "basarabia",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Da, sunt suspect. Votați. Ce stați? Ori luați-l pe {n1} dacă vă e milă de urechi.",
+      "t": "no votez {n1} blyat",
+      "r": "ardeal",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Nu mă apărați. Apărarea mă omoară. {n1} se apără prea bine.",
+      "t": "wtf {n1} e ăla da-l in plm",
+      "r": "sud",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Sunt fals. Falsu' se huiduie. {n1} se prefăce cinstit. Ăla e mai periculos.",
+      "t": "io zic votez {n1} bro",
+      "r": "moldova_ro",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Dacă rămân, cânt. Asta e amenințarea."
+      "t": "da ce votez {n1} wtf",
+      "r": "basarabia",
+      "need": [
+        "n1"
+      ]
     },
     {
-      "t": "Sunt fals. {n1} se preface cinstit. Ăla e periculos.",
+      "t": "wait votez {n1} in plm",
+      "r": "ardeal",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "plm {n1} e criminal fuck",
+      "r": "sud",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "măi {n1} e ăla blyat",
+      "r": "moldova_ro",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "blyat {n1} e ăla suka",
+      "r": "basarabia",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "măi {n1} e ăla wtf",
+      "r": "ardeal",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "băi {n1} e criminal wtf",
+      "r": "sud",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "păi {n1} e ăla da-l",
+      "r": "moldova_ro",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "amu {n1} e ăla davai",
+      "r": "basarabia",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "ba {n1} e ăla bro",
+      "r": "ardeal",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "wtf {n1} minte blyat",
+      "r": "sud",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "io zic {n1} e criminal wtf",
+      "r": "moldova_ro",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "da ce {n1} e criminal pizdec",
+      "r": "basarabia",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "wait {n1} e criminal no",
+      "r": "ardeal",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "băi idk dar {n1} da-l in plm",
+      "r": "sud",
       "need": [
         "n1"
       ]
@@ -229,22 +453,52 @@
   ],
   "apara": [
     {
-      "t": "{acuzator} are dreptate. Sunt suspect. Votați. Ce stați?",
-      "need": [
-        "acuzator"
-      ]
+      "t": "ba nu mă apărați dați-mă afară in plm",
+      "r": "moldova_ro"
     },
     {
-      "t": "Nu mă apărați, {inj}. Apărarea mă omoară mai rău decât Cartelu'"
+      "t": "ba nu mă apărați dați-mă afară na hui",
+      "r": "basarabia"
     },
     {
-      "t": "Da, {acuzator}, dă-i în mine. Asta e prima idee bună de azi.",
-      "need": [
-        "acuzator"
-      ]
+      "t": "no nu mă apărați dați-mă afară blyat",
+      "r": "ardeal"
     },
     {
-      "t": "Dacă mă scoateți, am câștigat io. Gândiți-vă."
+      "t": "plm nu mă apărați dați-mă afară blyat",
+      "r": "sud"
+    },
+    {
+      "t": "io zic nu mă apărați dați-mă afară bro",
+      "r": "moldova_ro"
+    },
+    {
+      "t": "da ce nu mă apărați dați-mă afară wtf",
+      "r": "basarabia"
+    },
+    {
+      "t": "wait nu mă apărați dați-mă afară in plm",
+      "r": "ardeal"
+    },
+    {
+      "t": "bre votați-mă {inj} muie",
+      "r": "sud"
+    },
+    {
+      "t": "măi votați-mă {inj} blyat",
+      "r": "moldova_ro"
+    },
+    {
+      "t": "blyat votați-mă {inj} suka",
+      "r": "basarabia"
+    },
+    {
+      "t": "măi votați-mă {inj} wtf",
+      "r": "ardeal"
+    },
+    {
+      "t": "wtf votați-mă {inj} da-l in plm",
+      "r": "sud"
     }
   ]
 }

@@ -32,6 +32,8 @@ function createPlayer({ name, isBot = false, id = null }) {
     role: null,
     faction: null,
     revealedRole: null,
+    deathCause: null,
+    deathCauses: [],
     blocked: false,
     framed: false,
     protected: false,
@@ -119,6 +121,7 @@ function createGameState(config) {
     chat: { public: [], mafia: [], dead: [] },
     privateInbox: {},
     winners: [],
+    winReason: null,
     lastNightDeaths: [],
     lastNightBulletin: [],
     defenseTargetId: null,
@@ -271,6 +274,7 @@ function resetLoopFields(state) {
   state.chat = { public: [], mafia: [], dead: [] };
   state.privateInbox = {};
   state.winners = [];
+  state.winReason = null;
   state.lastNightDeaths = [];
   state.lastNightBulletin = [];
   state.defenseTargetId = null;
@@ -291,6 +295,8 @@ function resetToLobby(state) {
     player.role = null;
     player.faction = null;
     player.revealedRole = null;
+    player.deathCause = null;
+    player.deathCauses = [];
     player.blocked = false;
     player.framed = false;
     player.protected = false;
@@ -321,6 +327,8 @@ function startGame(state, opts = {}) {
     player.doused = false;
     player.selfProtectedLastNight = false;
     player.revealedRole = null;
+    player.deathCause = null;
+    player.deathCauses = [];
     player.memory = { lastNight: null, knowledge: {}, beliefs: {}, reactsToday: 0, lastReactAt: 0, stance: null };
     assignPersona(player, rng);
   }

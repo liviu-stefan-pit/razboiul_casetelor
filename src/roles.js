@@ -262,6 +262,50 @@ function getRoleDeck(mode) {
   return deck;
 }
 
+const ROLE_COPY = (() => {
+  try {
+    return require('../config/roles.json');
+  } catch {
+    return [];
+  }
+})();
+
+const ROLE_DESCRIPTION = Object.fromEntries(
+  (ROLE_COPY || []).map((row) => [row.id, row.description || '']),
+);
+
+const FACTION_ORDER = Object.freeze([
+  FACTIONS.BRIGADA,
+  FACTIONS.CARTEL,
+  FACTIONS.DEBUSOLATI,
+]);
+
+function getDeckSummary(mode) {
+  const deck = getRoleDeck(mode);
+  const counts = new Map();
+  for (const id of deck) {
+    counts.set(id, (counts.get(id) || 0) + 1);
+  }
+  const summary = [];
+  for (const faction of FACTION_ORDER) {
+    for (const role of ROLES) {
+      if (role.faction !== faction) continue;
+      const count = counts.get(role.id) || 0;
+      if (!count) continue;
+      summary.push({
+        roleId: role.id,
+        name: role.name,
+        alias: role.alias || '',
+        faction: role.faction,
+        count,
+        nightAction: role.nightAction,
+        description: ROLE_DESCRIPTION[role.id] || '',
+      });
+    }
+  }
+  return summary;
+}
+
 module.exports = {
   FACTIONS,
   NIGHT_ACTIONS,
@@ -272,4 +316,6 @@ module.exports = {
   getRole,
   formatRoleLabel,
   getRoleDeck,
+  getDeckSummary,
+  FACTION_ORDER,
 };

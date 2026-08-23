@@ -93,6 +93,33 @@ describe('announce picker', () => {
     }, lock);
     assert.match(death.line, /Doru Magnetofon/);
     assert.equal(death.subjects[0].role, 'chitarist');
+    assert.equal(death.subjects[0].killedBy[0].plain, 'Mafia');
+    assert.match(death.subjects[0].killedBy[0].how, /Cartel/);
+
+    const both = buildAnnouncement('morning', {
+      subjects: [{
+        id: 'y',
+        name: 'Gina Basistă',
+        role: 'chitarist',
+        roleName: 'Chitarist',
+        cause: 'mafia',
+        causes: ['mafia', 'ignite'],
+      }],
+    }, lock);
+    assert.equal(both.subjects[0].killedBy.length, 2);
+    assert.equal(both.subjects[0].killedBy[1].plain, 'Arsonist');
+
+    const hung = buildAnnouncement('lynch', {
+      name: 'Vali Playback',
+      subjects: [{
+        id: 'vali',
+        name: 'Vali Playback',
+        role: 'afon',
+        roleName: 'Cântărețul Afon',
+        cause: 'lynch',
+      }],
+    }, lock);
+    assert.equal(hung.subjects[0].killedBy[0].plain, 'Lynch');
   });
 
   it('duration 0 skips; extra deaths add time', () => {
@@ -100,5 +127,22 @@ describe('announce picker', () => {
     assert.equal(announceDurationMs('lynch', { announce: { judgmentSec: 5 } }), 5000);
     assert.equal(announceDurationMs('morning', { announce: { morningSec: 5, extraDeathSec: 1.5 } }, 2), 8000);
     assert.equal(extraMorningDeaths([{}, {}, {}]), 2);
+  });
+
+  it('final kind carries winners, gloss and reason', () => {
+    const a = buildAnnouncement('final', {
+      winners: ['cartel'],
+      winLabels: { cartel: { themed: 'Cartelul', plain: 'Mafia' } },
+      reason: 'cartel_majority',
+      reasonText: 'Cartelul a rămas majoritar.',
+    }, lock);
+    assert.equal(a.kind, 'final');
+    assert.ok(a.title);
+    assert.ok(a.line);
+    assert.deepEqual(a.winners, ['cartel']);
+    assert.equal(a.winLabels.cartel.plain, 'Mafia');
+    assert.equal(a.reason, 'cartel_majority');
+    assert.equal(announceDurationMs('final', { announce: { finalSec: 6 } }), 6000);
+    assert.equal(announceDurationMs('final', { announce: ZERO_ANNOUNCE }), 0);
   });
 });

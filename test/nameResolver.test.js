@@ -149,6 +149,16 @@ describe('nameResolver', () => {
     assert.equal(ChatFormat.mentionClass('gina', null), 'mention');
   });
 
+  it('prinde vocativele ionule / popescule / gino', () => {
+    const players = [
+      P('ion', 'Ion Popescu'),
+      P('gina', 'Gina Basistă'),
+    ];
+    assert.equal(resolveMentions('ionule muie', players)[0].id, 'ion');
+    assert.equal(resolveMentions('popescule, iesi', players)[0].id, 'ion');
+    assert.equal(resolveMentions('gino, taci', players)[0].id, 'gina');
+  });
+
   it('fold taie diacriticele', () => {
     assert.equal(fold('Șlagăr'), 'slagar');
     assert.equal(fold('Basistă'), 'basista');

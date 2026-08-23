@@ -91,6 +91,8 @@ function resolveVotes(state, votes = {}) {
     const player = newState.players.find((p) => p.id === leaders[0]);
     player.alive = false;
     player.revealedRole = player.role;
+    player.deathCause = 'lynch';
+    player.deathCauses = ['lynch'];
     eliminated = {
       playerId: player.id,
       name: player.name,

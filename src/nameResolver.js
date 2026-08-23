@@ -90,8 +90,12 @@ function buildNameIndex(players) {
     if (!player || !player.id || !player.name) continue;
     const parts = nameParts(player.name);
     byId.set(player.id, { player, parts });
-    for (const tok of parts.prenume) addToken(tok, player.id, 1);
-    for (const tok of parts.scena) addToken(tok, player.id, 0.5);
+    for (const tok of parts.prenume) {
+      for (const form of vocativeVariants(tok)) addToken(form, player.id, 1);
+    }
+    for (const tok of parts.scena) {
+      for (const form of vocativeVariants(tok)) addToken(form, player.id, 0.5);
+    }
     for (const tok of parts.extras) addToken(tok, player.id, 2);
   }
 
@@ -103,12 +107,39 @@ function detectPolarity(text) {
   return polarityFromIntent(classifyIntent(text).intent);
 }
 
+const VOCATIVE_SUFFIXES = ['oaica', 'ilor', 'ului', 'ule', 'ul', 'le'];
+
+function stripVocative(token) {
+  const word = String(token || '');
+  for (const suf of VOCATIVE_SUFFIXES) {
+    if (word.length - suf.length >= 3 && word.endsWith(suf)) {
+      return word.slice(0, -suf.length);
+    }
+  }
+  if (word.length >= 4 && word.endsWith('o')) {
+    return `${word.slice(0, -1)}a`;
+  }
+  return null;
+}
+
+function vocativeVariants(token) {
+  const word = String(token || '');
+  const out = [word];
+  if (word.length < 3) return out;
+  out.push(`${word}ule`, `${word}le`);
+  if (word.endsWith('a') && word.length >= 4) out.push(`${word.slice(0, -1)}o`);
+  if (word.endsWith('u')) out.push(`${word}le`);
+  return [...new Set(out)];
+}
+
 function lookupToken(index, token) {
   if (index.tokenMap.has(token)) return index.tokenMap.get(token);
-  if (token.length < 5) return [];
+  const stripped = stripVocative(token);
+  if (stripped && index.tokenMap.has(stripped)) return index.tokenMap.get(stripped);
+  if (token.length < 4) return [];
   const fuzzy = [];
   for (const [key, list] of index.tokenMap) {
-    if (key.length < 5) continue;
+    if (key.length < 4) continue;
     if (Math.abs(key.length - token.length) > 1) continue;
     if (levenshtein(key, token) === 1) fuzzy.push(...list);
   }
@@ -253,6 +284,8 @@ function shortenName(name, rng) {
 module.exports = {
   fold,
   splitWords,
+  stripVocative,
+  vocativeVariants,
   levenshtein,
   nameParts,
   buildNameIndex,

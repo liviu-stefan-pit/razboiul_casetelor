@@ -9,7 +9,7 @@ const {
   ensurePlayerMemory,
   noteChat,
   wasAccusedToday,
-  lastAccuser,
+  pickAccuser,
   pickNames,
   getTopic,
   getStance,
@@ -32,13 +32,13 @@ const KNOWN_TOKENS = new Set([
 
 const CLAIMABLE = ['sunetist', 'rocker', 'paznic', 'detector', 'chitarist', 'grupista', 'cenzor'];
 const ROLE_LABEL = {
-  sunetist: 'Sunetistul',
-  rocker: 'Rockerul',
-  grupista: 'Grupista',
-  cenzor: 'Cenzorul',
-  paznic: 'Paznicul',
-  detector: 'Detectorul',
-  chitarist: 'Chitarist',
+  sunetist: 'ala de la boxe',
+  rocker: 'ala cu pletele',
+  grupista: 'aia care tine oameni',
+  cenzor: 'ala cu votu dublu',
+  paznic: 'ala de la usa',
+  detector: 'ala cu aparatu',
+  chitarist: 'ala cu chitara',
 };
 const LOW_TALK = new Set(['chitarist', 'cenzor', 'trombonist']);
 
@@ -62,7 +62,9 @@ function normalizeNeed(tpl) {
       need.add(tok);
     }
   }
-  return { t: text, need: [...need] };
+  const out = { t: text, need: [...need] };
+  if (tpl.r) out.r = tpl.r;
+  return out;
 }
 
 function validateTemplates(pack) {
@@ -164,9 +166,24 @@ function pickFresh(list, rng, recent, keyFn) {
   return pick(fresh.length ? fresh : list, rng);
 }
 
+function preferRegion(list, region, rng) {
+  if (!list || !list.length || !region) return list || [];
+  const match = list.filter((tpl) => !tpl.r || tpl.r === region);
+  if (!match.length) return list;
+  if (!rng || rng() < 0.82) return match;
+  return list;
+}
+
 function pickSwear(pack, rng, state, opts = {}) {
-  let all = Object.values(pack.swears || {}).flat().filter(Boolean);
+  const buckets = pack.swears || {};
+  let all = Object.values(buckets).flat().filter((s) => typeof s === 'string' && s);
   if (!all.length) return '';
+  if (opts.region && Array.isArray(buckets[opts.region]) && buckets[opts.region].length) {
+    const regional = buckets[opts.region].filter((s) => typeof s === 'string' && s);
+    if (regional.length && rng() < 0.6) {
+      all = regional.concat(buckets.exclamatii || []);
+    }
+  }
   if (opts.hard) {
     const hard = all.filter((s) => hasSwear(s));
     if (hard.length) all = hard;
@@ -202,7 +219,7 @@ function chatChance(bot, state, config) {
   else if (hasRealInfo(bot)) chance = cfg.infoChance != null ? cfg.infoChance : 0.42;
   else if (bot.faction === 'cartel') chance = cfg.mafiaChance != null ? cfg.mafiaChance : 0.27;
   else chance = cfg.mafiaChance != null ? cfg.mafiaChance : 0.27;
-  if (wasAccusedToday(state, bot.id)) {
+  if (wasAccusedToday(state, bot.id) || (state && state.defenseTargetId === bot.id)) {
     chance = Math.min(1, chance + (cfg.accusedBoost != null ? cfg.accusedBoost : 0.28));
   }
   const talk = getPersona(bot).talkativeness;
@@ -290,7 +307,10 @@ function renderTemplate(tpl, ctx, rng, pack, state) {
       case 'lider': return ctx.lider ? displayName(ctx.lider, rng, mentions) : '';
       case 'vorbitor': return ctx.vorbitor ? displayName(ctx.vorbitor, rng, mentions) : '';
       case 'aliat': return ctx.aliat ? displayName(ctx.aliat, rng, mentions) : '';
-      case 'inj': return pickSwear(pack, rng, state, { hard: !!(ctx && ctx.forceSwear) });
+      case 'inj': return pickSwear(pack, rng, state, {
+        hard: !!(ctx && ctx.forceSwear),
+        region: ctx && ctx.region,
+      });
       default: return '';
     }
   }).replace(/\s+/g, ' ').trim();
@@ -340,11 +360,23 @@ function pickFocusPlayer(state, bot, rng, leader, excludeFaction) {
   return names[0] || null;
 }
 
+function needsSelfDefense(state, bot) {
+  if (!state || !bot) return false;
+  if (state.defenseTargetId === bot.id) return true;
+  const leader = voteLeader(state);
+  if (leader && leader.id === bot.id && state.phase !== 'defense') return true;
+  if (wasAccusedToday(state, bot.id)) {
+    const topic = getTopic(state);
+    if (!topic || topic.subjectId === bot.id) return true;
+  }
+  return false;
+}
+
 function pickTalkBucket(bot, state, wave, ctx, rng) {
   const persona = getPersona(bot);
   const topic = getTopic(state);
   const stance = getStance(bot, state.dayNumber || 1);
-  if (ctx.acuzator) return 'self_defend';
+  if (needsSelfDefense(state, bot)) return 'self_defend';
   if (wave === 0 && !topic) return 'open';
   const clown = persona.archetype === 'clown' || bot.role === 'afon';
   if (clown && rng() < 0.35) return 'haos';
@@ -388,8 +420,9 @@ function buildContext(state, bot, rng, trigger, opts = {}) {
   const visitors = (last.visitorIds || [])
     .map((id) => state.players.find((p) => p.id === id))
     .filter(Boolean);
-  const accuser = lastAccuser(state, bot.id);
+  const accuser = pickAccuser(state, bot.id);
   const leader = voteLeader(state);
+  const selfDefense = needsSelfDefense(state, bot);
   let n1 = pickFocusPlayer(state, bot, rng, leader, excludeFaction);
   const extras = pickNames(state, bot, rng, 2, {
     excludeFaction,
@@ -403,9 +436,15 @@ function buildContext(state, bot, rng, trigger, opts = {}) {
     rol = ROLE_LABEL[claimId] || claimId;
   }
   const speakerId = trigger && trigger.speakerId;
-  const vorbitor = speakerId
+  let vorbitor = speakerId
     ? state.players.find((p) => p.id === speakerId)
     : lastSpeaker(state, bot);
+  if (trigger && vorbitor && vorbitor.id !== bot.id) {
+    n1 = vorbitor;
+  } else if (selfDefense && accuser && accuser.id !== bot.id) {
+    n1 = accuser;
+    if (!speakerId) vorbitor = accuser;
+  }
   const aliat = pickAlly(state, bot, trigger && trigger.allyId);
   return {
     eu: bot.name,
@@ -425,7 +464,19 @@ function buildContext(state, bot, rng, trigger, opts = {}) {
     claimId,
     mentions: new Set(),
     forceSwear: !!(trigger && trigger.forceSwear),
+    region: getPersona(bot).region,
   };
+}
+
+function preferDirectedLines(list, ctx, rng, chance = 0.75) {
+  if (!list.length) return list;
+  const directed = list.filter((tpl) => {
+    const need = tpl.need || [];
+    return need.includes('acuzator') || need.includes('vorbitor') || need.includes('n1');
+  });
+  if (!directed.length) return list;
+  if (rng && rng() >= chance) return list;
+  return directed;
 }
 
 function collectDefenseCandidates(pack, bot, ctx, state) {
@@ -435,11 +486,11 @@ function collectDefenseCandidates(pack, bot, ctx, state) {
   if (accused) {
     list.push(...(def.self || []));
     list.push(...((def.roles && def.roles[bot.role]) || []));
-    list.push(...(def.generic || []));
     if (pack.roles[bot.role] && pack.roles[bot.role].apara) {
       list.push(...pack.roles[bot.role].apara);
     }
     list.push(...(pack.general.apara || []));
+    list.push(...(pack.general.swear_back || []));
   } else {
     list.push(...(def.attack || []));
     list.push(...(def.generic || []));
@@ -550,6 +601,9 @@ function collectCandidates(pack, bot, wave, ctx, lying, state, rng) {
     filled = fallback.filter((tpl) => canFill(tpl, ctx));
   }
   const cfg = (state && state._botChatCfg) || {};
+  if (bucket === 'self_defend') {
+    return preferDirectedLines(filled, ctx, rng || (() => 0), 0.75);
+  }
   return preferQuietLines(filled, pack, ctx, rng || (() => 0.5), cfg);
 }
 
@@ -580,7 +634,12 @@ function collectReactionCandidates(pack, trigger, ctx) {
   } else {
     list.push(...(g.short || []), ...(g.haos || []));
   }
-  return list.filter((tpl) => canFill(tpl, ctx));
+  let filled = list.filter((tpl) => canFill(tpl, ctx));
+  if (ctx.vorbitor) {
+    const directed = filled.filter((tpl) => (tpl.need || []).includes('vorbitor'));
+    if (directed.length) filled = directed;
+  }
+  return filled;
 }
 
 function maybeBotLine(state, bot, rng, config, wave, opts = {}) {
@@ -605,18 +664,28 @@ function maybeBotLine(state, bot, rng, config, wave, opts = {}) {
     }
   } else if (opts.mode === 'defense' || wave === 'defense') {
     candidates = collectDefenseCandidates(pack, bot, ctx, state);
+    if (state.defenseTargetId === bot.id && ctx.acuzator) {
+      candidates = preferDirectedLines(candidates, ctx, rng, 1);
+    }
   } else {
     candidates = collectCandidates(pack, bot, wave, ctx, lying, state, rng);
   }
+  const onStand = state.defenseTargetId === bot.id;
   if (!candidates.length) {
-    candidates = (pack.general.haos || []).filter((tpl) => canFill(tpl, ctx));
+    if (onStand) {
+      candidates = ((pack.defense || {}).self || []).filter((tpl) => canFill(tpl, ctx));
+    } else {
+      candidates = (pack.general.haos || []).filter((tpl) => canFill(tpl, ctx));
+    }
   }
-  if (!insulted && getPersona(bot).sloppiness > 0.5 && pack.general.short) {
+  if (!insulted && !onStand && getPersona(bot).sloppiness > 0.5 && pack.general.short) {
     candidates = candidates.concat(pack.general.short.filter((tpl) => canFill(tpl, ctx)));
   }
+  const region = getPersona(bot).region;
+  const pool = preferRegion(candidates, region, rng);
   const tpl = insulted
-    ? pickUnusedTemplate(candidates, rng, state)
-    : pick(candidates, rng);
+    ? pickUnusedTemplate(pool, rng, state)
+    : pick(pool, rng);
   if (!tpl) return null;
   const rendered = renderTemplate(tpl, ctx, rng, pack, state);
   if (insulted && trigger.forceSwear && rendered.text && !hasSwear(rendered.text)
@@ -708,7 +777,10 @@ module.exports = {
   buildContext,
   pickFocusPlayer,
   pickTalkBucket,
+  needsSelfDefense,
+  collectDefenseCandidates,
   pickSwear,
+  preferRegion,
   KNOWN_TOKENS,
   unknownTokensInPack,
   CLAIMABLE,

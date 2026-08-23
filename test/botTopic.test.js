@@ -3,7 +3,8 @@
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 const { noteChat, getTopic, getStance, setStance } = require('../src/botMemory');
-const { buildContext, maybeBotLine, pickTalkBucket } = require('../src/botChat');
+const { buildContext, maybeBotLine, pickTalkBucket, collectDefenseCandidates, loadChatPack, needsSelfDefense } = require('../src/botChat');
+const { pickAccuser } = require('../src/botMemory');
 
 function rngFrom(seed) {
   let a = seed >>> 0;
@@ -158,5 +159,52 @@ describe('bot topic and stance', () => {
     }, 'defense', { force: true, mode: 'defense' });
     assert.ok(line);
     assert.equal(line.fromId, 'gina');
+  });
+
+  it('accused bot names a voter as acuzator and swears back', () => {
+    const accused = P('gina', 'Gina Basistă');
+    const voter = P('vali', 'Vali Playback', { isBot: false });
+    const other = P('dan', 'Dan Șlagăr');
+    const state = baseState([accused, voter, other], {
+      phase: 'defense',
+      defenseTargetId: 'gina',
+      votes: { vali: 'gina', dan: 'gina' },
+    });
+    assert.equal(pickAccuser(state, 'gina').id, 'vali');
+    assert.equal(needsSelfDefense(state, accused), true);
+    const ctx = buildContext(state, accused, () => 0.5, null, { mode: 'defense' });
+    assert.equal(ctx.acuzator.id, 'vali');
+    assert.equal(ctx.n1.id, 'vali');
+    assert.equal(ctx.vorbitor.id, 'vali');
+
+    const pack = loadChatPack();
+    const pool = collectDefenseCandidates(pack, accused, ctx, state);
+    assert.ok(pool.length);
+    const genericTs = new Set((pack.defense.generic || []).map((tpl) => tpl.t));
+    assert.equal(pool.some((tpl) => genericTs.has(tpl.t)), false);
+
+    let named = 0;
+    for (let seed = 1; seed <= 12; seed++) {
+      const line = maybeBotLine(state, accused, rngFrom(seed * 17), {
+        botChat: { beliefNoise: 0, styleChance: 0, lieChance: 0 },
+      }, 'defense', { force: true, mode: 'defense' });
+      assert.ok(line);
+      if ((line.mentions || []).includes('vali') || /vali/i.test(line.text)) named += 1;
+    }
+    assert.ok(named >= 6, `named voter in ${named}/12 lines`);
+  });
+
+  it('vote leader uses self_defend during the day', () => {
+    const accused = P('gina', 'Gina Basistă');
+    const voter = P('vali', 'Vali Playback', { isBot: false });
+    const other = P('dan', 'Dan Șlagăr');
+    const state = baseState([accused, voter, other], {
+      phase: 'day',
+      votes: { vali: 'gina' },
+    });
+    const ctx = buildContext(state, accused, () => 0.5, null, {});
+    assert.equal(ctx.acuzator.id, 'vali');
+    assert.equal(pickTalkBucket(accused, state, 1, ctx, () => 0.9), 'self_defend');
+    assert.equal(pickTalkBucket(other, state, 1, ctx, () => 0.9), 'accuse');
   });
 });

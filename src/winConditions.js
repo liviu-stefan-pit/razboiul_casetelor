@@ -44,15 +44,16 @@ function stalemateWinners(prior) {
   return winners;
 }
 
+function outcome(winners, over, reason) {
+  return { winners, over, reason: reason || null };
+}
+
 function cartelCanClose(alive, cartelAlive, rest) {
-  const cartelVotes = votePower(cartelAlive);
-  const restVotes = votePower(rest);
-  if (cartelVotes > restVotes) return true;
-  return cartelVotes >= restVotes && hasLethalNight(alive);
+  return votePower(cartelAlive) > votePower(rest);
 }
 
 /**
- * @returns {{ winners: string[], over: boolean }}
+ * @returns {{ winners: string[], over: boolean, reason: string|null }}
  */
 function checkWin(state) {
   const winners = [];
@@ -67,16 +68,16 @@ function checkWin(state) {
 
   if (alive.length === 0) {
     winners.push('draw');
-    return { winners, over: true };
+    return outcome(winners, true, 'no_survivors');
   }
 
   if (alive.length === 1 && alive[0].role === 'solist') {
     winners.push('solist');
-    return { winners, over: true };
+    return outcome(winners, true, 'last_alive');
   }
   if (alive.length === 1 && alive[0].role === 'pirotehnist') {
     winners.push('pirotehnist');
-    return { winners, over: true };
+    return outcome(winners, true, 'last_alive');
   }
 
   const noSk = solistAlive.length === 0;
@@ -85,13 +86,13 @@ function checkWin(state) {
   const townAlive = alive.filter((p) => p.faction === 'brigada');
   if (cartelAlive.length === 0 && noSk && noPyro) {
     winners.push(townAlive.length ? 'brigada' : 'draw');
-    return { winners, over: true };
+    return outcome(winners, true, townAlive.length ? 'town_cleared' : 'no_survivors');
   }
 
   const rest = alive.filter((p) => p.faction !== 'cartel');
   if (noSk && noPyro && cartelCanClose(alive, cartelAlive, rest)) {
     winners.push('cartel');
-    return { winners, over: true };
+    return outcome(winners, true, 'cartel_majority');
   }
 
   if (alive.length === 2) {
@@ -99,10 +100,10 @@ function checkWin(state) {
     const other = afon ? alive.find((p) => p.id !== afon.id) : null;
     if (afon && other && (other.role === 'solist' || other.role === 'pirotehnist')) {
       winners.push(other.role);
-      return { winners, over: true };
+      return outcome(winners, true, 'duo_solo');
     }
     if (!lynchPossible(alive, state.cancelledVoteIds) && !hasLethalNight(alive)) {
-      return { winners: stalemateWinners(winners), over: true };
+      return outcome(stalemateWinners(winners), true, 'stalemate');
     }
   }
 
@@ -110,10 +111,11 @@ function checkWin(state) {
   const dayNumber = state.dayNumber || 0;
   if (maxDays != null && dayNumber >= maxDays) {
     winners.push('draw');
-    return { winners, over: true };
+    return outcome(winners, true, 'max_days');
   }
 
-  return { winners, over: winners.some((w) => w !== 'afon') };
+  const over = winners.some((w) => w !== 'afon');
+  return outcome(winners, over, winners.includes('afon') ? 'afon_lynched' : null);
 }
 
 function abandonWinners(state) {

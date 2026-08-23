@@ -1,6 +1,6 @@
 # Master Plan — Războiul Casetelor
 
-Implementare pe **fazele 1–7** (plus inserțiile 4.5, 4.6, 4.7 și 4.8). Fiecare fază = un chat nou. Copiază promptul fazei respective. Agentul citește `SPEC.md` + acest fișier, implementează **doar** faza curentă, apoi actualizează secțiunile de mai jos.
+Implementare pe **fazele 1–7** (plus inserțiile 4.5, 4.6, 4.7, 4.8 și 4.9). Fiecare fază = un chat nou. Copiază promptul fazei respective. Agentul citește `SPEC.md` + acest fișier, implementează **doar** faza curentă, apoi actualizează secțiunile de mai jos.
 
 **Implementation language:** English only for agents — code, comments, tests, commit messages, journal entries, and remaining phase prompts. Player-facing game text (chat templates, event journal, UI copy) stays Romanian. Do not write implementation prompts or code comments in Romanian.
 
@@ -17,8 +17,8 @@ Implementare pe **fazele 1–7** (plus inserțiile 4.5, 4.6, 4.7 și 4.8). Fieca
 | Câmp | Valoare |
 |------|---------|
 | **Fază următoare** | Faza 5 |
-| **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3, Faza 4, Faza 4.5, Faza 4.6, Faza 4.7, Faza 4.8 |
-| **Ce merge deja** | Lobby + roles + game loop + bots + socket protocol + **full phone UI** + working TV + **template chat** + **game modes Festival (20) / Concert mic (10)** + **announce cards** (accused / retarget / lynch / nightfall / morning) + **one defense stand swap**. 500-game simulator (both modes). `npm test` passes. |
+| **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3, Faza 4, Faza 4.5, Faza 4.6, Faza 4.7, Faza 4.8, Faza 4.9 |
+| **Ce merge deja** | Lobby + roles + game loop + bots + socket protocol + **full phone UI** + working TV + **template chat** + **game modes Festival (20) / Concert mic (10)** + **announce cards** (accused / retarget / lynch / nightfall / morning / **final**) + **one defense stand swap** + **rules/roles overlay** + **public deck counts** + **plain-language ending**. 500-game simulator (both modes). `npm test` passes. |
 | **Cum se pornește** | `npm install && node server.js` — TV: `http://localhost:3000/tv.html`; telefon: QR sau `http://<IP>:3000/mobile.html`; teste: `npm test` |
 | **Proiect complet** | Nu |
 
@@ -34,6 +34,7 @@ Implementare pe **fazele 1–7** (plus inserțiile 4.5, 4.6, 4.7 și 4.8). Fieca
 | **After Phase 4.6** | Bots wait, react, swear back, defend or agree; they remember accusations and shift night targets. Chat has more variety and small typos. |
 | **After Phase 4.7** | Day chat stays on the same name after an accusation; naming a bot gets a reply; defense lines name the accused, not last night’s target. |
 | **After Phase 4.8** | TV lobby: switch Festival (20) / Concert mic (10) before START. START pads bots to that cap. Smoke one short 10-player match (1 human + 9 bots). |
+| **After Phase 4.9** | Phone: open Reguli & Roluri in the lobby and in-game; deck counts match the mode. Swear at a bot (`X esti un prost`, `Xule muie`) and get a named reply, including late in the day. Play to the end: final card names the winner with a bold gloss and a reason; the phone says whether you won. |
 | **După Faza 5** | Senzație TV de la ~3 m, tranziții zi/noapte, lizibilitate. |
 | **După Faza 6** | Repetiție generală înainte de petrecere + rematch + AFK. |
 | **After Phase 7** | Create a room on the deployed URL from a laptop (TV), scan the QR on phones, play a full 1-human + 19-bot match from another network. A second room must not share state. LAN `node server.js` still works. |
@@ -203,6 +204,46 @@ Untuned first run was **cartel 90.4%** (3 night kills vs 6 town, no SK/pyro, fes
 
 Deviation from the plan:
 - Extra concert_mic bot knobs in `src/bots.js` / `shareConcertMicTownIntel` — needed to get Cartel under ~55% without touching night order, vote math, win formulas, or chat packs.
+
+### Phase 4.9 (2026-08-23)
+- Rules/roles overlay on the phone (lobby + HUD) and a rules/roles column on the TV lobby. Copy in `config/rules.json`. Public `deck` from `getDeckSummary(mode)` — Festival 12/5/3, Concert mic 6/3/1. Living views still leak no assigned roles.
+- Final announce card before `gameover`: themed name + bold plain gloss (`Mafia`, `Town`…) + reason. `checkWin` now returns `reason`. Phone shows `Ai câștigat` / `Ai pierdut`.
+- Bot swear path: `prost` / `bou` / `cretin` and vocatives (`ionule`, `popescule`, `gino`) resolve; replies pin `{vorbitor}`; separate human-reply budget so bot waves cannot starve the player; pending human replies flush before the day closes.
+- Concert-mic bot knobs eased after the first 500-run (brigada 57.0%) — Rocker shadow 0.72→0.60, Sunetist guilty 0.52→0.40, Paznic 0.58→0.48, pile-on 0.72→0.64, caucus follow 82%. Festival vote/night AI unchanged.
+- Tests: `test/swearLexicon.test.js`, `test/rulesDeck.test.js`; win/announce/views/botReact extended. `npm test`: 180/180.
+- Simulator seed `19800823`:
+
+Festival 20 (`node test/simulate.js 500`):
+
+| Winner | Games | Rate | Phase 4.7 (500) |
+|--------|-------|------|-----------------|
+| brigada | 69 | 13.8% | 11.6% |
+| cartel | 246 | 49.2% | 53.0% |
+| solist | 134 | 26.8% | 29.6% |
+| pirotehnist | 25 | 5.0% | 5.2% |
+| afon | 132 | 26.4% | 25.8% |
+| draw | 26 | 5.2% | 0.6% |
+
+Average length: **7.57 days**. No main faction over ~55%.
+
+Concert mic 10 (`node test/simulate.js 500 --mode=concert_mic`), after the knob ease:
+
+| Winner | Games | Rate | Phase 4.8 (500) |
+|--------|-------|------|-----------------|
+| brigada | 222 | 44.4% | 52.6% |
+| cartel | 275 | 55.0% | 47.4% |
+| solist | 0 | 0.0% | 0.0% |
+| pirotehnist | 0 | 0.0% | 0.0% |
+| afon | 91 | 18.2% | 18.8% |
+| draw | 3 | 0.6% | 0.0% |
+
+Average length: **4.93 days**. Cartel sits on the ~55% cap; no further tune.
+
+Known gaps left for later: no reaction to role claims or being voted; no bot replies for a dead insulted name; no night/announce chat reactions.
+
+Deviation from the plan:
+- `abandonWinners` still returns a winners array (existing tests). The `abandoned` reason is attached in `finishAsGameOver`.
+- Concert-mic night/vote knobs were retuned because the first 4.9 chat-reactivity run put brigada at 57.0%.
 
 ### Announcements (2026-08-23)
 - Live linger is a payload-driven `announce` phase (accused, retarget, lynch / no_lynch, nightfall, morning). `resolve` is no longer on the live path. Copy in `config/announce_lines.json`, picker in `src/announce.js`. Durations in `game_config.announce`.
@@ -498,6 +539,61 @@ At the end: update MASTER_PLAN.md — Phase 4.8 DONE, English journal with the 1
 
 ---
 
+## Phase 4.9 — Clarity and bots that answer
+
+**Status:** DONE
+
+**Goal:** Insert before the Phase 5 restyle: a Romanian rules/roles overlay, a public role-deck panel, a final announce card that says who won and why, and a fix so bots answer swears and address the human who spoke. Do not renumber Phases 5, 6, or 7.
+
+**Acceptance criteria:**
+- [x] Phone lobby + HUD open `Reguli & Roluri`; TV lobby has a rules/roles column; copy from `config/rules.json`
+- [x] Public deck counts match the mode (Festival 12/5/3, Concert mic 6/3/1); living views leak no assigned roles
+- [x] Phase status on the phone says what to do now
+- [x] `"X esti un prost"` and vocatives resolve; replies name `{vorbitor}`; human-reply budget is separate from bot waves; late replies flush before the day closes
+- [x] Match ends on a `final` card (themed name + bold gloss + reason); phone shows `Ai câștigat` / `Ai pierdut`
+- [x] `npm test` passes; both 500-game sims journaled; no main faction over ~55%
+
+### Copy-paste prompt (Phase 4.9)
+
+```text
+Read SPEC.md and MASTER_PLAN.md. Implement ONLY Phase 4.9 (clarity and bots that answer). Do not renumber Phases 5, 6, or 7. This is content, copy, and bot-logic work; the visual restyle stays in Phase 5.
+
+Implementation language: English for code, comments, tests, commit message, and the journal. Player-facing UI copy stays Romanian.
+
+Part 1 — Rules overlay
+- config/rules.json: Romanian sections cumSeJoaca, cumCastigi, glosar; winLabels {themed, plain, how}; motive sentences for each win reason.
+- public/js/rulesPanel.js: RulesPanel.render(root, view) — same overlay shape as AnnounceOverlay (fixed backdrop + .card).
+- Serve rules + winLabels from buildPlayerView and buildTvView. Delete duplicated WIN_LABELS from mobile_app.js and tv_app.js.
+- Mobile: Reguli & Roluri in lobby and HUD; auto-open once per device (localStorage). TV: static rules/roles column in the lobby only.
+
+Part 2 — Public deck
+- src/roles.js getDeckSummary(mode): [{ roleId, name, alias, faction, count, nightAction, description }] in faction order. Festival expands role.count; concert_mic counts CONCERT_MIC_DECK.
+- Add deck to both views. Show it in the mobile lobby, HUD summary (12 Brigada · 5 Cartel · 3 Debusolați), and grouped inside the overlay. Counts stay static; no assignments leaked.
+
+Part 3 — Phase guidance
+- Rewrite the phone status line so each phase says what to do now (including Ziua 1 night). Name announce kinds the way the TV already does.
+
+Part 4 — Bots answer swears
+- swearLexicon: INSULT_BASES + Romanian suffix expansion + repeated-letter collapse. chatIntent uses detectSwear only (keep SWEAR_RE export).
+- nameResolver: strip vocatives in lookupToken; fuzzy floor ≥4. Nameless swear → last public speaker within ~20s.
+- botChat: reaction n1 = trigger.speakerId; prefer {vorbitor} templates; do not preferQuietLines on reactions.
+- canReact: separate maxHumanReactsPerDay (6). maxReactPerDay 2→4; addressedCooldownMs 4000→2500. Cap human-directed delay at ~3500ms. Raise join_swear / scold scores.
+- phaseMachine: track reaction timers separately; flush pending human-directed replies before clearTimers on day/defense/gameover exit.
+
+Part 5 — Readable ending
+- checkWin returns reason on every path (town_cleared, cartel_majority, last_alive, duo_solo, afon_lynched, stalemate, max_days, no_survivors). abandonWinners may stay an array; live path uses reason abandoned.
+- announce kind final + announce.finalSec ~6. finishAsGameOver lingers on the card then enterGameOver. onGameOver fires at the real gameover. ZERO_ANNOUNCE keeps sims instant.
+- Overlay + both gameover screens: themed + bold plain gloss + reason. Phone: you.won / you.winReason (Ai câștigat / Ai pierdut).
+
+Tests: test/swearLexicon.test.js, test/rulesDeck.test.js; extend botReact, views, winConditions, announce, playthrough. Then node test/simulate.js 500 and node test/simulate.js 500 --mode=concert_mic (seed 19800823). Tune only if a main faction exceeds ~55%.
+
+Out of scope: reactions to claims or being voted; night/announce bot chat; replies for a dead insulted bot.
+
+At the end: update MASTER_PLAN.md — Phase 4.9 DONE, English journal with both win tables, current state next = 5. Update SPEC.md (public deck, rules surface, final announce). Commit: "Phase 4.9: rules overlay, public deck, bots answer swears, final card".
+```
+
+---
+
 ## Phase 5 — Full look: animations, type, colors, dark + normal theme
 
 **Status:** PENDING
@@ -704,4 +800,4 @@ At the end: update MASTER_PLAN.md — Phase 7 DONE, English journal (files added
 1. Open a **new chat**.
 2. Copy the phase prompt from “Stare curentă → Fază următoare”.
 3. After the agent finishes: check the criteria, test on a phone if needed, note bugs above.
-4. Repeat until Phase 7. Phases 4.5, 4.6, 4.7, and 4.8 are inserts between 4 and 5; do not renumber. Phase 7 comes after Phase 6 (LAN ship, then cloud).
+4. Repeat until Phase 7. Phases 4.5, 4.6, 4.7, 4.8, and 4.9 are inserts between 4 and 5; do not renumber. Phase 7 comes after Phase 6 (LAN ship, then cloud).

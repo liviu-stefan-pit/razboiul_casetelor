@@ -9,15 +9,6 @@ const FACTION_LABELS = {
   debusolati: 'Debusolații de la Barul Melody (Neutral)',
 };
 
-const WIN_LABELS = {
-  brigada: 'Brigada „Cântăm pe O Ciorbă și Trei Aplauze”',
-  cartel: 'Cartelul „Mișcă Buzele că Merge Banda”',
-  solist: 'Solistul Rebutat la Preselecție',
-  pirotehnist: 'Pirotehnistul Beat Criță',
-  afon: 'Cântărețul Afon cu Pile',
-  draw: 'Remiză — s-a tăiat curentul de tot',
-};
-
 const PHASE_LABELS = {
   lobby: 'Lobby',
   night: 'Noapte',
@@ -58,6 +49,8 @@ let view = null;
 let pyroPick = null;
 let wakeLock = null;
 let timerId = null;
+let rulesOpen = false;
+let autoRulesTried = false;
 
 function $(id) {
   return els[id] || document.getElementById(id);
@@ -169,9 +162,14 @@ function fillRoster(tbody, players, { showSecrets }) {
     stTd.textContent = p.alive ? 'viu' : 'eliminat';
     const roleTd = document.createElement('td');
     if (showSecrets) {
-      roleTd.textContent = p.roleName || p.role || roleLabel(p);
+      const how = !p.alive ? RulesPanel.formatKilledBy(p.killedBy) : '';
+      const role = p.roleName || p.role || roleLabel(p);
+      roleTd.textContent = how ? `${role} — ${how}` : role;
     } else if (!p.alive && (p.revealedRoleName || p.revealedRole)) {
-      roleTd.textContent = p.revealedRoleName || p.revealedRole;
+      const how = RulesPanel.formatKilledBy(p.killedBy);
+      roleTd.textContent = how
+        ? `${p.revealedRoleName || p.revealedRole} — ${how}`
+        : (p.revealedRoleName || p.revealedRole);
     } else if (p.id === view.you.id) {
       roleTd.textContent = view.you.roleName || view.you.role;
     } else if (view.you.teammates && p.role) {
@@ -414,14 +412,60 @@ function canSeeChatMessage(msg) {
   return false;
 }
 
+function openRules() {
+  rulesOpen = true;
+  RulesPanel.renderOverlay($('rules-overlay'), view, true);
+}
+
+function closeRules() {
+  rulesOpen = false;
+  RulesPanel.markSeen();
+  RulesPanel.renderOverlay($('rules-overlay'), view, false);
+}
+
+function maybeAutoRules() {
+  if (autoRulesTried || !view || !view.you) return;
+  autoRulesTried = true;
+  if (RulesPanel.shouldAutoOpen()) openRules();
+}
+
+function fillLobbyDeck() {
+  const box = $('lobby-deck');
+  if (!box) return;
+  const hasDeck = !!(view && view.deck && view.deck.length);
+  show(box, hasDeck);
+  if (!hasDeck) return;
+  box.innerHTML = '';
+  const title = document.createElement('h2');
+  title.textContent = 'Roluri în acest joc';
+  box.appendChild(title);
+  const summary = document.createElement('p');
+  summary.className = 'muted';
+  summary.textContent = RulesPanel.factionSummary(view.deck, view.rules);
+  box.appendChild(summary);
+  const mount = document.createElement('div');
+  box.appendChild(mount);
+  RulesPanel.fillDeck(mount, view.deck, view.rules);
+}
+
 function renderHud() {
   const you = view.you;
   show($('hud'), !!(you && view.phase !== 'lobby'));
   if (!you) return;
   $('hud-name').textContent = you.name || '';
   $('hud-role').textContent = you.roleName || you.role || '';
+  const deckNode = $('hud-deck');
+  if (deckNode) {
+    deckNode.textContent = RulesPanel.factionSummary(view.deck, view.rules) || '';
+  }
   const dayBit = view.dayNumber ? ` · ziua ${view.dayNumber}` : '';
-  $('hud-phase').textContent = `${PHASE_LABELS[view.phase] || view.phase}${dayBit}`;
+  let phaseLabel = PHASE_LABELS[view.phase] || view.phase;
+  if (view.phase === 'defense' && view.defenseTarget) {
+    phaseLabel = `Apărare — ${view.defenseTarget.name}`;
+  } else if (view.phase === 'announce' && view.announcement && view.announcement.title) {
+    phaseLabel = view.announcement.title;
+  }
+  $('hud-phase').textContent = `${phaseLabel}${dayBit}`;
   tickTimer();
 }
 
@@ -438,12 +482,24 @@ function tickTimer() {
 function renderGameover() {
   const winners = view.winners || [];
   const box = $('winners');
-  if (winners.length === 0) {
-    box.textContent = 'Remiză. Festivalul se închide fără bis.';
-  } else {
-    const names = winners.map((w) => WIN_LABELS[w] || w);
-    box.innerHTML = `<p>Câștigători:</p><ul>${names.map((n) => `<li>${n}</li>`).join('')}</ul>`;
+  box.innerHTML = '';
+  if (view.you) {
+    const outcome = addText(box, 'p', view.you.won ? 'Ai câștigat.' : 'Ai pierdut.', 'win-outcome');
+    if (view.you.won) outcome.classList.add('win-outcome-yes');
   }
+  if (winners.length === 0) {
+    addText(box, 'p', 'Remiză. Festivalul se închide fără bis.');
+  } else {
+    addText(box, 'p', 'Câștigători:');
+    const ul = document.createElement('ul');
+    for (const id of winners) {
+      const li = document.createElement('li');
+      RulesPanel.appendWinner(li, id, view.winLabels);
+      ul.appendChild(li);
+    }
+    box.appendChild(ul);
+  }
+  if (view.winReasonText) addText(box, 'p', view.winReasonText, 'win-reason');
   fillRoster($('final-table').querySelector('tbody'), view.players, { showSecrets: true });
 }
 
@@ -473,7 +529,12 @@ function render(next) {
       li.textContent = p.name;
       list.appendChild(li);
     }
-    setStatus(view.you ? 'Ești în lobby. Așteaptă START de pe TV.' : 'Alege un nume și intră.');
+    fillLobbyDeck();
+    setStatus(view.you
+      ? 'Ești în lobby. Citește regulile și rolurile, apoi așteaptă START de pe TV.'
+      : 'Alege un nume și intră.');
+    maybeAutoRules();
+    if (rulesOpen) RulesPanel.renderOverlay($('rules-overlay'), view, true);
     return;
   }
 
@@ -492,16 +553,19 @@ function render(next) {
     fillRoster($('roster-table').querySelector('tbody'), view.players, { showSecrets: true });
     setStatus('Ești spectator. Vezi toate rolurile și vorbești cu ceilalți eliminați.');
   } else if (view.phase === 'night') {
-    setStatus('Noapte. Alege ținta sau așteaptă dimineața.');
+    setStatus(view.dayNumber === 1
+      ? 'Noaptea 1. Alege ținta dacă ai putere — încă nimeni n-a murit, nimeni n-are informații.'
+      : 'Noapte. Alege ținta sau apasă Gata. Dimineața vezi cine a căzut.');
   } else if (view.phase === 'day') {
-    setStatus('Zi. Chat public și huiduială simultană.');
+    setStatus('Zi. Vorbește în chat și votează pe cine vrei huiduit de pe scenă.');
   } else if (view.phase === 'defense') {
     const accused = view.defenseTarget;
     setStatus(accused && accused.id === view.you.id
       ? 'Te aperi. Vorbește — voturile încă se pot schimba.'
-      : `Apărare: ${accused ? accused.name : 'cineva'} vorbește. Mai poți schimba votul.`);
+      : `Apărare: ${accused ? accused.name : 'cineva'} e la microfon. Mai poți schimba votul.`);
   } else if (view.phase === 'announce') {
-    setStatus((view.announcement && view.announcement.title) || 'Anunț…');
+    const title = view.announcement && view.announcement.title;
+    setStatus(title ? `Anunț: ${title}` : 'Anunț pe scenă…');
   } else {
     setStatus('Se rezolvă runda…');
   }
@@ -511,9 +575,18 @@ function render(next) {
   renderNight();
   renderDay();
   renderChat();
+  if (rulesOpen) RulesPanel.renderOverlay($('rules-overlay'), view, true);
 }
 
 $('join-btn').addEventListener('click', emitJoin);
+if ($('lobby-rules-btn')) $('lobby-rules-btn').addEventListener('click', openRules);
+if ($('hud-rules-btn')) $('hud-rules-btn').addEventListener('click', openRules);
+if ($('rules-close')) $('rules-close').addEventListener('click', closeRules);
+if ($('rules-overlay')) {
+  $('rules-overlay').addEventListener('click', (ev) => {
+    if (ev.target === $('rules-overlay')) closeRules();
+  });
+}
 
 $('targets').addEventListener('click', (ev) => {
   const btn = ev.target.closest('[data-id]');
@@ -571,6 +644,7 @@ socket.on('connect', () => {
 socket.on('joined', (payload) => {
   localStorage.setItem(STORAGE_KEY, payload.playerId);
   $('you-lobby').textContent = `Nume de scenă: ${payload.name}`;
+  maybeAutoRules();
 });
 
 socket.on('stateUpdate', (next) => {

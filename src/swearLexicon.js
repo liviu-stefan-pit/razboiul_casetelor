@@ -15,6 +15,14 @@ const CORE_STEMS = [
   'scurs', 'parazit', 'trantor', 'pungas', 'banditule', 'animalule',
 ];
 
+const INSULT_BASES = [
+  'prost', 'bou', 'boi', 'cretin', 'tampit', 'idio', 'imbecil',
+  'nesimtit', 'jeg', 'jegos', 'gunoi', 'mizerabil', 'nenorocit',
+  'handicapat', 'retardat', 'netot', 'bleg',
+];
+
+const INSULT_SUFFIXES = ['ule', 'ul', 'a', 'o', 'i', 'ilor', 'oaica', 'e', 'le', 'ului'];
+
 const STEM_DENY = new Set([
   'festival', 'scena', 'caseta', 'playback', 'treaba', 'jale', 'capu',
   'mine', 'doamne', 'aoleu', 'vai', 'naiba', 'total', 'bune', 'gata',
@@ -44,18 +52,37 @@ const YOU_RE = /\b(tu|tie|tine|esti|bai|te)\b/;
 
 let cached = null;
 
+function collapseRepeats(value) {
+  return String(value || '').replace(/(.)\1+/g, '$1');
+}
+
+function expandInsults() {
+  const out = new Set();
+  for (const base of INSULT_BASES) {
+    out.add(base);
+    for (const suf of INSULT_SUFFIXES) out.add(base + suf);
+  }
+  return out;
+}
+
+const INSULT_FORMS = expandInsults();
+
 function isCoreHit(word, cores) {
-  if (cores.has(word)) return true;
+  if (cores.has(word) || INSULT_FORMS.has(word)) return true;
   for (const stem of cores) {
     if (stem.length >= 4 && word.startsWith(stem)) return true;
     if (stem.length >= 4 && word.includes(stem)) return true;
+  }
+  for (const base of INSULT_BASES) {
+    if (base.length >= 4 && word.startsWith(base)) return true;
+    if (word === base) return true;
   }
   return false;
 }
 
 function buildLexicon(swears) {
-  const cores = new Set(CORE_STEMS);
-  const stems = new Set(CORE_STEMS);
+  const cores = new Set([...CORE_STEMS, ...INSULT_BASES]);
+  const stems = new Set([...CORE_STEMS, ...INSULT_FORMS]);
   const phrases = [];
 
   for (const list of Object.values(swears || {})) {
@@ -92,7 +119,7 @@ function loadLexicon() {
 }
 
 function detectSwear(folded) {
-  const text = String(folded || '');
+  const text = collapseRepeats(String(folded || ''));
   if (!text) return false;
   const lex = loadLexicon();
   const words = splitWords(text);
@@ -119,10 +146,12 @@ function isSecondPerson(folded) {
 
 module.exports = {
   CORE_STEMS,
+  INSULT_BASES,
   YOU_RE,
   loadLexicon,
   buildLexicon,
   detectSwear,
   hasSwear,
   isSecondPerson,
+  collapseRepeats,
 };

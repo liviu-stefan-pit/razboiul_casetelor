@@ -1,13 +1,50 @@
 {
   "info": [
     {
-      "t": "Miroase a carbid la {n1}. Io mă pricep la miros, nu la fapte. Evident.",
+      "t": "ba miroase a fum da {n1} in plm",
+      "r": "moldova_ro",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Carbid de scenă. {n1} n-a înțeles.",
+      "t": "ba miroase a fum da {n1} na hui",
+      "r": "basarabia",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "no miroase a fum da {n1} blyat",
+      "r": "ardeal",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "plm miroase a fum da {n1} blyat",
+      "r": "sud",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "io zic miroase a fum da {n1} bro",
+      "r": "moldova_ro",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "da ce miroase a fum da {n1} wtf",
+      "r": "basarabia",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "wait miroase a fum da {n1} in plm",
+      "r": "ardeal",
       "need": [
         "n1"
       ]
@@ -15,20 +52,106 @@
   ],
   "lie": [
     {
-      "t": "Sunt {rol}, gata. Și {n1} e ud. Stai, de ce e ud? Nu știu.",
-      "need": [
-        "rol",
-        "n1"
-      ]
-    },
-    {
-      "t": "Claim {rol}. Nu aprind pe nimeni. Aprind țigări. Altceva.",
+      "t": "ba sunt {rol} in plm",
+      "r": "moldova_ro",
       "need": [
         "rol"
       ]
     },
     {
-      "t": "Beau. Da. N-aprind oameni. {n1} e treaz.",
+      "t": "ba sunt {rol} na hui",
+      "r": "basarabia",
+      "need": [
+        "rol"
+      ]
+    },
+    {
+      "t": "no sunt {rol} blyat",
+      "r": "ardeal",
+      "need": [
+        "rol"
+      ]
+    },
+    {
+      "t": "plm sunt {rol} blyat",
+      "r": "sud",
+      "need": [
+        "rol"
+      ]
+    },
+    {
+      "t": "io zic sunt {rol} bro",
+      "r": "moldova_ro",
+      "need": [
+        "rol"
+      ]
+    },
+    {
+      "t": "da ce sunt {rol} wtf",
+      "r": "basarabia",
+      "need": [
+        "rol"
+      ]
+    },
+    {
+      "t": "wait sunt {rol} in plm",
+      "r": "ardeal",
+      "need": [
+        "rol"
+      ]
+    },
+    {
+      "t": "bre {n1} e ăla muie",
+      "r": "sud",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "măi {n1} e ăla blyat",
+      "r": "moldova_ro",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "blyat {n1} e ăla suka",
+      "r": "basarabia",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "măi {n1} e ăla wtf",
+      "r": "ardeal",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "wtf {n1} e ăla da-l in plm",
+      "r": "sud",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "păi {n1} e ăla da-l",
+      "r": "moldova_ro",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "amu {n1} e ăla davai",
+      "r": "basarabia",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "ba {n1} e ăla bro",
+      "r": "ardeal",
       "need": [
         "n1"
       ]
@@ -36,276 +159,426 @@
   ],
   "filler": [
     {
-      "t": "Sunt beat criță, nu criminal. Criminalu' e treaz: {n1}.",
+      "t": "ba votez {n1} in plm",
+      "r": "moldova_ro",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Scânteia e meserie. {n1} e accidentul. Afară cu accidentul.",
+      "t": "ba votez {n1} na hui",
+      "r": "basarabia",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Nu stropesc oameni, stropesc scenă. {n1} se stropește singur cu minciuni.",
+      "t": "no votez {n1} blyat",
+      "r": "ardeal",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Dacă arde sala, nu sunt io. Sunt siguranțele. Și {n1}.",
+      "t": "plm votez {n1} blyat",
+      "r": "sud",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Am benzină de brichetă, nu de crimă. {n1} are canistră-n ochi.",
+      "t": "io zic votez {n1} bro",
+      "r": "moldova_ro",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Pirotehnia e legală la festival. Omoru' lu' {n1} nu e.",
+      "t": "da ce votez {n1} wtf",
+      "r": "basarabia",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Eu vreau foc de artificii. {n1} vrea foc de oameni. Se vede fumu'.",
+      "t": "wait votez {n1} in plm",
+      "r": "ardeal",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Lăsați-mă să-mi fac treaba de scenă. Luați-l pe {n1} să-și facă treaba de vinovat.",
+      "t": "bre {n1} e ăla muie",
+      "r": "sud",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Carbid, gazoasă, {n1}. Numai unul dintre ăștia e de aruncat. Ghiciți.",
+      "t": "măi {n1} e ăla blyat",
+      "r": "moldova_ro",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Dacă rămân ultimul, e că cânt. Nu că ard. {n1} arde, credeți-mă.",
+      "t": "blyat {n1} e ăla suka",
+      "r": "basarabia",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Fumu' meu e de show. Al lu' {n1} e de cadavru.",
+      "t": "măi {n1} e ăla wtf",
+      "r": "ardeal",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Carbid de scenă, nu de cabină. {n1} n-a înțeles.",
+      "t": "wtf {n1} e ăla da-l in plm",
+      "r": "sud",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Beau, da' n-aprind oameni. {n1} e treaz și periculos.",
+      "t": "păi {n1} e ăla da-l",
+      "r": "moldova_ro",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Artificiile sunt meserie. {n1} e incendiu.",
+      "t": "amu {n1} e ăla davai",
+      "r": "basarabia",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Fumu' de scenă e al meu. Fumu' de cadavru e al lu' {n1}.",
+      "t": "ba {n1} e ăla bro",
+      "r": "ardeal",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Scânteia e meserie. {n1} e accidentul.",
+      "t": "plm {n1} e criminal fuck",
+      "r": "sud",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Nu stropesc oameni. {n1} se stropește cu minciuni.",
+      "t": "io zic {n1} e criminal wtf",
+      "r": "moldova_ro",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Benzină de brichetă, nu de crimă."
-    },
-    {
-      "t": "Dacă arde sala, sunt siguranțele. Și {n1}.",
+      "t": "da ce {n1} e criminal pizdec",
+      "r": "basarabia",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Aprind scenă. Nu oameni."
-    },
-    {
-      "t": "Beau. Da. N-aprind oameni."
-    },
-    {
-      "t": "Carbid de scenă. Nu de cabină."
-    },
-    {
-      "t": "Fumu' meu e de show."
-    },
-    {
-      "t": "{n1} e incendiu fără autorizație.",
+      "t": "wait {n1} e criminal no",
+      "r": "ardeal",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Artificiile sunt meserie."
-    },
-    {
-      "t": "Nu stropesc oameni."
-    },
-    {
-      "t": "Scânteia e slujbă. {n1} e accident.",
+      "t": "băi {n1} e criminal wtf",
+      "r": "sud",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Treaz e {n1}. Periculos tot ăla.",
+      "t": "wait {n1} e criminal idk",
+      "r": "moldova_ro",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Fumu' de cadavru nu e al meu."
-    },
-    {
-      "t": "Pirotehnie, nu piromanie."
-    },
-    {
-      "t": "Beau ca să nu aprind. Logică de scenă."
-    },
-    {
-      "t": "Autorizația e de show. {n1} n-are.",
+      "t": "suka {n1} e criminal in plm",
+      "r": "basarabia",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Scântei pe scenă. Nu pe hol."
-    },
-    {
-      "t": "Dacă miroase a fum, e show. Dacă miroase a vină, e {n1}.",
+      "t": "stai {n1} e criminal idk",
+      "r": "ardeal",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Nu sunt chibritul vostru."
-    },
-    {
-      "t": "Carbid, Cico, somn prost. Nu cadavre."
-    },
-    {
-      "t": "Aprind finalul. {n1} aprinde noaptea.",
+      "t": "wtf {n1} minte blyat",
+      "r": "sud",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Fitilul e de scenă. Al lu' {n1} e de cabină.",
+      "t": "păi {n1} minte bro",
+      "r": "moldova_ro",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Miroase a praf. Asta e meserie."
-    },
-    {
-      "t": "Nu sunt bricheta sălii."
-    },
-    {
-      "t": "O scânteie, un bis. Nu un cadavru."
-    },
-    {
-      "t": "Beau ca să uit fitilul. Nu ca să-l folosesc."
-    },
-    {
-      "t": "Pirotehnie cu autorizație. {n1} fără.",
+      "t": "amu {n1} minte wtf",
+      "r": "basarabia",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Dacă e fum și aplauze, sunt io. Dacă e fum și tăcere, e {n1}.",
+      "t": "ba {n1} minte in plm",
+      "r": "ardeal",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Scântei sus. Nu în hol."
-    },
-    {
-      "t": "Carbid de scenă, nu de cabină. {n1} n-a înțeles diferența.",
+      "t": "băi idk dar {n1} da-l in plm",
+      "r": "sud",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Artificiile sunt meserie. {n1} e incendiu fără autorizație.",
+      "t": "stai {n1} minte in plm",
+      "r": "moldova_ro",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Nu stropesc oameni. {n1} se stropește cu alibiuri.",
+      "t": "wait {n1} minte na hui",
+      "r": "basarabia",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Dacă arde sala, sunt siguranțele. Și {n1}. Mai ales {n1}.",
+      "t": "păi {n1} minte blyat",
+      "r": "ardeal",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Aprind scenă, nu oameni."
+      "t": "ba idk dar {n1} muie",
+      "r": "sud",
+      "need": [
+        "n1"
+      ]
     },
     {
-      "t": "Carbid de scenă, nu de cabină."
+      "t": "wait idk dar {n1} da-l",
+      "r": "moldova_ro",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "suka idk dar {n1} davai",
+      "r": "basarabia",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "stai idk dar {n1} bro",
+      "r": "ardeal",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "stai {n1} și {n2} mint wtf",
+      "r": "sud",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "ba idk dar {n1} blyat",
+      "r": "moldova_ro",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "ba idk dar {n1} suka",
+      "r": "basarabia",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "no idk dar {n1} wtf",
+      "r": "ardeal",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "bre {n1} și {n2} mint fuck",
+      "r": "sud",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "stai {n1} și {n2} mint idk",
+      "r": "moldova_ro",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "wait {n1} și {n2} mint in plm",
+      "r": "basarabia",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "păi {n1} și {n2} mint idk",
+      "r": "ardeal",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "plm am băut da {n1} blyat",
+      "r": "sud",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "măi {n1} și {n2} mint wtf",
+      "r": "moldova_ro",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "blyat {n1} și {n2} mint pizdec",
+      "r": "basarabia",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "măi {n1} și {n2} mint no",
+      "r": "ardeal",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "bre nu {n1} stai ba da {n1} muie",
+      "r": "sud",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "ba am băut da {n1} in plm",
+      "r": "moldova_ro",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "ba am băut da {n1} na hui",
+      "r": "basarabia",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "no am băut da {n1} blyat",
+      "r": "ardeal",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "wtf nu {n1} stai ba da {n1} da-l in plm",
+      "r": "sud",
+      "need": [
+        "n1"
+      ]
     }
   ],
   "apara": [
     {
-      "t": "{acuzator} strigă foc. Io strig {acuzator}. Cine e mai cald?",
-      "need": [
-        "acuzator"
-      ]
+      "t": "ba nu eu in plm",
+      "r": "moldova_ro"
     },
     {
-      "t": "Nu sunt arsonist, sunt artist. {acuzator} nu știe cuvintele.",
-      "need": [
-        "acuzator"
-      ]
+      "t": "ba nu eu na hui",
+      "r": "basarabia"
     },
     {
-      "t": "Dacă mă votați, rămâneți cu {acuzator} și cu un băț de chibrit. Prostă afacere.",
-      "need": [
-        "acuzator"
-      ]
+      "t": "no nu eu blyat",
+      "r": "ardeal"
     },
     {
-      "t": "{acuzator} a auzit pirotehnist și a înțeles piroman.",
-      "need": [
-        "acuzator"
-      ]
+      "t": "plm nu eu blyat",
+      "r": "sud"
+    },
+    {
+      "t": "io zic nu eu bro",
+      "r": "moldova_ro"
+    },
+    {
+      "t": "da ce nu eu wtf",
+      "r": "basarabia"
+    },
+    {
+      "t": "wait nu eu in plm",
+      "r": "ardeal"
+    },
+    {
+      "t": "bre n-am omorât muie",
+      "r": "sud"
+    },
+    {
+      "t": "măi n-am omorât blyat",
+      "r": "moldova_ro"
+    },
+    {
+      "t": "blyat n-am omorât suka",
+      "r": "basarabia"
+    },
+    {
+      "t": "măi n-am omorât wtf",
+      "r": "ardeal"
+    },
+    {
+      "t": "wtf n-am omorât da-l in plm",
+      "r": "sud"
     }
   ]
 }

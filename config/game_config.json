@@ -18,18 +18,22 @@
   "botVoteWindowSec": 10,
   "botChatChance": 0.3,
   "botChat": {
-    "townChance": 0.18,
-    "infoChance": 0.42,
-    "mafiaChance": 0.27,
-    "jesterChance": 0.37,
+    "townChance": 0.15,
+    "infoChance": 0.38,
+    "mafiaChance": 0.22,
+    "jesterChance": 0.30,
     "lieChance": 0.28,
     "accusedBoost": 0.28,
-    "reactChance": 0.85,
-    "maxReactPerDay": 2,
+    "reactChance": 0.8,
+    "botReactChance": 0.4,
+    "maxReactPerDay": 3,
+    "maxReactPerHumanMsg": 3,
+    "maxReactPerBotMsg": 1,
+    "maxHumanReactsPerDay": 6,
     "maxInsultReactsPerDay": 6,
     "insultCooldownMs": 2000,
     "mentionChance": 0.45,
-    "addressedCooldownMs": 4000,
+    "addressedCooldownMs": 2500,
     "styleChance": 0.35,
     "beliefNoise": 0.25,
     "heatDecay": 0.7
@@ -47,6 +51,7 @@
     "judgmentSec": 5,
     "morningSec": 5,
     "nightfallSec": 3,
+    "finalSec": 6,
     "extraDeathSec": 1.5
   }
 }

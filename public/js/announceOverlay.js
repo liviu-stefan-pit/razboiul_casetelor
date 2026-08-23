@@ -8,6 +8,7 @@
     no_lynch: 'Bilanț',
     morning: 'Dimineața',
     nightfall: 'Se stinge curentul',
+    final: 'Final de festival',
   };
 
   function text(node, value) {
@@ -38,7 +39,26 @@
 
     if (names) {
       names.innerHTML = '';
-      if (kind === 'retarget' && announcement.prevName) {
+      if (kind === 'final') {
+        for (const id of announcement.winners || []) {
+          const wrap = document.createElement('div');
+          wrap.className = 'announce-winner';
+          const themed = document.createElement('span');
+          themed.className = 'announce-name';
+          const label = (announcement.winLabels && announcement.winLabels[id]) || {};
+          themed.textContent = label.themed || id;
+          wrap.appendChild(themed);
+          if (label.plain) {
+            wrap.appendChild(document.createTextNode(' ('));
+            const bold = document.createElement('strong');
+            bold.className = 'announce-gloss';
+            bold.textContent = label.plain;
+            wrap.appendChild(bold);
+            wrap.appendChild(document.createTextNode(')'));
+          }
+          names.appendChild(wrap);
+        }
+      } else if (kind === 'retarget' && announcement.prevName) {
         const prev = document.createElement('span');
         prev.className = 'announce-prev';
         prev.textContent = announcement.prevName;
@@ -48,21 +68,43 @@
           || '';
         names.append(prev, next);
       } else {
+        const showCause = kind === 'morning' || kind === 'lynch';
         for (const subject of announcement.subjects || []) {
+          const wrap = document.createElement('div');
+          wrap.className = 'announce-subject';
           const span = document.createElement('span');
           span.className = 'announce-name';
           span.textContent = subject.name || '';
-          names.appendChild(span);
+          wrap.appendChild(span);
+          if (showCause && subject.killedBy && subject.killedBy.length && global.RulesPanel) {
+            const cause = document.createElement('div');
+            cause.className = 'announce-killed';
+            global.RulesPanel.appendKilledBy(cause, subject.killedBy);
+            wrap.appendChild(cause);
+          }
+          if (showCause && (subject.roleName || subject.role)) {
+            const role = document.createElement('div');
+            role.className = 'announce-role';
+            role.textContent = subject.roleName || subject.role;
+            wrap.appendChild(role);
+          }
+          names.appendChild(wrap);
         }
       }
       names.hidden = !names.childElementCount;
     }
 
     if (reveal) {
-      const bits = (announcement.subjects || [])
-        .filter((s) => s.roleName || s.role)
-        .map((s) => `${s.name}: ${s.roleName || s.role}`);
-      text(reveal, bits.join(' · '));
+      if (kind === 'final') {
+        text(reveal, announcement.reasonText || '');
+      } else if (kind === 'morning' || kind === 'lynch') {
+        text(reveal, '');
+      } else {
+        const bits = (announcement.subjects || [])
+          .filter((s) => s.roleName || s.role)
+          .map((s) => `${s.name}: ${s.roleName || s.role}`);
+        text(reveal, bits.join(' · '));
+      }
     }
 
     if (tally) {

@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { formatRoleLabel } = require('./roles');
+const { deathCauseLabel, killedByList } = require('./rulesCopy');
 
 const PACK_PATH = path.join(__dirname, '..', 'config', 'announce_lines.json');
 const TOKEN_RE = /\{(name|prev|role|cause)\}/g;
@@ -14,6 +15,7 @@ const ZERO_ANNOUNCE = Object.freeze({
   judgmentSec: 0,
   morningSec: 0,
   nightfallSec: 0,
+  finalSec: 0,
   extraDeathSec: 0,
 });
 
@@ -24,16 +26,15 @@ const DEFAULT_SECS = Object.freeze({
   no_lynch: 5,
   morning: 5,
   nightfall: 3,
+  final: 6,
 });
 
-const CAUSE_LABELS = Object.freeze({
-  mafia: 'playback',
-  sk: 'solist rebutat',
-  ignite: 'scânteie',
-  lynch: 'huiduială',
-});
+function causeLabel(cause) {
+  const entry = deathCauseLabel(cause);
+  return (entry && entry.themed) || cause || '';
+}
 
-const SIMPLE_KINDS = ['accused', 'retarget', 'lynch', 'no_lynch', 'nightfall'];
+const SIMPLE_KINDS = ['accused', 'retarget', 'lynch', 'no_lynch', 'nightfall', 'final'];
 const MORNING_CAUSES = ['mafia', 'sk', 'ignite', 'none'];
 
 let cached = null;
@@ -97,10 +98,6 @@ function fillTokens(text, tokens) {
   });
 }
 
-function causeLabel(cause) {
-  return CAUSE_LABELS[cause] || cause || '';
-}
-
 function pickFrom(bucket, rng) {
   return {
     title: pick(bucket.titles, rng),
@@ -126,9 +123,12 @@ function publicSubjects(kind, subjects) {
       name: s.name || '',
       cause: s.cause || null,
     };
-    if (reveal && s.role) {
-      out.role = s.role;
-      out.roleName = s.roleName || formatRoleLabel(s.role);
+    if (reveal) {
+      out.killedBy = killedByList(s.causes || [s.cause]);
+      if (s.role) {
+        out.role = s.role;
+        out.roleName = s.roleName || formatRoleLabel(s.role);
+      }
     }
     return out;
   });
@@ -175,7 +175,7 @@ function buildAnnouncement(kind, ctx = {}, rng = Math.random) {
     line = fillTokens(picked.line, tokens);
   }
 
-  return {
+  const payload = {
     kind,
     title,
     line,
@@ -188,6 +188,11 @@ function buildAnnouncement(kind, ctx = {}, rng = Math.random) {
       accused: !!row.accused,
     })) : [],
   };
+  if (ctx.winners) payload.winners = ctx.winners.slice();
+  if (ctx.winLabels) payload.winLabels = ctx.winLabels;
+  if (ctx.reason) payload.reason = ctx.reason;
+  if (ctx.reasonText) payload.reasonText = ctx.reasonText;
+  return payload;
 }
 
 function announceDurationMs(kind, config, extraDeaths = 0) {

@@ -21,6 +21,7 @@ const { resetDayReacts, collectReactions, produceReaction } = require('./botReac
 const { resetDefenseSwings, planDefenseVoteSwings, applyVoteSwing } = require('./defenseVotes');
 const { getRole, formatRoleLabel } = require('./roles');
 const { formatWin, formatNightFall } = require('./events');
+const { reasonText, winLabelsMap } = require('./rulesCopy');
 const { randomFn, shuffle } = require('./roleAssignment');
 const {
   buildAnnouncement,
@@ -64,14 +65,15 @@ function enterDay(state) {
   resetDefenseSwings(state);
 }
 
-function enterGameOver(state, winners) {
+function enterGameOver(state, winners, reason) {
   state.phase = 'gameover';
   state.endsAt = null;
   state.winners = Array.isArray(winners) ? winners.slice() : [];
+  state.winReason = reason || state.winReason || null;
   for (const player of state.players) {
     player.revealedRole = player.role;
   }
-  appendEvents(state, [{ type: 'win', text: formatWin(state.winners) }]);
+  appendEvents(state, [{ type: 'win', text: formatWin(state.winners, state.winReason) }]);
 }
 
 function gameOverPayload(state) {
@@ -209,7 +211,7 @@ function runHeadlessGame(config, seed) {
         heatDecay: config.botChat && config.botChat.heatDecay,
       });
       const win = checkWin(state);
-      if (win.over) enterGameOver(state, win.winners);
+      if (win.over) enterGameOver(state, win.winners, win.reason);
       else enterDay(state);
     } else if (state.phase === 'day') {
       applyBotDayChat(state, rng, config, 0);
@@ -222,7 +224,7 @@ function runHeadlessGame(config, seed) {
         heatDecay: config.botChat && config.botChat.heatDecay,
       });
       const win = checkWin(state);
-      if (win.over) enterGameOver(state, win.winners);
+      if (win.over) enterGameOver(state, win.winners, win.reason);
       else {
         state.dayNumber += 1;
         enterNight(state);
@@ -241,7 +243,7 @@ function runHeadlessGame(config, seed) {
 }
 
 function createPhaseRuntime(state, config, hooks = {}) {
-  const timers = { phase: null, botVote: null, chat: [] };
+  const timers = { phase: null, botVote: null, chat: [], reactions: [] };
   let rng = hooks.rng || Math.random;
   const deathsByRole = {};
 
@@ -249,9 +251,13 @@ function createPhaseRuntime(state, config, hooks = {}) {
     if (timers.phase) clearTimeout(timers.phase);
     if (timers.botVote) clearTimeout(timers.botVote);
     for (const t of timers.chat) clearTimeout(t);
+    for (const job of timers.reactions) {
+      if (job && job.timer) clearTimeout(job.timer);
+    }
     timers.phase = null;
     timers.botVote = null;
     timers.chat = [];
+    timers.reactions = [];
   }
 
   function emitPhase() {
@@ -309,6 +315,7 @@ function createPhaseRuntime(state, config, hooks = {}) {
       role: d.role,
       roleName: formatRoleLabel(d.role),
       cause: d.cause,
+      causes: d.causes || [d.cause],
     }));
   }
 
@@ -332,23 +339,33 @@ function createPhaseRuntime(state, config, hooks = {}) {
     }
   }
 
-  function finishAsGameOver(winners) {
-    clearTimers();
-    enterGameOver(state, winners);
-    if (hooks.onGameOver) hooks.onGameOver(gameOverPayload(state));
-    emitEvents(state.events.slice(-1));
-    emitPhase();
-    broadcast();
+  function finishAsGameOver(winners, reason) {
+    flushPendingHumanReactions();
+    state.winners = Array.isArray(winners) ? winners.slice() : [];
+    state.winReason = reason || null;
+    const announcement = buildAnnouncement('final', {
+      winners: state.winners,
+      winLabels: winLabelsMap(),
+      reason: state.winReason,
+      reasonText: reasonText(state.winReason),
+    }, rng);
+    enterAnnounceLive(announcement, () => {
+      enterGameOver(state, winners, reason);
+      if (hooks.onGameOver) hooks.onGameOver(gameOverPayload(state));
+      emitEvents(state.events.slice(-1));
+      emitPhase();
+      broadcast();
+    });
   }
 
   function finishIfOverOrAbandoned() {
     const win = checkWin(state);
     if (win.over) {
-      finishAsGameOver(win.winners);
+      finishAsGameOver(win.winners, win.reason);
       return true;
     }
     if (shouldAbandonNoHumans(state)) {
-      finishAsGameOver(abandonWinners(state));
+      finishAsGameOver(abandonWinners(state), 'abandoned');
       return true;
     }
     return false;
@@ -380,21 +397,48 @@ function createPhaseRuntime(state, config, hooks = {}) {
     return state.phase === 'day' || state.phase === 'defense';
   }
 
+  function fireReactionJob(item, opts = {}) {
+    if (!opts.force && !chatPhaseOpen()) return;
+    const bot = state.players.find((p) => p.id === item.botId);
+    const reply = produceReaction(state, bot, item.trigger, rng, config);
+    if (!reply) return;
+    emitBotChat(reply);
+    if (!opts.chain && item.trigger && item.trigger.kind === 'insulted' && rng() < 0.3) {
+      scheduleReactions(reply, { chain: true, onlyCounterSwear: true });
+    }
+  }
+
+  function flushPendingHumanReactions() {
+    const jobs = (timers.reactions || []).filter((job) => job && job.humanDirected);
+    timers.reactions = (timers.reactions || []).filter((job) => job && !job.humanDirected);
+    for (const job of jobs) {
+      if (job.timer) clearTimeout(job.timer);
+      job.timer = null;
+      fireReactionJob(job, { force: true, chain: job.chain });
+    }
+  }
+
   function scheduleReactions(msg, opts = {}) {
     if (!msg || !chatPhaseOpen()) return;
     const picked = collectReactions(state, msg, rng, config, opts);
     for (const item of picked) {
-      const jt = setTimeout(() => {
+      const job = {
+        botId: item.botId,
+        trigger: item.trigger,
+        humanDirected: msg.fromBot === false && (
+          item.trigger.kind === 'insulted'
+          || item.trigger.kind === 'accused'
+          || item.trigger.kind === 'addressed'
+        ),
+        chain: !!opts.chain,
+        timer: null,
+      };
+      job.timer = setTimeout(() => {
+        timers.reactions = timers.reactions.filter((j) => j !== job);
         if (!chatPhaseOpen()) return;
-        const bot = state.players.find((p) => p.id === item.botId);
-        const reply = produceReaction(state, bot, item.trigger, rng, config);
-        if (!reply) return;
-        emitBotChat(reply);
-        if (!opts.chain && item.trigger.kind === 'insulted' && rng() < 0.3) {
-          scheduleReactions(reply, { chain: true, onlyCounterSwear: true });
-        }
+        fireReactionJob(job, { chain: job.chain });
       }, item.delayMs);
-      timers.chat.push(jt);
+      timers.reactions.push(job);
     }
   }
 
@@ -411,9 +455,7 @@ function createPhaseRuntime(state, config, hooks = {}) {
       const t = setTimeout(() => {
         if (state.phase !== 'day') return;
         const bots = shuffle(state.players.filter((p) => p.isBot && p.alive), rng);
-        const forceN = wave === 0
-          ? Math.min(bots.length, 2 + Math.floor(rng() * 2))
-          : 0;
+        const forceN = wave === 0 ? Math.min(bots.length, 1) : 0;
         let remainingForce = forceN;
         let acc = 0;
         for (const bot of bots) {
@@ -474,13 +516,13 @@ function createPhaseRuntime(state, config, hooks = {}) {
       }
     }
     const others = bots.filter((b) => !accused || b.id !== accused.id);
-    const extra = Math.min(others.length, 4 + Math.floor(rng() * 4));
+    const extra = Math.min(others.length, 1 + Math.floor(rng() * 2));
     for (let i = 0; i < extra; i++) {
       const span = Math.max(800, defenseMs - 1200);
       lines.push({
         bot: others[i],
         delay: 700 + Math.floor(rng() * span),
-        force: rng() < 0.55,
+        force: rng() < 0.3,
       });
     }
     for (const item of lines) {
@@ -528,6 +570,7 @@ function createPhaseRuntime(state, config, hooks = {}) {
       state.defenseRetargets = 1;
       rememberStand(prev.id);
       rememberStand(leader.id);
+      flushPendingHumanReactions();
       clearTimers();
       const announcement = buildAnnouncement('retarget', {
         name: leader.name,
@@ -543,6 +586,7 @@ function createPhaseRuntime(state, config, hooks = {}) {
 
   function lockVotesAndContinue() {
     if (state.phase !== 'day') return;
+    flushPendingHumanReactions();
     clearTimers();
     ensureBotVotes({ force: true });
     const accused = peekLynchTarget(state, state.votes);
@@ -590,6 +634,7 @@ function createPhaseRuntime(state, config, hooks = {}) {
 
   function finishDayLive() {
     if (state.phase !== 'day' && state.phase !== 'defense') return;
+    flushPendingHumanReactions();
     clearTimers();
     if (state.phase === 'day') ensureBotVotes({ force: true });
     const tally = buildVoteTally(state, state.votes);

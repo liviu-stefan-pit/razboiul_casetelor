@@ -311,6 +311,25 @@ function lastAccuser(state, playerId) {
   return state.players.find((p) => p.id === last.fromId) || null;
 }
 
+function votersOn(state, playerId) {
+  if (!state || !playerId) return [];
+  const out = [];
+  for (const [fromId, targetId] of Object.entries(state.votes || {})) {
+    if (targetId !== playerId || fromId === playerId) continue;
+    const voter = livingPlayer(state, fromId);
+    if (voter) out.push(voter);
+  }
+  return out;
+}
+
+function pickAccuser(state, playerId) {
+  const fromChat = lastAccuser(state, playerId);
+  if (fromChat && fromChat.alive && fromChat.id !== playerId) return fromChat;
+  const voters = votersOn(state, playerId);
+  if (!voters.length) return null;
+  return voters.find((p) => !p.isBot) || voters[voters.length - 1];
+}
+
 function suspicionScore(state, bot, target) {
   const { suspicionFromBelief } = require('./botBelief');
   return suspicionFromBelief(state, bot, target);
@@ -362,6 +381,8 @@ module.exports = {
   ingestNightKnowledge,
   wasAccusedToday,
   lastAccuser,
+  votersOn,
+  pickAccuser,
   suspicionScore,
   weightedPick,
   pickNames,

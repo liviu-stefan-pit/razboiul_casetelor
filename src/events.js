@@ -1,6 +1,7 @@
 'use strict';
 
 const { formatRoleLabel } = require('./roles');
+const { formatKilledBy, themedWinLabels, reasonText } = require('./rulesCopy');
 
 function playerName(player) {
   return (player && (player.name || player.id)) || 'un artist';
@@ -12,21 +13,28 @@ function roleName(roleOrPlayer) {
   return formatRoleLabel(id);
 }
 
-function formatDeath(player, cause) {
+function formatDeath(player, cause, causes) {
   const name = playerName(player);
   const role = roleName(player);
+  let flavor;
   switch (cause) {
     case 'mafia':
-      return `${name} a fost găsit fără suflare lângă difuzoare, cu o casetă de playback în gură. Rol dezvăluit: ${role}.`;
+      flavor = `${name} a fost găsit fără suflare lângă difuzoare, cu o casetă de playback în gură. Rol dezvăluit: ${role}.`;
+      break;
     case 'sk':
-      return `${name} a rămas fără bandă la casetofon exact când era soloul mai frumos. Rol dezvăluit: ${role}.`;
+      flavor = `${name} a rămas fără bandă la casetofon exact când era soloul mai frumos. Rol dezvăluit: ${role}.`;
+      break;
     case 'ignite':
-      return `La ${name} a sărit carbidul pe boxe — Scânteia a încheiat recitalul. Rol dezvăluit: ${role}.`;
+      flavor = `La ${name} a sărit carbidul pe boxe — Scânteia a încheiat recitalul. Rol dezvăluit: ${role}.`;
+      break;
     case 'lynch':
-      return `${name} a fost huiduit de pe scenă la lumina zilei. Rol dezvăluit: ${role}.`;
+      flavor = `${name} a fost huiduit de pe scenă la lumina zilei. Rol dezvăluit: ${role}.`;
+      break;
     default:
-      return `${name} a părăsit scena. Rol dezvăluit: ${role}.`;
+      flavor = `${name} a părăsit scena. Rol dezvăluit: ${role}.`;
   }
+  const gloss = formatKilledBy(causes || [cause]);
+  return gloss ? `${flavor} ${gloss}.` : flavor;
 }
 
 function formatNoDeaths() {
@@ -77,24 +85,19 @@ function formatMorning(deaths) {
   return deaths.map((death) => formatDeath(death, death.cause)).join(' ');
 }
 
-const WIN_LABELS = {
-  brigada: 'Brigada „Cântăm pe O Ciorbă și Trei Aplauze”',
-  cartel: 'Cartelul „Mișcă Buzele că Merge Banda”',
-  solist: 'Solistul Rebutat la Preselecție',
-  pirotehnist: 'Pirotehnistul Beat Criță',
-  afon: 'Cântărețul Afon cu Pile',
-  draw: 'Remiză — s-a tăiat curentul de tot',
-};
+const WIN_LABELS = themedWinLabels();
 
-function formatWin(winners) {
+function formatWin(winners, reason) {
   const list = (winners || []).map((id) => WIN_LABELS[id] || id);
+  const why = reasonText(reason);
+  const tail = why ? ` ${why}` : ' Aplauze, fluierături, și gazoasă caldă.';
   if (list.length === 0) {
-    return 'Festivalul continuă. Nimeni nu urcă la bis.';
+    return why || 'Festivalul continuă. Nimeni nu urcă la bis.';
   }
   if (list.length === 1) {
-    return `Câștigă ${list[0]}. Aplauze, fluierături, și gazoasă caldă.`;
+    return `Câștigă ${list[0]}.${tail}`;
   }
-  return `Câștigători: ${list.join(' + ')}. Scena e neîncăpătoare pentru atâta glorie.`;
+  return `Câștigători: ${list.join(' + ')}.${tail}`;
 }
 
 module.exports = {

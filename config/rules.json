@@ -1,0 +1,109 @@
+{
+  "factionLabels": {
+    "brigada": "Brigada",
+    "cartel": "Cartel",
+    "debusolati": "Debusolați"
+  },
+  "cumSeJoaca": [
+    "Noaptea, cine are putere alege o țintă pe telefon. Cine n-are putere apasă Gata.",
+    "Dimineața, TV-ul anunță cine a căzut, de cine (Cartel / Mafia, Solist / Serial Killer, Scânteie / Arsonist) și rolul.",
+    "Ziua, toți vorbesc în chat și votează pe cine vor huiduit de pe scenă.",
+    "Cine are cele mai multe voturi urcă la bară și se apără. Votul încă se poate schimba.",
+    "Dacă sala se răzgândește o dată, microfonul trece la noul acuzat. A doua oară se închide huiduiala.",
+    "Cine e huiduit iese din joc și i se arată rolul. Apoi se stinge curentul și urmează noaptea."
+  ],
+  "cumCastigi": [
+    "Brigada (Town) câștigă când tot Cartelul, Solistul și Pirotehnistul sunt scoși.",
+    "Cartelul (Mafia) câștigă când rămâne majoritar la vot și nu mai e Solist sau Pirotehnist viu.",
+    "Afonul (Jester) câștigă dacă e huiduit afară ziua — exact ce vrea.",
+    "Solistul (Serial Killer) și Pirotehnistul (Arsonist) câștigă fiecare dacă rămân ultimii vii.",
+    "Se poate câștiga împreună: Afonul + o facțiune, dacă Afonul a fost huiduit mai devreme."
+  ],
+  "glosar": [
+    {
+      "term": "Huiduială",
+      "def": "Votul zilei. Cine adună cele mai multe voturi e dat afară, dacă nu e egalitate."
+    },
+    {
+      "term": "Cabină",
+      "def": "Locul de noapte. Acolo alegi ținta; Paznicul vede cine bate la ușă."
+    },
+    {
+      "term": "Stropește / Scânteia",
+      "def": "Pirotehnistul stropește noaptea, apoi poate aprinde pe toți stropiții."
+    },
+    {
+      "term": "Vot dublu",
+      "def": "Cenzorul valorează 2 la huiduială."
+    },
+    {
+      "term": "Schimb de bară",
+      "def": "O singură dată pe zi, dacă votul se mută, noul acuzat primește microfonul."
+    }
+  ],
+  "winLabels": {
+    "brigada": {
+      "themed": "Brigada „Cântăm pe O Ciorbă și Trei Aplauze”",
+      "plain": "Orașul / Town",
+      "how": "Scoate tot Cartelul, Solistul și Pirotehnistul."
+    },
+    "cartel": {
+      "themed": "Cartelul „Mișcă Buzele că Merge Banda”",
+      "plain": "Mafia",
+      "how": "Rămâne majoritar la vot, fără Solist sau Pirotehnist viu."
+    },
+    "solist": {
+      "themed": "Solistul Rebutat la Preselecție",
+      "plain": "Serial Killer",
+      "how": "Rămâne ultimul viu."
+    },
+    "pirotehnist": {
+      "themed": "Pirotehnistul Beat Criță",
+      "plain": "Arsonist",
+      "how": "Rămâne ultimul viu."
+    },
+    "afon": {
+      "themed": "Cântărețul Afon cu Pile",
+      "plain": "Jester",
+      "how": "E huiduit afară ziua."
+    },
+    "draw": {
+      "themed": "Remiză — s-a tăiat curentul de tot",
+      "plain": "Remiză",
+      "how": "Nimeni nu mai poate închide festivalul."
+    }
+  },
+  "motive": {
+    "town_cleared": "Toți din Cartel, plus Solistul și Pirotehnistul, au fost scoși din festival.",
+    "cartel_majority": "Cartelul a rămas majoritar la vot. Nu mai putea fi huiduit afară.",
+    "last_alive": "A rămas un singur artist viu.",
+    "duo_solo": "Afonul a rămas față-n față cu un Debusolat care închide masa.",
+    "afon_lynched": "Afonul a fost huiduit afară — exact ce voia.",
+    "stalemate": "Nimeni nu mai poate ucide noaptea și huiduiala e blocată.",
+    "max_days": "Festivalul a ținut prea mult. S-a tăiat curentul de tot.",
+    "no_survivors": "Nu a mai rămas nimeni în picioare.",
+    "abandoned": "Nu a mai rămas niciun om viu. Boții au închis sala."
+  },
+  "deathCauses": {
+    "mafia": {
+      "themed": "Cartel",
+      "plain": "Mafia",
+      "how": "Ucis de Cartel"
+    },
+    "sk": {
+      "themed": "Solist",
+      "plain": "Serial Killer",
+      "how": "Ucis de Solist"
+    },
+    "ignite": {
+      "themed": "Scânteie",
+      "plain": "Arsonist",
+      "how": "Ars de Scânteie"
+    },
+    "lynch": {
+      "themed": "Huiduială",
+      "plain": "Lynch",
+      "how": "Huiduit de sală"
+    }
+  }
+}

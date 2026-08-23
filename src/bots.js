@@ -112,7 +112,7 @@ function chooseNightAction(state, actor, rng, { mafiaTarget } = {}) {
   if (actor.role === 'sunetist' || actor.role === 'detector') {
     kind = 'heat';
     opts.uninvestigated = true;
-    if (actor.role === 'sunetist' && state.gameMode === 'concert_mic' && rng() < 0.52) {
+    if (actor.role === 'sunetist' && state.gameMode === 'concert_mic' && rng() < 0.4) {
       const guilty = validCandidates(state, actor, opts).filter((p) =>
         p.faction === 'cartel' && p.role !== 'bisnitar');
       if (guilty.length) {
@@ -121,7 +121,7 @@ function chooseNightAction(state, actor, rng, { mafiaTarget } = {}) {
     }
   } else if (actor.role === 'rocker') {
     kind = 'protect';
-    if (state.gameMode === 'concert_mic' && mafiaTarget && rng() < 0.72) {
+    if (state.gameMode === 'concert_mic' && mafiaTarget && rng() < 0.6) {
       const same = mafiaTarget === actor.id;
       if (!same || (meta.canTargetSelf && !actor.selfProtectedLastNight)) {
         return { targetId: mafiaTarget };
@@ -135,7 +135,7 @@ function chooseNightAction(state, actor, rng, { mafiaTarget } = {}) {
     kind = 'cartel';
   } else if (actor.role === 'paznic') {
     kind = 'heat';
-    if (state.gameMode === 'concert_mic' && mafiaTarget && rng() < 0.58) {
+    if (state.gameMode === 'concert_mic' && mafiaTarget && rng() < 0.48) {
       return { targetId: mafiaTarget };
     }
   } else if (meta.nightAction === 'mafia_kill') {
@@ -221,10 +221,10 @@ function voteLeaderId(state) {
 function voteKnobs(state) {
   if (state && state.gameMode === 'concert_mic') {
     return {
-      pileOn: 0.72,
+      pileOn: 0.64,
       cartelPileOn: 0,
       cartelAvoid: 0,
-      suspicionWeight: 0.85,
+      suspicionWeight: 0.72,
       infoBeatsPileOn: true,
       smartTown: true,
       townCaucus: true,
@@ -283,7 +283,7 @@ function applyBotVotes(state, rng, opts = {}) {
     if (others.length === 0) continue;
     const knowledge = (bot.memory && bot.memory.knowledge) || {};
     const persona = getPersona(bot);
-    if (caucus && bot.faction === 'brigada' && caucus.id !== bot.id && caucus.alive) {
+    if (caucus && bot.faction === 'brigada' && caucus.id !== bot.id && caucus.alive && rng() < 0.82) {
       state.votes[bot.id] = caucus.id;
       continue;
     }
@@ -349,8 +349,8 @@ function applyDefenseChat(state, rng, config = {}) {
     }
     if (accused.isBot) speak(accused, true);
     const others = shuffle(state.players.filter((p) => p.isBot && p.alive && p.id !== accused.id), rng);
-    const n = Math.min(others.length, 3 + Math.floor(rng() * 3));
-    for (let i = 0; i < n; i++) speak(others[i], rng() < 0.6);
+    const n = Math.min(others.length, 1 + Math.floor(rng() * 2));
+    for (let i = 0; i < n; i++) speak(others[i], rng() < 0.3);
     const extra = runReactionsSync(state, messages, rng, config);
     for (const msg of extra) {
       for (const swing of planDefenseVoteSwings(state, msg, rng, config)) {
