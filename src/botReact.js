@@ -19,7 +19,7 @@ function reactionDelayMs(persona, rng) {
 function canReact(state, bot, now, config, opts = {}) {
   const mem = ensurePlayerMemory(bot);
   const cfg = (config && config.botChat) || {};
-  const maxPerDay = cfg.maxReactPerDay != null ? cfg.maxReactPerDay : 3;
+  const maxPerDay = cfg.maxReactPerDay != null ? cfg.maxReactPerDay : 2;
   if ((mem.reactsToday || 0) >= maxPerDay) return false;
   const cooldown = opts.addressed
     ? (cfg.addressedCooldownMs != null ? cfg.addressedCooldownMs : 4000)
@@ -124,7 +124,7 @@ function collectReactions(state, msg, rng, config, opts = {}) {
   const onlyCounter = !!opts.onlyCounterSwear;
   const now = opts.now != null ? opts.now : nowMs();
   const cfg = (config && config.botChat) || {};
-  const reactChance = cfg.reactChance != null ? cfg.reactChance : 1;
+  const reactChance = cfg.reactChance != null ? cfg.reactChance : 0.85;
   const maxPerMsg = 4;
   const scored = [];
 

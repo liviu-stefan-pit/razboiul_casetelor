@@ -165,6 +165,17 @@ input[type="text"] {
 .chat-msg { margin: 0.2rem 0; }
 .chat-msg .from { font-weight: bold; }
 .chat-msg .mention { font-weight: 700; }
+body.mobile #chat-log .chat-msg--ping {
+  background: #fff1e8;
+  border-radius: 4px;
+  padding: 0.12rem 0.3rem;
+  margin-left: -0.3rem;
+  margin-right: -0.3rem;
+}
+body.mobile #chat-log .mention.mention-me {
+  color: #c62828;
+  font-weight: 800;
+}
 .chat-chan { color: #666; font-size: 0.8rem; }
 .chat-form {
   display: flex;

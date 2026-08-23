@@ -43,21 +43,14 @@
       ]
     },
     {
-      "t": "A doua mirosire: {tinta} e {rezultat}. Nu e glumă de salam.",
+      "t": "{tinta} e {rezultat}. Nu e glumă.",
       "need": [
         "tinta",
         "rezultat"
       ]
     },
     {
-      "t": "{tinta} → {rezultat}. Debusolat nu e Cartel, e mai rău. Învățați.",
-      "need": [
-        "tinta",
-        "rezultat"
-      ]
-    },
-    {
-      "t": "Aparatu' a țipat la {tinta}: {rezultat}. Scrieți, nu uitați până la vot.",
+      "t": "{tinta} → {rezultat}. Debusolat nu e Cartel. E mai rău.",
       "need": [
         "tinta",
         "rezultat"
@@ -84,13 +77,7 @@
       ]
     },
     {
-      "t": "{n1} e de la Melody. Ori îmi e foame. Salamu' și nebunia se-aseamănă.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "{n1} a ieșit cuminte. Prea cuminte. Detectoru' a clipit și-a tăcut.",
+      "t": "{n1} e de la Melody. Ori îmi e foame.",
       "need": [
         "n1"
       ]
@@ -113,13 +100,10 @@
       "t": "Melody e aproape. Simt neon și rom prost."
     },
     {
-      "t": "Eu nu găsesc mafia. Găsesc nebuni. {n1} e pe listă, nu neapărat pe bip.",
-      "need": [
-        "n1"
-      ]
+      "t": "Eu găsesc nebuni, nu mafia."
     },
     {
-      "t": "Melody e aproape. Neon, rom prost, {n1} vesel.",
+      "t": "{n1} e pe listă. Nu neapărat pe bip.",
       "need": [
         "n1"
       ]
@@ -150,6 +134,69 @@
     },
     {
       "t": "Bip. Ați auzit? Atunci ascultați."
+    },
+    {
+      "t": "Bip e pentru nebuni. Învățați."
+    },
+    {
+      "t": "Nu găsesc mafia. Găsesc Debusolați."
+    },
+    {
+      "t": "Dacă zic cuminte, e cuminte."
+    },
+    {
+      "t": "Dacă zic debusolat, fugiți."
+    },
+    {
+      "t": "Aparatu' clipeste. Sala urlă."
+    },
+    {
+      "t": "{n1} e altă discuție.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Melody e aproape. Io arăt cu degetul."
+    },
+    {
+      "t": "Bip. Ați auzit?"
+    },
+    {
+      "t": "N-am înțeles aparatu'. Am înțeles sala."
+    },
+    {
+      "t": "Cuminte nu e curat. E doar cuminte."
+    },
+    {
+      "t": "Debusolat nu e Cartel. Dar e problemă."
+    },
+    {
+      "t": "Învățați fața lu' {n1} și aparatul.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu e magie. E bip."
+    },
+    {
+      "t": "Dacă tace aparatul, tace. Nu e scuză."
+    },
+    {
+      "t": "Lista mea e de nebuni. Lista voastră e de {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu vând sentințe. Vând semnale."
+    },
+    {
+      "t": "Aparatul nu e pentru bisnițari."
+    },
+    {
+      "t": "Un bip, un nume. Restu' e gura voastră."
     },
     {
       "t": "Aparatu' nu e pentru bisnițari. E pentru nebuni. {n1} e altă discuție.",
@@ -188,742 +235,19 @@
       ]
     },
     {
-      "t": "Io, detectoru', zic clar: {n1} e strâmb și sala e oarbă.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} e strâmb și sala e oarbă. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} e strâmb și sala e oarbă. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} e strâmb și sala e oarbă. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} e strâmb și sala e oarbă. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} e strâmb și sala e oarbă. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: nu-l înghit pe {n1} nici cu zahăr.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} tace ca o casetă goală.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} tace ca o casetă goală. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} tace ca o casetă goală. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} tace ca o casetă goală. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} tace ca o casetă goală. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} tace ca o casetă goală. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: dacă tăceți, câștigă {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: dacă tăceți, câștigă {n1}. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: dacă tăceți, câștigă {n1}. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: dacă tăceți, câștigă {n1}. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: dacă tăceți, câștigă {n1}. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: dacă tăceți, câștigă {n1}. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} are față de noapte, io am față de meserie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} are față de noapte, io am față de meserie. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} are față de noapte, io am față de meserie. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} are față de noapte, io am față de meserie. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} are față de noapte, io am față de meserie. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} are față de noapte, io am față de meserie. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Azi.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Gata.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Fără poezie.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Scurt.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Am zis.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {vorbitor} trage-n gol, {n1} e ținta.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Azi.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Gata.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Fără poezie.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Scurt.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Am zis.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Azi.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Gata.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Fără poezie.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Scurt.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Am zis.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: am somn prost și un nume: {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: am somn prost și un nume: {n1}. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: am somn prost și un nume: {n1}. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: am somn prost și un nume: {n1}. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: am somn prost și un nume: {n1}. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: am somn prost și un nume: {n1}. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: dacă pic io, rămâne {n1}. Gândiți.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} e vesel la cadavre. Nu-mi place.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n2} e momeală, {n1} e treaba serioasă.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Azi.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Gata.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Fără poezie.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Scurt.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Am zis.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Azi.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Gata.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Fără poezie.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Scurt.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Am zis.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: bipu' e pentru nebuni. {n1} e altă discuție.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: bipu' e pentru nebuni. {n1} e altă discuție. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: bipu' e pentru nebuni. {n1} e altă discuție. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: bipu' e pentru nebuni. {n1} e altă discuție. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: bipu' e pentru nebuni. {n1} e altă discuție. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: bipu' e pentru nebuni. {n1} e altă discuție. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: aparatu' clipeste, sala urlă."
-    },
-    {
-      "t": "Io, detectoru', zic clar: aparatu' clipeste, sala urlă. Azi."
-    },
-    {
-      "t": "Io, detectoru', zic clar: aparatu' clipeste, sala urlă. Gata."
-    },
-    {
-      "t": "Io, detectoru', zic clar: aparatu' clipeste, sala urlă. Fără poezie."
-    },
-    {
-      "t": "Io, detectoru', zic clar: aparatu' clipeste, sala urlă. Scurt."
-    },
-    {
-      "t": "Io, detectoru', zic clar: aparatu' clipeste, sala urlă. Am zis."
-    },
-    {
-      "t": "Io, detectoru', zic clar: nu găsesc mafia, găsesc mincinoși. {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: nu găsesc mafia, găsesc mincinoși. {n1}. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: nu găsesc mafia, găsesc mincinoși. {n1}. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: nu găsesc mafia, găsesc mincinoși. {n1}. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: nu găsesc mafia, găsesc mincinoși. {n1}. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, detectoru', zic clar: nu găsesc mafia, găsesc mincinoși. {n1}. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "detectoru' raportează: {n1} e strâmb și sala e oarbă.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "detectoru' raportează: {n1} e strâmb și sala e oarbă. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "detectoru' raportează: {n1} e strâmb și sala e oarbă. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "detectoru' raportează: {n1} e strâmb și sala e oarbă. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "detectoru' raportează: {n1} e strâmb și sala e oarbă. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "detectoru' raportează: {n1} e strâmb și sala e oarbă. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "detectoru' raportează: nu-l înghit pe {n1} nici cu zahăr.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "detectoru' raportează: nu-l înghit pe {n1} nici cu zahăr. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "detectoru' raportează: nu-l înghit pe {n1} nici cu zahăr. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "detectoru' raportează: nu-l înghit pe {n1} nici cu zahăr. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "detectoru' raportează: nu-l înghit pe {n1} nici cu zahăr. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "detectoru' raportează: nu-l înghit pe {n1} nici cu zahăr. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "detectoru' raportează: {n1} tace ca o casetă goală.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "detectoru' raportează: {n1} tace ca o casetă goală. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "detectoru' raportează: {n1} tace ca o casetă goală. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "detectoru' raportează: {n1} tace ca o casetă goală. Fără poezie.",
-      "need": [
-        "n1"
-      ]
+      "t": "Eu găsesc nebuni, nu mafia. Învățați."
     },
     {
-      "t": "detectoru' raportează: {n1} tace ca o casetă goală. Scurt.",
-      "need": [
-        "n1"
-      ]
+      "t": "Bip nu e cuțit."
     },
     {
-      "t": "detectoru' raportează: {n1} tace ca o casetă goală. Am zis.",
+      "t": "{n1} e pe listă. Nu neapărat pe aparat.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "detectoru' raportează: dacă tăceți, câștigă {n1}.",
-      "need": [
-        "n1"
-      ]
+      "t": "Dacă nu mă credeți, rămâneți cu bănuieli."
     }
   ],
   "apara": [
@@ -946,10 +270,13 @@
       ]
     },
     {
-      "t": "{acuzator} n-are aparat, are invidie. Io am bip.",
+      "t": "{acuzator} n-are aparat, are invidie.",
       "need": [
         "acuzator"
       ]
+    },
+    {
+      "t": "Mă dați afară, rămâneți cu bănuieli."
     }
   ]
 }

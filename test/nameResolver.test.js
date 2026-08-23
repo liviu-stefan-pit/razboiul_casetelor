@@ -11,6 +11,7 @@ const {
   findMentionRanges,
 } = require('../src/nameResolver');
 const { noteChat, suspicionScore } = require('../src/botMemory');
+const ChatFormat = require('../public/js/chatFormat');
 
 function P(id, name, extra = {}) {
   return { id, name, alive: extra.alive !== false, ...extra };
@@ -136,6 +137,16 @@ describe('nameResolver', () => {
     const bits = ranges.map((r) => text.slice(r.start, r.end));
     assert.deepEqual(bits, ['Gina', 'Vali Playback']);
     assert.equal(findMentionRanges('dansează pe scenă', players).length, 0);
+  });
+
+  it('chatFormat marks only the self alias as mention-me', () => {
+    const players = roster();
+    const text = 'Gina e curată, dar Vali Playback minte.';
+    const ranges = ChatFormat.findMentionRanges(text, players, ['gina', 'vali1']);
+    assert.equal(ranges.find((r) => r.playerId === 'gina').playerId, 'gina');
+    assert.equal(ChatFormat.mentionClass('gina', 'gina'), 'mention mention-me');
+    assert.equal(ChatFormat.mentionClass('vali1', 'gina'), 'mention');
+    assert.equal(ChatFormat.mentionClass('gina', null), 'mention');
   });
 
   it('fold taie diacriticele', () => {

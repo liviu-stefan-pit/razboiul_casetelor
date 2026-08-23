@@ -37,19 +37,13 @@
       ]
     },
     {
-      "t": "L-am ținut pe {tinta} la taclale. N-a ieșit, n-a omorât, n-a cântat.",
+      "t": "L-am ținut pe {tinta}. N-a ieșit, n-a omorât.",
       "need": [
         "tinta"
       ]
     },
     {
-      "t": "{tinta} a fost roleblock, cum zic ăștia. Adică n-a putut face treabă.",
-      "need": [
-        "tinta"
-      ]
-    },
-    {
-      "t": "Am închis ușa pe {tinta}. Dacă e Cartel, bravo mie. Dacă nu, iertați.",
+      "t": "{tinta} n-a putut face treabă. Am vorbit eu.",
       "need": [
         "tinta"
       ]
@@ -69,13 +63,7 @@
       "t": "N-am blocat pe nimeni important. Sau am blocat exact pe cine trebuia. Haha."
     },
     {
-      "t": "Am vorbit cu cineva. A tăcut ca un miel. Nu zic cu cine, că e mai frumos."
-    },
-    {
-      "t": "Zic că l-am blocat pe {n1}. Eram obosită. Poate am visat. Poate nu.",
-      "need": [
-        "n1"
-      ]
+      "t": "Am vorbit cu cineva. A tăcut ca un miel. Nu zic cu cine."
     }
   ],
   "filler": [
@@ -95,10 +83,10 @@
       "t": "În Ardeal la noi se stă la masă până cade ăla. Aici se stă în cabină."
     },
     {
-      "t": "Noaptea vorbesc mai tare. Ziua tot. Asta e meseria, nu vina."
+      "t": "Noaptea vorbesc mai tare. Asta e meseria."
     },
     {
-      "t": "M-au făcut agasantă. Mulțumesc. E jobul. {n1} e problema.",
+      "t": "{n1} e problema. Io sunt zgomotul util.",
       "need": [
         "n1"
       ]
@@ -129,6 +117,87 @@
     },
     {
       "t": "În cabină se află adevăru'. Ori plictiseala. Ori amândouă."
+    },
+    {
+      "t": "Am ținut pe cineva. Asta e tot."
+    },
+    {
+      "t": "Noaptea vorbesc. Ziua raportez."
+    },
+    {
+      "t": "Coru' nu omoară. {n1} poate.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Am voce. {n1} are tăcere.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cabină, vorbă, raport. Voi ce-ați făcut?"
+    },
+    {
+      "t": "Nu sunt agasantă. Sunt frână."
+    },
+    {
+      "t": "Dacă plec, nimeni nu mai ține pe nimeni."
+    },
+    {
+      "t": "Am auzit un glas. Nu era al nostru."
+    },
+    {
+      "t": "Armonia e ruptă. {n1} trage altundeva.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cântăm împreună. {n1} cântă pentru el.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Enervez, nu omor."
+    },
+    {
+      "t": "Tăcerea lu' {n1} e partitură de noapte.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Am picioare, am gură, am o listă."
+    },
+    {
+      "t": "În cabină se află ori adevăr, ori plictiseală."
+    },
+    {
+      "t": "Dacă vă e frică de gura mea, gândiți-vă la a lor."
+    },
+    {
+      "t": "Am blocat. Semn că trebuia."
+    },
+    {
+      "t": "{n1} cântă solo noaptea. Semn.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Coru' aude tot. Folosiți-l."
+    },
+    {
+      "t": "Nu țin turma. Țin un om."
+    },
+    {
+      "t": "Zgomot util. {n1} e zgomot degeaba.",
+      "need": [
+        "n1"
+      ]
     },
     {
       "t": "Coru' aude tot. {n1} a cântat pe lângă adevăr.",
@@ -167,718 +236,10 @@
       ]
     },
     {
-      "t": "Io, grupista, zic clar: {n1} e strâmb și sala e oarbă.",
-      "need": [
-        "n1"
-      ]
+      "t": "Eu vorbesc. Ăia omoară. E diferență."
     },
     {
-      "t": "Io, grupista, zic clar: {n1} e strâmb și sala e oarbă. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} e strâmb și sala e oarbă. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} e strâmb și sala e oarbă. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} e strâmb și sala e oarbă. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} e strâmb și sala e oarbă. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: nu-l înghit pe {n1} nici cu zahăr.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: nu-l înghit pe {n1} nici cu zahăr. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: nu-l înghit pe {n1} nici cu zahăr. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: nu-l înghit pe {n1} nici cu zahăr. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: nu-l înghit pe {n1} nici cu zahăr. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: nu-l înghit pe {n1} nici cu zahăr. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} tace ca o casetă goală.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} tace ca o casetă goală. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} tace ca o casetă goală. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} tace ca o casetă goală. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} tace ca o casetă goală. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} tace ca o casetă goală. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: dacă tăceți, câștigă {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: dacă tăceți, câștigă {n1}. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: dacă tăceți, câștigă {n1}. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: dacă tăceți, câștigă {n1}. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: dacă tăceți, câștigă {n1}. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: dacă tăceți, câștigă {n1}. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} are față de noapte, io am față de meserie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} are față de noapte, io am față de meserie. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} are față de noapte, io am față de meserie. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} are față de noapte, io am față de meserie. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} are față de noapte, io am față de meserie. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} are față de noapte, io am față de meserie. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: lăsați-l pe {aliat}, luați-l pe {n1}.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Azi.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Gata.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Fără poezie.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Scurt.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Am zis.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {vorbitor} trage-n gol, {n1} e ținta.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {vorbitor} trage-n gol, {n1} e ținta. Azi.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {vorbitor} trage-n gol, {n1} e ținta. Gata.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {vorbitor} trage-n gol, {n1} e ținta. Fără poezie.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {vorbitor} trage-n gol, {n1} e ținta. Scurt.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {vorbitor} trage-n gol, {n1} e ținta. Am zis.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Azi.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Gata.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Fără poezie.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Scurt.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Am zis.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: am somn prost și un nume: {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: am somn prost și un nume: {n1}. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: am somn prost și un nume: {n1}. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: am somn prost și un nume: {n1}. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: am somn prost și un nume: {n1}. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: am somn prost și un nume: {n1}. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: dacă pic io, rămâne {n1}. Gândiți.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: dacă pic io, rămâne {n1}. Gândiți. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: dacă pic io, rămâne {n1}. Gândiți. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: dacă pic io, rămâne {n1}. Gândiți. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: dacă pic io, rămâne {n1}. Gândiți. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: dacă pic io, rămâne {n1}. Gândiți. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} e vesel la cadavre. Nu-mi place.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} e vesel la cadavre. Nu-mi place. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} e vesel la cadavre. Nu-mi place. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} e vesel la cadavre. Nu-mi place. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} e vesel la cadavre. Nu-mi place. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n1} e vesel la cadavre. Nu-mi place. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n2} e momeală, {n1} e treaba serioasă.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n2} e momeală, {n1} e treaba serioasă. Azi.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n2} e momeală, {n1} e treaba serioasă. Gata.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n2} e momeală, {n1} e treaba serioasă. Fără poezie.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n2} e momeală, {n1} e treaba serioasă. Scurt.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: {n2} e momeală, {n1} e treaba serioasă. Am zis.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Azi.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Gata.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Fără poezie.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Scurt.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Am zis.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: coru' aude. {n1} se preface surd.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: coru' aude. {n1} se preface surd. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: coru' aude. {n1} se preface surd. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: coru' aude. {n1} se preface surd. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: coru' aude. {n1} se preface surd. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: coru' aude. {n1} se preface surd. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, grupista, zic clar: am blocat guri, nu vieți."
-    },
-    {
-      "t": "Io, grupista, zic clar: am blocat guri, nu vieți. Azi."
-    },
-    {
-      "t": "Io, grupista, zic clar: am blocat guri, nu vieți. Gata."
-    },
-    {
-      "t": "Io, grupista, zic clar: am blocat guri, nu vieți. Fără poezie."
-    },
-    {
-      "t": "Io, grupista, zic clar: am blocat guri, nu vieți. Scurt."
-    },
-    {
-      "t": "Io, grupista, zic clar: am blocat guri, nu vieți. Am zis."
-    },
-    {
-      "t": "Io, grupista, zic clar: armonia nu e alibi, e meserie."
-    },
-    {
-      "t": "Io, grupista, zic clar: armonia nu e alibi, e meserie. Azi."
-    },
-    {
-      "t": "Io, grupista, zic clar: armonia nu e alibi, e meserie. Gata."
-    },
-    {
-      "t": "Io, grupista, zic clar: armonia nu e alibi, e meserie. Fără poezie."
-    },
-    {
-      "t": "Io, grupista, zic clar: armonia nu e alibi, e meserie. Scurt."
-    },
-    {
-      "t": "Io, grupista, zic clar: armonia nu e alibi, e meserie. Am zis."
-    },
-    {
-      "t": "grupista raportează: {n1} e strâmb și sala e oarbă.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "grupista raportează: {n1} e strâmb și sala e oarbă. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "grupista raportează: {n1} e strâmb și sala e oarbă. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "grupista raportează: {n1} e strâmb și sala e oarbă. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "grupista raportează: {n1} e strâmb și sala e oarbă. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "grupista raportează: {n1} e strâmb și sala e oarbă. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "grupista raportează: nu-l înghit pe {n1} nici cu zahăr.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "grupista raportează: nu-l înghit pe {n1} nici cu zahăr. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "grupista raportează: nu-l înghit pe {n1} nici cu zahăr. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "grupista raportează: nu-l înghit pe {n1} nici cu zahăr. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "grupista raportează: nu-l înghit pe {n1} nici cu zahăr. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "grupista raportează: nu-l înghit pe {n1} nici cu zahăr. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "grupista raportează: {n1} tace ca o casetă goală.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "grupista raportează: {n1} tace ca o casetă goală. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "grupista raportează: {n1} tace ca o casetă goală. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "grupista raportează: {n1} tace ca o casetă goală. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "grupista raportează: {n1} tace ca o casetă goală. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "grupista raportează: {n1} tace ca o casetă goală. Am zis.",
-      "need": [
-        "n1"
-      ]
+      "t": "Am ținut pe cineva în loc. Asta e meseria."
     }
   ],
   "apara": [
@@ -901,13 +262,13 @@
       ]
     },
     {
-      "t": "{acuzator} mă acuză că vorbesc. Păi asta fac. Restu' omoară.",
+      "t": "{acuzator} mă acuză că vorbesc. Păi asta fac.",
       "need": [
         "acuzator"
       ]
     },
     {
-      "t": "Dacă plec, nimeni nu mai ține pe nimeni în cabină. Bravo, strategie."
+      "t": "Dacă plec, nimeni nu mai ține pe nimeni în cabină."
     }
   ]
 }

@@ -341,7 +341,7 @@ function createPhaseRuntime(state, config, hooks = {}) {
         if (state.phase !== 'day') return;
         const bots = shuffle(state.players.filter((p) => p.isBot && p.alive), rng);
         const forceN = wave === 0
-          ? Math.min(bots.length, 3 + Math.floor(rng() * 3))
+          ? Math.min(bots.length, 2 + Math.floor(rng() * 2))
           : 0;
         let remainingForce = forceN;
         let acc = 0;

@@ -37,19 +37,13 @@
       ]
     },
     {
-      "t": "A doua oară: {tinta} trebuia să cadă și n-a căzut. Scutul a ținut.",
+      "t": "{tinta} trebuia să cadă. N-a căzut. Scutul a ținut.",
       "need": [
         "tinta"
       ]
     },
     {
-      "t": "Am acoperit pe {tinta} și atacul s-a spart. Asta e raport, nu laudă.",
-      "need": [
-        "tinta"
-      ]
-    },
-    {
-      "t": "{tinta} e viu din cauza lanțului meu. Cine voia altfel, să iasă.",
+      "t": "Am acoperit pe {tinta}. Atacu' s-a spart.",
       "need": [
         "tinta"
       ]
@@ -69,13 +63,10 @@
       "t": "Pletele mele au oprit un cuțit. Sau o chitară. Nu mai știu, eram beat."
     },
     {
-      "t": "Zic că am salvat pe {n1}. Ori n-au atacat, ori sunt zeu. Alegeți.",
+      "t": "Zic că am salvat pe {n1}. Ori n-au atacat, ori sunt zeu.",
       "need": [
         "n1"
       ]
-    },
-    {
-      "t": "Pletele au oprit ceva. Un cuțit, o chitară, o minciună. Nu jur."
     }
   ],
   "filler": [
@@ -95,10 +86,10 @@
       "t": "No, în vestiar miroase a spirt și a frică. Frica nu e a mea."
     },
     {
-      "t": "Nu mă spăl, nu mă protejez pe mine două nopți. Regulament, nu igienă."
+      "t": "Vreau un om viu dimineața. Voi vreți sânge."
     },
     {
-      "t": "Vreau țuică și un om viu dimineața. Voi vreți sânge. Diferență."
+      "t": "Nu mă protejez pe mine două nopți. Regulament."
     },
     {
       "t": "Pletele astea țin și de vânt, și de cuțit, când trebuie."
@@ -126,6 +117,81 @@
     },
     {
       "t": "Plete, scut, țuică. Alegeți ce credeți."
+    },
+    {
+      "t": "Ușa a ținut. Sala nu."
+    },
+    {
+      "t": "Scut e meserie. Sânge e lene."
+    },
+    {
+      "t": "Am stat în prag. {n1} a stat în vorbă.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Pletele sunt ude. Vinovăția lu' {n1} e uscată.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu mă spăl. Nu mint. Pachet."
+    },
+    {
+      "t": "Dacă pic, n-aveți ușă."
+    },
+    {
+      "t": "Un om viu dimineața. Asta cer."
+    },
+    {
+      "t": "Nu mă protejez pe mine iar. Regulament."
+    },
+    {
+      "t": "Cine vrea sânge, să-l ia pe {n1}, nu pe scut.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Lanț greu, cap limpede."
+    },
+    {
+      "t": "Am ținut. Voi discutați."
+    },
+    {
+      "t": "Doctoru' nu e cuțit."
+    },
+    {
+      "t": "Dacă mă blochează, muriți frumos."
+    },
+    {
+      "t": "Țuică, plete, ușă. Alegeți ce credeți."
+    },
+    {
+      "t": "Nu-s erou. Sunt prag."
+    },
+    {
+      "t": "{n1} e ușor. Viața e grea. Țineți viața.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Am acoperit. Restu' e gura voastră."
+    },
+    {
+      "t": "Noaptea stau. Ziua arăt."
+    },
+    {
+      "t": "Cine lovește ușa, nu e de-al nostru."
+    },
+    {
+      "t": "Scutul nu votează. Io da: {n1}.",
+      "need": [
+        "n1"
+      ]
     },
     {
       "t": "Scutul meu e pentru oameni, nu pentru {n1}.",
@@ -161,694 +227,7 @@
       "t": "Dacă cade iar cineva, n-am fost io. Am fost scut, nu cuțit."
     },
     {
-      "t": "Io, rockeru', zic clar: {n1} e strâmb și sala e oarbă.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} e strâmb și sala e oarbă. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} e strâmb și sala e oarbă. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} e strâmb și sala e oarbă. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} e strâmb și sala e oarbă. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} e strâmb și sala e oarbă. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: nu-l înghit pe {n1} nici cu zahăr.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} tace ca o casetă goală.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} tace ca o casetă goală. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} tace ca o casetă goală. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} tace ca o casetă goală. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} tace ca o casetă goală. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} tace ca o casetă goală. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă tăceți, câștigă {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă tăceți, câștigă {n1}. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă tăceți, câștigă {n1}. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă tăceți, câștigă {n1}. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă tăceți, câștigă {n1}. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă tăceți, câștigă {n1}. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} are față de noapte, io am față de meserie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} are față de noapte, io am față de meserie. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} are față de noapte, io am față de meserie. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} are față de noapte, io am față de meserie. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} are față de noapte, io am față de meserie. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} are față de noapte, io am față de meserie. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Azi.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Gata.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Fără poezie.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Scurt.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Am zis.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {vorbitor} trage-n gol, {n1} e ținta.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Azi.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Gata.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Fără poezie.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Scurt.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Am zis.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Azi.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Gata.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Fără poezie.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Scurt.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Am zis.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: am somn prost și un nume: {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: am somn prost și un nume: {n1}. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: am somn prost și un nume: {n1}. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: am somn prost și un nume: {n1}. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: am somn prost și un nume: {n1}. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: am somn prost și un nume: {n1}. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă pic io, rămâne {n1}. Gândiți.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} e vesel la cadavre. Nu-mi place.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n2} e momeală, {n1} e treaba serioasă.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Azi.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Gata.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Fără poezie.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Scurt.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Am zis.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Azi.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Gata.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Fără poezie.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Scurt.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Am zis.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, rockeru', zic clar: scutul e greu, gura voastră e ușoară."
-    },
-    {
-      "t": "Io, rockeru', zic clar: scutul e greu, gura voastră e ușoară. Azi."
-    },
-    {
-      "t": "Io, rockeru', zic clar: scutul e greu, gura voastră e ușoară. Gata."
-    },
-    {
-      "t": "Io, rockeru', zic clar: scutul e greu, gura voastră e ușoară. Fără poezie."
-    },
-    {
-      "t": "Io, rockeru', zic clar: scutul e greu, gura voastră e ușoară. Scurt."
-    },
-    {
-      "t": "Io, rockeru', zic clar: scutul e greu, gura voastră e ușoară. Am zis."
-    },
-    {
-      "t": "Io, rockeru', zic clar: am ținut ușa, nu gâtul."
-    },
-    {
-      "t": "Io, rockeru', zic clar: am ținut ușa, nu gâtul. Azi."
-    },
-    {
-      "t": "Io, rockeru', zic clar: am ținut ușa, nu gâtul. Gata."
-    },
-    {
-      "t": "Io, rockeru', zic clar: am ținut ușa, nu gâtul. Fără poezie."
-    },
-    {
-      "t": "Io, rockeru', zic clar: am ținut ușa, nu gâtul. Scurt."
-    },
-    {
-      "t": "Io, rockeru', zic clar: am ținut ușa, nu gâtul. Am zis."
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă pic, rămâneți goi noaptea."
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă pic, rămâneți goi noaptea. Azi."
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă pic, rămâneți goi noaptea. Gata."
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă pic, rămâneți goi noaptea. Fără poezie."
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă pic, rămâneți goi noaptea. Scurt."
-    },
-    {
-      "t": "Io, rockeru', zic clar: dacă pic, rămâneți goi noaptea. Am zis."
-    },
-    {
-      "t": "rockeru' raportează: {n1} e strâmb și sala e oarbă.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "rockeru' raportează: {n1} e strâmb și sala e oarbă. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "rockeru' raportează: {n1} e strâmb și sala e oarbă. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "rockeru' raportează: {n1} e strâmb și sala e oarbă. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "rockeru' raportează: {n1} e strâmb și sala e oarbă. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "rockeru' raportează: {n1} e strâmb și sala e oarbă. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "rockeru' raportează: nu-l înghit pe {n1} nici cu zahăr.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "rockeru' raportează: nu-l înghit pe {n1} nici cu zahăr. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "rockeru' raportează: nu-l înghit pe {n1} nici cu zahăr. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "rockeru' raportează: nu-l înghit pe {n1} nici cu zahăr. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "rockeru' raportează: nu-l înghit pe {n1} nici cu zahăr. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "rockeru' raportează: nu-l înghit pe {n1} nici cu zahăr. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "rockeru' raportează: {n1} tace ca o casetă goală.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "rockeru' raportează: {n1} tace ca o casetă goală. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "rockeru' raportează: {n1} tace ca o casetă goală. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "rockeru' raportează: {n1} tace ca o casetă goală. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "rockeru' raportează: {n1} tace ca o casetă goală. Scurt.",
-      "need": [
-        "n1"
-      ]
+      "t": "Scutul e greu. Gura voastră e ușoară."
     }
   ],
   "apara": [
@@ -874,16 +253,13 @@
       "t": "Dacă pic eu, nu mai are cine să țină ușa. Gândiți, {inj}."
     },
     {
-      "t": "{acuzator} vânează doctoru'. Vrea noapte fără ușă. Classic.",
+      "t": "{acuzator} vânează doctoru'. Vrea noapte fără ușă.",
       "need": [
         "acuzator"
       ]
     },
     {
-      "t": "Dacă pic rockeru', vă pup fără scut. Țineți minte, {acuzator}.",
-      "need": [
-        "acuzator"
-      ]
+      "t": "Dacă pic, vă pup fără scut."
     }
   ]
 }

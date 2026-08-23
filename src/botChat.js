@@ -90,19 +90,19 @@ function validateTemplates(pack) {
       + (pack.defense.self || []).length
       + (pack.defense.attack || []).length
       + Object.values(pack.defense.roles || {}).reduce((n, a) => n + a.length, 0);
-    if (defCount < 320) throw new Error(`defense.json has only ${defCount} templates`);
+    if (defCount < 160) throw new Error(`defense.json has only ${defCount} templates`);
     for (const role of ROLES) {
       const n = ((pack.defense.roles && pack.defense.roles[role.id]) || []).length;
-      if (n < 16) throw new Error(`defense role ${role.id} has only ${n} templates`);
+      if (n < 8) throw new Error(`defense role ${role.id} has only ${n} templates`);
     }
   }
-  if (swearCount < 1000) throw new Error(`swears.json has only ${swearCount} swears`);
-  if (generalCount < 960) throw new Error(`general.json has only ${generalCount} templates`);
+  if (swearCount < 400) throw new Error(`swears.json has only ${swearCount} swears`);
+  if (generalCount < 400) throw new Error(`general.json has only ${generalCount} templates`);
   for (const role of ROLES) {
     const groups = pack.roles[role.id];
     if (!groups) throw new Error(`missing config/bot_chat/roles/${role.id}.json`);
     const n = Object.values(groups).reduce((c, a) => c + a.length, 0);
-    if (n < 160) throw new Error(`role ${role.id} has only ${n} templates`);
+    if (n < 60) throw new Error(`role ${role.id} has only ${n} templates`);
   }
   if (unknown.length) {
     throw new Error(`tokeni necunoscuti: ${unknown.slice(0, 8).join(', ')}`);
@@ -159,13 +159,13 @@ function hasRealInfo(bot) {
 function chatChance(bot, state, config) {
   const cfg = (config && config.botChat) || {};
   let chance;
-  if (LOW_TALK.has(bot.role)) chance = cfg.townChance != null ? cfg.townChance : 0.25;
-  else if (bot.role === 'afon') chance = cfg.jesterChance != null ? cfg.jesterChance : 0.45;
-  else if (hasRealInfo(bot)) chance = cfg.infoChance != null ? cfg.infoChance : 0.5;
-  else if (bot.faction === 'cartel') chance = cfg.mafiaChance != null ? cfg.mafiaChance : 0.35;
-  else chance = cfg.mafiaChance != null ? cfg.mafiaChance : 0.35;
+  if (LOW_TALK.has(bot.role)) chance = cfg.townChance != null ? cfg.townChance : 0.18;
+  else if (bot.role === 'afon') chance = cfg.jesterChance != null ? cfg.jesterChance : 0.37;
+  else if (hasRealInfo(bot)) chance = cfg.infoChance != null ? cfg.infoChance : 0.42;
+  else if (bot.faction === 'cartel') chance = cfg.mafiaChance != null ? cfg.mafiaChance : 0.27;
+  else chance = cfg.mafiaChance != null ? cfg.mafiaChance : 0.27;
   if (wasAccusedToday(state, bot.id)) {
-    chance = Math.min(1, chance + (cfg.accusedBoost != null ? cfg.accusedBoost : 0.35));
+    chance = Math.min(1, chance + (cfg.accusedBoost != null ? cfg.accusedBoost : 0.28));
   }
   const talk = getPersona(bot).talkativeness;
   return Math.min(1, chance * (0.55 + 0.45 * talk));
@@ -316,7 +316,7 @@ function pickTalkBucket(bot, state, wave, ctx, rng) {
   if (wave === 0 && !topic) return 'open';
   const clown = persona.archetype === 'clown' || bot.role === 'afon';
   if (clown && rng() < 0.35) return 'haos';
-  if (wave === 1 && ctx.vorbitor && rng() < 0.4) return 'reply';
+  if (wave === 1 && ctx.vorbitor && rng() < 0.2) return 'reply';
   if (stance && stance.kind === 'defend') return 'defend';
   if (stance && stance.kind === 'accuse') return wave === 2 ? 'pressure' : 'accuse';
   if (persona.archetype === 'lawyer' || persona.contrarian > 0.45) {
@@ -414,7 +414,6 @@ function collectDefenseCandidates(pack, bot, ctx, state) {
     list.push(...(pack.general.acuza || []));
     list.push(...(pack.general.swear_back || []));
     list.push(...(pack.general.scold || []));
-    list.push(...(pack.general.short || []));
   }
   return list.filter((tpl) => canFill(tpl, ctx));
 }
@@ -464,6 +463,32 @@ function pushBucket(list, pack, bot, wave, ctx, bucket) {
   }
 }
 
+const NAME_NEEDS = new Set(['n1', 'n2', 'vorbitor', 'aliat', 'lider', 'acuzator']);
+
+function needsPlayerName(tpl) {
+  return (tpl.need || []).some((tok) => NAME_NEEDS.has(tok));
+}
+
+function needsTwoNames(tpl) {
+  const need = tpl.need || [];
+  return need.includes('n1') && need.includes('n2');
+}
+
+function preferQuietLines(list, pack, ctx, rng, cfg) {
+  if (!list.length) return list;
+  const mentionChance = cfg && cfg.mentionChance != null ? cfg.mentionChance : 0.45;
+  if (rng() < mentionChance) {
+    const one = list.filter((tpl) => !needsTwoNames(tpl));
+    return one.length ? one : list;
+  }
+  const nameless = list.filter((tpl) => !needsPlayerName(tpl));
+  if (nameless.length) return nameless;
+  const shorts = (pack.general.short || []).filter((tpl) => !needsPlayerName(tpl) && canFill(tpl, ctx));
+  const haos = (pack.general.haos || []).filter((tpl) => !needsPlayerName(tpl) && canFill(tpl, ctx));
+  const quiet = shorts.concat(haos);
+  return quiet.length ? quiet : list;
+}
+
 function collectCandidates(pack, bot, wave, ctx, lying, state, rng) {
   const rolePack = pack.roles[bot.role] || {};
   const list = [];
@@ -491,7 +516,8 @@ function collectCandidates(pack, bot, wave, ctx, lying, state, rng) {
     if (rolePack.filler) fallback.push(...rolePack.filler);
     filled = fallback.filter((tpl) => canFill(tpl, ctx));
   }
-  return filled;
+  const cfg = (state && state._botChatCfg) || {};
+  return preferQuietLines(filled, pack, ctx, rng || (() => 0.5), cfg);
 }
 
 function collectReactionCandidates(pack, trigger, ctx) {

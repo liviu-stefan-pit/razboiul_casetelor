@@ -7,7 +7,7 @@
       ]
     },
     {
-      "t": "Biletele nu mint. {n1} mint. Am numărat de două ori.",
+      "t": "Biletele nu mint. {n1} da.",
       "need": [
         "n1"
       ]
@@ -41,41 +41,21 @@
       ]
     },
     {
-      "t": "Zic drept: io sunt {rol}. Cine nu crede, să-mi vadă mâinile goale.",
-      "need": [
-        "rol"
-      ]
-    },
-    {
-      "t": "Claim {rol}. Am zis-o. {n1} e problema, nu io.",
+      "t": "Zic drept: io sunt {rol}. {n1} e problema.",
       "need": [
         "n1",
         "rol"
       ]
     },
     {
-      "t": "Sunt {rol}. Copia e {n1}. Ardeți copia, nu originalu'.",
+      "t": "Sunt {rol}. Copia e {n1}.",
       "need": [
         "n1",
         "rol"
       ]
     },
     {
-      "t": "Claim {rol}. Gata. Acum uitați-vă la {n1}.",
-      "need": [
-        "n1",
-        "rol"
-      ]
-    },
-    {
-      "t": "Sunt {rol}. Pumnu' stă. {n1} nu stă.",
-      "need": [
-        "n1",
-        "rol"
-      ]
-    },
-    {
-      "t": "Claim {rol}. {n1} are oase de om care lovește pe tăcute.",
+      "t": "Sunt {rol}. Pumnu' stă. {n1} nu.",
       "need": [
         "n1",
         "rol"
@@ -83,13 +63,6 @@
     },
     {
       "t": "Sunt {rol}. Urna e curată. {n1} nu.",
-      "need": [
-        "n1",
-        "rol"
-      ]
-    },
-    {
-      "t": "Claim {rol}. Cine se joacă cu urnele e {n1}, nu samsaru'.",
       "need": [
         "n1",
         "rol"
@@ -152,7 +125,7 @@
       ]
     },
     {
-      "t": "Am anulat un loc, nu un om. {n1} anulează oameni.",
+      "t": "Vând locuri. {n1} vinde suflete.",
       "need": [
         "n1"
       ]
@@ -165,6 +138,12 @@
     },
     {
       "t": "Urna e a noastră. {n1} o vrea a lui.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Am anulat un loc, nu un om. {n1} anulează oameni.",
       "need": [
         "n1"
       ]
@@ -200,6 +179,84 @@
       ]
     },
     {
+      "t": "Vând locuri. Nu suflete."
+    },
+    {
+      "t": "Am anulat un loc. Nu un om."
+    },
+    {
+      "t": "Cerneala e pe bilet. Nu pe gât."
+    },
+    {
+      "t": "Biletele nu mint."
+    },
+    {
+      "t": "Votu' e sfânt. Al lu' {n1} e șters.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Problemele se anulează ziua."
+    },
+    {
+      "t": "Bilet, ștampilă, {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Eu vând scaune. {n1} vinde scuze.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Numărul e număr. {n1} e problemă.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu-s gropar. Sunt casier."
+    },
+    {
+      "t": "Anularea e de loc. Nu de om."
+    },
+    {
+      "t": "Urna goală e visul lu' {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Cerneala mea e vizibilă."
+    },
+    {
+      "t": "Dacă pic, rămâne urna fără paznic de bilete."
+    },
+    {
+      "t": "Locul se vinde. Viața nu."
+    },
+    {
+      "t": "Ștampila de bilet nu e ștampilă de moarte."
+    },
+    {
+      "t": "{n1} vrea urna lui. Nu i-o dăm.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Samsar de locuri. Nu de suflete."
+    },
+    {
+      "t": "Rândul e rând. {n1} sare rândul.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
       "t": "Biletul e număr. {n1} e problemă. Problemele se dau afară.",
       "need": [
         "n1"
@@ -230,742 +287,16 @@
       ]
     },
     {
-      "t": "Io, samsaru', zic clar: {n1} e strâmb și sala e oarbă.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} e strâmb și sala e oarbă. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} e strâmb și sala e oarbă. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} e strâmb și sala e oarbă. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} e strâmb și sala e oarbă. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} e strâmb și sala e oarbă. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: nu-l înghit pe {n1} nici cu zahăr.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} tace ca o casetă goală.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} tace ca o casetă goală. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} tace ca o casetă goală. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} tace ca o casetă goală. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} tace ca o casetă goală. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} tace ca o casetă goală. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: dacă tăceți, câștigă {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: dacă tăceți, câștigă {n1}. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: dacă tăceți, câștigă {n1}. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: dacă tăceți, câștigă {n1}. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: dacă tăceți, câștigă {n1}. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: dacă tăceți, câștigă {n1}. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} are față de noapte, io am față de meserie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} are față de noapte, io am față de meserie. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} are față de noapte, io am față de meserie. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} are față de noapte, io am față de meserie. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} are față de noapte, io am față de meserie. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} are față de noapte, io am față de meserie. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Azi.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Gata.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Fără poezie.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Scurt.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Am zis.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {vorbitor} trage-n gol, {n1} e ținta.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Azi.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Gata.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Fără poezie.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Scurt.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Am zis.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Azi.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Gata.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Fără poezie.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Scurt.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Am zis.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: am somn prost și un nume: {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: am somn prost și un nume: {n1}. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: am somn prost și un nume: {n1}. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: am somn prost și un nume: {n1}. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: am somn prost și un nume: {n1}. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: am somn prost și un nume: {n1}. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: dacă pic io, rămâne {n1}. Gândiți.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} e vesel la cadavre. Nu-mi place.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n2} e momeală, {n1} e treaba serioasă.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Azi.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Gata.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Fără poezie.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Scurt.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Am zis.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Azi.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Gata.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Fără poezie.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Scurt.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Am zis.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: vând locuri. {n1} vinde suflete.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: vând locuri. {n1} vinde suflete. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: vând locuri. {n1} vinde suflete. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: vând locuri. {n1} vinde suflete. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: vând locuri. {n1} vinde suflete. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: vând locuri. {n1} vinde suflete. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: cerneala mea e pe bilet. A lu' {n1} e pe oameni.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: cerneala mea e pe bilet. A lu' {n1} e pe oameni. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: cerneala mea e pe bilet. A lu' {n1} e pe oameni. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: cerneala mea e pe bilet. A lu' {n1} e pe oameni. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: cerneala mea e pe bilet. A lu' {n1} e pe oameni. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: cerneala mea e pe bilet. A lu' {n1} e pe oameni. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: urna e a noastră. {n1} o vrea goală.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: urna e a noastră. {n1} o vrea goală. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: urna e a noastră. {n1} o vrea goală. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: urna e a noastră. {n1} o vrea goală. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: urna e a noastră. {n1} o vrea goală. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, samsaru', zic clar: urna e a noastră. {n1} o vrea goală. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "samsaru' raportează: {n1} e strâmb și sala e oarbă.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "samsaru' raportează: {n1} e strâmb și sala e oarbă. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "samsaru' raportează: {n1} e strâmb și sala e oarbă. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "samsaru' raportează: {n1} e strâmb și sala e oarbă. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "samsaru' raportează: {n1} e strâmb și sala e oarbă. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "samsaru' raportează: {n1} e strâmb și sala e oarbă. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "samsaru' raportează: nu-l înghit pe {n1} nici cu zahăr.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "samsaru' raportează: nu-l înghit pe {n1} nici cu zahăr. Azi.",
-      "need": [
-        "n1"
-      ]
+      "t": "Am anulat un loc, nu un om."
     },
     {
-      "t": "samsaru' raportează: nu-l înghit pe {n1} nici cu zahăr. Gata.",
+      "t": "Urna e a noastră. {n1} o vrea goală.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "samsaru' raportează: nu-l înghit pe {n1} nici cu zahăr. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "samsaru' raportează: nu-l înghit pe {n1} nici cu zahăr. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "samsaru' raportează: nu-l înghit pe {n1} nici cu zahăr. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "samsaru' raportează: {n1} tace ca o casetă goală.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "samsaru' raportează: {n1} tace ca o casetă goală. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "samsaru' raportează: {n1} tace ca o casetă goală. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "samsaru' raportează: {n1} tace ca o casetă goală. Fără poezie.",
-      "need": [
-        "n1"
-      ]
+      "t": "Cerneala mea e pe bilet."
     }
   ],
   "apara": [
@@ -994,13 +325,7 @@
       ]
     },
     {
-      "t": "{acuzator} zice că-i anulez votu'. Dacă ți-e frică de vot, ești vinovat.",
-      "need": [
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Cerneala mint când e a lor. A mea e pe bilet."
+      "t": "Dacă ți-e frică de vot, ești vinovat."
     }
   ]
 }

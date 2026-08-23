@@ -7,7 +7,7 @@
       ]
     },
     {
-      "t": "Carbid de scenă. {n1} n-a înțeles diferența de autorizație.",
+      "t": "Carbid de scenă. {n1} n-a înțeles.",
       "need": [
         "n1"
       ]
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "t": "Beau, da' n-aprind oameni. {n1} e treaz. Treazul e periculos.",
+      "t": "Beau. Da. N-aprind oameni. {n1} e treaz.",
       "need": [
         "n1"
       ]
@@ -96,13 +96,7 @@
       ]
     },
     {
-      "t": "Fumu' de scenă e al meu. Fumu' de cadavru e al lu' {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Nu stropesc oameni. {n1} se stropește cu alibiuri.",
+      "t": "Fumu' meu e de show. Al lu' {n1} e de cadavru.",
       "need": [
         "n1"
       ]
@@ -121,6 +115,12 @@
     },
     {
       "t": "Artificiile sunt meserie. {n1} e incendiu.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Fumu' de scenă e al meu. Fumu' de cadavru e al lu' {n1}.",
       "need": [
         "n1"
       ]
@@ -147,6 +147,111 @@
       ]
     },
     {
+      "t": "Aprind scenă. Nu oameni."
+    },
+    {
+      "t": "Beau. Da. N-aprind oameni."
+    },
+    {
+      "t": "Carbid de scenă. Nu de cabină."
+    },
+    {
+      "t": "Fumu' meu e de show."
+    },
+    {
+      "t": "{n1} e incendiu fără autorizație.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Artificiile sunt meserie."
+    },
+    {
+      "t": "Nu stropesc oameni."
+    },
+    {
+      "t": "Scânteia e slujbă. {n1} e accident.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Treaz e {n1}. Periculos tot ăla.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Fumu' de cadavru nu e al meu."
+    },
+    {
+      "t": "Pirotehnie, nu piromanie."
+    },
+    {
+      "t": "Beau ca să nu aprind. Logică de scenă."
+    },
+    {
+      "t": "Autorizația e de show. {n1} n-are.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Scântei pe scenă. Nu pe hol."
+    },
+    {
+      "t": "Dacă miroase a fum, e show. Dacă miroase a vină, e {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Nu sunt chibritul vostru."
+    },
+    {
+      "t": "Carbid, Cico, somn prost. Nu cadavre."
+    },
+    {
+      "t": "Aprind finalul. {n1} aprinde noaptea.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Fitilul e de scenă. Al lu' {n1} e de cabină.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Miroase a praf. Asta e meserie."
+    },
+    {
+      "t": "Nu sunt bricheta sălii."
+    },
+    {
+      "t": "O scânteie, un bis. Nu un cadavru."
+    },
+    {
+      "t": "Beau ca să uit fitilul. Nu ca să-l folosesc."
+    },
+    {
+      "t": "Pirotehnie cu autorizație. {n1} fără.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Dacă e fum și aplauze, sunt io. Dacă e fum și tăcere, e {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Scântei sus. Nu în hol."
+    },
+    {
       "t": "Carbid de scenă, nu de cabină. {n1} n-a înțeles diferența.",
       "need": [
         "n1"
@@ -159,808 +264,22 @@
       ]
     },
     {
+      "t": "Nu stropesc oameni. {n1} se stropește cu alibiuri.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
       "t": "Dacă arde sala, sunt siguranțele. Și {n1}. Mai ales {n1}.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Io, pirotehnistu', zic clar: {n1} e strâmb și sala e oarbă.",
-      "need": [
-        "n1"
-      ]
+      "t": "Aprind scenă, nu oameni."
     },
     {
-      "t": "Io, pirotehnistu', zic clar: {n1} e strâmb și sala e oarbă. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} e strâmb și sala e oarbă. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} e strâmb și sala e oarbă. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} e strâmb și sala e oarbă. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} e strâmb și sala e oarbă. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: nu-l înghit pe {n1} nici cu zahăr.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: nu-l înghit pe {n1} nici cu zahăr. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: nu-l înghit pe {n1} nici cu zahăr. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: nu-l înghit pe {n1} nici cu zahăr. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: nu-l înghit pe {n1} nici cu zahăr. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: nu-l înghit pe {n1} nici cu zahăr. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} tace ca o casetă goală.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} tace ca o casetă goală. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} tace ca o casetă goală. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} tace ca o casetă goală. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} tace ca o casetă goală. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} tace ca o casetă goală. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: dacă tăceți, câștigă {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: dacă tăceți, câștigă {n1}. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: dacă tăceți, câștigă {n1}. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: dacă tăceți, câștigă {n1}. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: dacă tăceți, câștigă {n1}. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: dacă tăceți, câștigă {n1}. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} are față de noapte, io am față de meserie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} are față de noapte, io am față de meserie. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} are față de noapte, io am față de meserie. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} are față de noapte, io am față de meserie. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} are față de noapte, io am față de meserie. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} are față de noapte, io am față de meserie. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Azi.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Gata.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Fără poezie.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Scurt.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Am zis.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {vorbitor} trage-n gol, {n1} e ținta.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Azi.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Gata.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Fără poezie.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Scurt.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Am zis.",
-      "need": [
-        "n1",
-        "vorbitor"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Azi.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Gata.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Fără poezie.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Scurt.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Am zis.",
-      "need": [
-        "n1",
-        "acuzator"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: am somn prost și un nume: {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: am somn prost și un nume: {n1}. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: am somn prost și un nume: {n1}. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: am somn prost și un nume: {n1}. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: am somn prost și un nume: {n1}. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: am somn prost și un nume: {n1}. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: dacă pic io, rămâne {n1}. Gândiți.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: dacă pic io, rămâne {n1}. Gândiți. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: dacă pic io, rămâne {n1}. Gândiți. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: dacă pic io, rămâne {n1}. Gândiți. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: dacă pic io, rămâne {n1}. Gândiți. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: dacă pic io, rămâne {n1}. Gândiți. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} e vesel la cadavre. Nu-mi place.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} e vesel la cadavre. Nu-mi place. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} e vesel la cadavre. Nu-mi place. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} e vesel la cadavre. Nu-mi place. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} e vesel la cadavre. Nu-mi place. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n1} e vesel la cadavre. Nu-mi place. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n2} e momeală, {n1} e treaba serioasă.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n2} e momeală, {n1} e treaba serioasă. Azi.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n2} e momeală, {n1} e treaba serioasă. Gata.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n2} e momeală, {n1} e treaba serioasă. Fără poezie.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n2} e momeală, {n1} e treaba serioasă. Scurt.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: {n2} e momeală, {n1} e treaba serioasă. Am zis.",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Azi.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Gata.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Fără poezie.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Scurt.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Am zis.",
-      "need": [
-        "n1",
-        "aliat"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: carbid de scenă. {n1} e incendiu fără autorizație.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: carbid de scenă. {n1} e incendiu fără autorizație. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: carbid de scenă. {n1} e incendiu fără autorizație. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: carbid de scenă. {n1} e incendiu fără autorizație. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: carbid de scenă. {n1} e incendiu fără autorizație. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: carbid de scenă. {n1} e incendiu fără autorizație. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: fumu' meu e de show. Fumu' lu' {n1} e de cadavru.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: fumu' meu e de show. Fumu' lu' {n1} e de cadavru. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: fumu' meu e de show. Fumu' lu' {n1} e de cadavru. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: fumu' meu e de show. Fumu' lu' {n1} e de cadavru. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: fumu' meu e de show. Fumu' lu' {n1} e de cadavru. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: fumu' meu e de show. Fumu' lu' {n1} e de cadavru. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: beau, da' n-aprind oameni. {n1} e treaz și periculos.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: beau, da' n-aprind oameni. {n1} e treaz și periculos. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: beau, da' n-aprind oameni. {n1} e treaz și periculos. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: beau, da' n-aprind oameni. {n1} e treaz și periculos. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: beau, da' n-aprind oameni. {n1} e treaz și periculos. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Io, pirotehnistu', zic clar: beau, da' n-aprind oameni. {n1} e treaz și periculos. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: {n1} e strâmb și sala e oarbă.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: {n1} e strâmb și sala e oarbă. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: {n1} e strâmb și sala e oarbă. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: {n1} e strâmb și sala e oarbă. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: {n1} e strâmb și sala e oarbă. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: {n1} e strâmb și sala e oarbă. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: nu-l înghit pe {n1} nici cu zahăr.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: nu-l înghit pe {n1} nici cu zahăr. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: nu-l înghit pe {n1} nici cu zahăr. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: nu-l înghit pe {n1} nici cu zahăr. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: nu-l înghit pe {n1} nici cu zahăr. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: nu-l înghit pe {n1} nici cu zahăr. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: {n1} tace ca o casetă goală.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: {n1} tace ca o casetă goală. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: {n1} tace ca o casetă goală. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: {n1} tace ca o casetă goală. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: {n1} tace ca o casetă goală. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: {n1} tace ca o casetă goală. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: dacă tăceți, câștigă {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: dacă tăceți, câștigă {n1}. Azi.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: dacă tăceți, câștigă {n1}. Gata.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: dacă tăceți, câștigă {n1}. Fără poezie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: dacă tăceți, câștigă {n1}. Scurt.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: dacă tăceți, câștigă {n1}. Am zis.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: {n1} are față de noapte, io am față de meserie.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "pirotehnistu' raportează: {n1} are față de noapte, io am față de meserie. Azi.",
-      "need": [
-        "n1"
-      ]
+      "t": "Carbid de scenă, nu de cabină."
     }
   ],
   "apara": [
@@ -983,13 +302,10 @@
       ]
     },
     {
-      "t": "{acuzator} a auzit pirotehnist și a înțeles piroman. Lene de dicționar.",
+      "t": "{acuzator} a auzit pirotehnist și a înțeles piroman.",
       "need": [
         "acuzator"
       ]
-    },
-    {
-      "t": "Scânteia e meserie. Meseria nu e noapte. Noaptea e a lor."
     }
   ]
 }

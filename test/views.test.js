@@ -206,9 +206,13 @@ describe('buildPlayerView / buildTvView', () => {
     ];
     assert.deepEqual(mentionsFromText('gina e suspectă', players), ['gina']);
     assert.deepEqual(mentionsFromText('nimeni nu zice nimic', players), []);
-    const text = 'Gina e curată';
-    const ranges = ChatFormat.findMentionRanges(text, players, ['gina']);
-    assert.deepEqual(ranges.map((r) => text.slice(r.start, r.end)), ['Gina']);
+    const text = 'Gina e curată, Dan minte';
+    const ranges = ChatFormat.findMentionRanges(text, players, ['gina', 'dan']);
+    assert.deepEqual(ranges.map((r) => text.slice(r.start, r.end)), ['Gina', 'Dan']);
+    assert.equal(ranges[0].playerId, 'gina');
+    assert.equal(ranges[1].playerId, 'dan');
+    assert.equal(ChatFormat.mentionClass('gina', 'gina'), 'mention mention-me');
+    assert.equal(ChatFormat.mentionClass('dan', 'gina'), 'mention');
   });
 
   it('la gameover toată lumea vede rolurile', () => {

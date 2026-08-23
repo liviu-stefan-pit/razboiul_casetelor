@@ -31,14 +31,14 @@
       if (!player) continue;
       if (want && !want.has(player.id)) continue;
       for (const alias of aliasesFor(player)) {
-        if (alias) aliases.push(alias);
+        if (alias) aliases.push({ alias, playerId: player.id });
       }
     }
-    aliases.sort((a, b) => b.length - a.length || a.localeCompare(b));
+    aliases.sort((a, b) => b.alias.length - a.alias.length || a.alias.localeCompare(b.alias));
     const taken = new Array(src.length).fill(false);
     const ranges = [];
-    for (const alias of aliases) {
-      const re = new RegExp(`(^|[^\\p{L}\\p{N}])(${escapeRegExp(alias)})(?=[^\\p{L}\\p{N}]|$)`, 'giu');
+    for (const item of aliases) {
+      const re = new RegExp(`(^|[^\\p{L}\\p{N}])(${escapeRegExp(item.alias)})(?=[^\\p{L}\\p{N}]|$)`, 'giu');
       let match;
       while ((match = re.exec(src))) {
         const start = match[1] ? match.index + match[1].length : match.index;
@@ -52,14 +52,18 @@
         }
         if (overlap) continue;
         for (let i = start; i < end; i++) taken[i] = true;
-        ranges.push({ start, end });
+        ranges.push({ start, end, playerId: item.playerId });
       }
     }
     ranges.sort((a, b) => a.start - b.start);
     return ranges;
   }
 
-  function appendHighlightedText(parent, text, players, mentionIds) {
+  function mentionClass(playerId, selfId) {
+    return selfId && playerId === selfId ? 'mention mention-me' : 'mention';
+  }
+
+  function appendHighlightedText(parent, text, players, mentionIds, selfId) {
     const src = String(text || '');
     const ranges = findMentionRanges(src, players, mentionIds);
     if (!ranges.length) {
@@ -72,7 +76,7 @@
         parent.appendChild(document.createTextNode(src.slice(cursor, range.start)));
       }
       const strong = document.createElement('strong');
-      strong.className = 'mention';
+      strong.className = mentionClass(range.playerId, selfId);
       strong.textContent = src.slice(range.start, range.end);
       parent.appendChild(strong);
       cursor = range.end;
@@ -84,6 +88,7 @@
 
   return {
     findMentionRanges,
+    mentionClass,
     appendHighlightedText,
   };
 }));

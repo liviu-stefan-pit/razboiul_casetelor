@@ -335,6 +335,7 @@ function renderResolve() {
 
 const CHAT_PIN_SLACK = 48;
 let lastChatKey = '';
+let seenMentionKeys = new Set();
 
 function chatNearBottom(log) {
   if (!log || !log.clientHeight) return true;
@@ -360,6 +361,7 @@ function renderChat() {
   const chatKey = `${view.phase}|${allowed.join(',')}|${!!view.you.alive}`;
   const switched = chatKey !== lastChatKey;
   lastChatKey = chatKey;
+  if (switched) seenMentionKeys = new Set();
   const pinned = switched || !log.childElementCount || chatNearBottom(log);
   const keepTop = log.scrollTop;
   log.innerHTML = '';
@@ -372,9 +374,26 @@ function renderChat() {
   show(form, allowed.length > 0);
 }
 
-function appendChatLine(log, msg) {
+function mentionKey(msg) {
+  return `${msg.at || ''}|${msg.fromId || ''}|${msg.text || ''}`;
+}
+
+function isSelfMention(msg) {
+  return !!(view && view.you && Array.isArray(msg.mentions) && msg.mentions.includes(view.you.id));
+}
+
+function appendChatLine(log, msg, opts) {
   const div = document.createElement('div');
   div.className = 'chat-msg';
+  const ping = isSelfMention(msg);
+  if (ping) {
+    div.classList.add('chat-msg--ping');
+    const key = mentionKey(msg);
+    if (opts && opts.live && !seenMentionKeys.has(key) && navigator.vibrate) {
+      navigator.vibrate(40);
+    }
+    seenMentionKeys.add(key);
+  }
   const chan = document.createElement('span');
   chan.className = 'chat-chan';
   if (msg.channel === 'mafia') chan.textContent = '[Cartel] ';
@@ -384,7 +403,8 @@ function appendChatLine(log, msg) {
   from.textContent = `${msg.from}: `;
   div.append(chan, from);
   const players = (view && view.players) || [];
-  ChatFormat.appendHighlightedText(div, msg.text || '', players, msg.mentions);
+  const selfId = view && view.you ? view.you.id : null;
+  ChatFormat.appendHighlightedText(div, msg.text || '', players, msg.mentions, selfId);
   log.appendChild(div);
 }
 
@@ -572,7 +592,7 @@ socket.on('chatBroadcast', (msg) => {
   const log = $('chat-log');
   if (!log || $('chat-panel').hidden) return;
   const pinned = chatNearBottom(log);
-  appendChatLine(log, msg);
+  appendChatLine(log, msg, { live: true });
   if (pinned) log.scrollTop = log.scrollHeight;
 });
 

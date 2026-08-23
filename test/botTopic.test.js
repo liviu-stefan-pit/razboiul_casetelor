@@ -136,7 +136,10 @@ describe('bot topic and stance', () => {
       botChat: { beliefNoise: 0, styleChance: 0, lieChance: 0 },
     }, 'defense', { force: true, mode: 'defense' });
     assert.ok(line);
-    assert.ok(line.mentions.includes('gina') || /gina|basist/i.test(line.text));
+    assert.ok(!line.mentions.includes('dan'));
+    if (line.mentions.length) {
+      assert.ok(line.mentions.includes('gina') || /gina|basist/i.test(line.text));
+    }
   });
 
   it('accused bot uses the self-defense pool', () => {
