@@ -1,6 +1,6 @@
 # Master Plan — Războiul Casetelor
 
-Implementare pe **fazele 1–7** (plus inserțiile 4.5 și 4.6). Fiecare fază = un chat nou. Copiază promptul fazei respective. Agentul citește `SPEC.md` + acest fișier, implementează **doar** faza curentă, apoi actualizează secțiunile de mai jos.
+Implementare pe **fazele 1–7** (plus inserțiile 4.5, 4.6, 4.7 și 4.8). Fiecare fază = un chat nou. Copiază promptul fazei respective. Agentul citește `SPEC.md` + acest fișier, implementează **doar** faza curentă, apoi actualizează secțiunile de mai jos.
 
 **Implementation language:** English only for agents — code, comments, tests, commit messages, journal entries, and remaining phase prompts. Player-facing game text (chat templates, event journal, UI copy) stays Romanian. Do not write implementation prompts or code comments in Romanian.
 
@@ -17,8 +17,8 @@ Implementare pe **fazele 1–7** (plus inserțiile 4.5 și 4.6). Fiecare fază =
 | Câmp | Valoare |
 |------|---------|
 | **Fază următoare** | Faza 5 |
-| **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3, Faza 4, Faza 4.5, Faza 4.6, Faza 4.7 |
-| **Ce merge deja** | Lobby + roles + game loop + bots + socket protocol + **full phone UI** + working TV + **template chat with intent, personas, belief/heat, delayed reactions, messy typing, room topic, same-day stance**. 500-game simulator. `npm test` passes. |
+| **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3, Faza 4, Faza 4.5, Faza 4.6, Faza 4.7, Faza 4.8 |
+| **Ce merge deja** | Lobby + roles + game loop + bots + socket protocol + **full phone UI** + working TV + **template chat** + **game modes Festival (20) / Concert mic (10)**. 500-game simulator (both modes). `npm test` passes. |
 | **Cum se pornește** | `npm install && node server.js` — TV: `http://localhost:3000/tv.html`; telefon: QR sau `http://<IP>:3000/mobile.html`; teste: `npm test` |
 | **Proiect complet** | Nu |
 
@@ -33,6 +33,7 @@ Implementare pe **fazele 1–7** (plus inserțiile 4.5 și 4.6). Fiecare fază =
 | **După Faza 4.5** | Chatul botilor: nume prescurtate / injurături, reacție când ești acuzat, replici cu info de noapte. Parserul recunoaște `gina`, `basista`, typo-uri. Nu toți boții vorbesc odată. |
 | **After Phase 4.6** | Bots wait, react, swear back, defend or agree; they remember accusations and shift night targets. Chat has more variety and small typos. |
 | **After Phase 4.7** | Day chat stays on the same name after an accusation; naming a bot gets a reply; defense lines name the accused, not last night’s target. |
+| **After Phase 4.8** | TV lobby: switch Festival (20) / Concert mic (10) before START. START pads bots to that cap. Smoke one short 10-player match (1 human + 9 bots). |
 | **După Faza 5** | Senzație TV de la ~3 m, tranziții zi/noapte, lizibilitate. |
 | **După Faza 6** | Repetiție generală înainte de petrecere + rematch + AFK. |
 | **After Phase 7** | Create a room on the deployed URL from a laptop (TV), scan the QR on phones, play a full 1-human + 19-bot match from another network. A second room must not share state. LAN `node server.js` still works. |
@@ -178,6 +179,30 @@ Deviation from the plan:
 - Stance is written for any speaker (human or bot) so a player accusation also pins later bot lines.
 
 Chat packs doubled again after 4.7 (`scripts/botChatPack3.js`): swears 1059, general 1028, defense 416, each role 160. Validator floors: swears ≥1000, general ≥960, defense ≥320 / role ≥16, each role ≥160.
+
+### Phase 4.8 (2026-08-23)
+- Two lobby modes, TV-only `setGameMode` before START: `festival` (default, 20, existing 12/5/3 deck) and `concert_mic` (10, fixed 6/3/1: sunetist, rocker, grupista, paznic, cenzor, chitarist / bisnitar, bataus, impostor / afon).
+- `getRoleDeck(mode)` + `assignRoles(players, seed, mode)` — deck length must match the table. `createGameState` / `setGameMode` store `gameMode` + `playerCount` together. Join reject uses the live cap (`Lobby-ul e plin (N/N)`). Cannot shrink below current humans. Mode frozen after START.
+- Views send `gameMode` + Romanian `modeLabel`. TV lobby: Festival (20) / Concert mic (10) next to START. Phones show `Jucători: X/N`. Spectator / final tables use the room list, not a hardcoded 20.
+- SPEC §2 documents both modes. `checkWin` unchanged (missing SK/pyro count as 0).
+- Tests: 10-deck composition, pad-to-10, 11th join rejected, cannot shrink below humans. Existing 20-player tests still green. `npm test`: 128/128.
+- Simulator `node test/simulate.js 500 --mode=concert_mic` (seed `19800823`):
+
+| Winner | Games | Rate |
+|--------|-------|------|
+| brigada | 263 | 52.6% |
+| cartel | 237 | 47.4% |
+| solist | 0 | 0.0% (not in deck) |
+| pirotehnist | 0 | 0.0% (not in deck) |
+| afon | 94 | 18.8% |
+| draw | 0 | 0.0% |
+
+Average length: **4.62 days**. No main faction over ~55%.
+
+Untuned first run was **cartel 90.4%** (3 night kills vs 6 town, no SK/pyro, festival vote mix). Concert-mic-only bot compensation, no rule changes: town bots share night checks and caucus on one lynch; Cartel does not pile-on; Rocker shadows the Cartel target ~72%; Sunetist / Paznic bias toward guilty / the kill cabin. Festival 20-player vote and night AI unchanged.
+
+Deviation from the plan:
+- Extra concert_mic bot knobs in `src/bots.js` / `shareConcertMicTownIntel` — needed to get Cartel under ~55% without touching night order, vote math, win formulas, or chat packs.
 
 ---
 
@@ -421,6 +446,53 @@ At the end: update MASTER_PLAN.md — Phase 4.7 DONE, English journal with the w
 
 ---
 
+## Phase 4.8 — Game modes (10 / 20)
+
+**Status:** DONE
+
+**Goal:** The TV host picks Festival (20) or Concert mic (10) in the lobby before START. Concert mic uses a fixed 6/3/1 deck (no SK, no pyro). Do not renumber Phases 5, 6, or 7.
+
+**Acceptance criteria:**
+- [x] TV lobby toggle: **Festival (20)** / **Concert mic (10)**; phones show `Jucători: X/N` for the selected cap
+- [x] `setGameMode` is TV-only and lobby-only; refuse Concert mic if humans already exceed 10; mode frozen after START
+- [x] START pads bots to `playerCount` and deals the matching deck
+- [x] Spectator / final tables list the players in this room (not a hardcoded 20)
+- [x] `npm test` passes (existing 20-player tests still green)
+- [x] `node test/simulate.js 500 --mode=concert_mic` (seed `19800823`) journaled; no main faction over ~55%
+
+### Copy-paste prompt (Phase 4.8)
+
+```text
+Read SPEC.md and MASTER_PLAN.md. Implement ONLY Phase 4.8 (game modes 10 / 20). Do not renumber Phases 5, 6, or 7.
+
+Implementation language: English for code, comments, tests, commit message, and the journal. Player-facing UI copy stays Romanian. Do not change night order, votes, win-condition formulas, or bot chat packs.
+
+Two modes, chosen by the TV host in the lobby before START:
+
+- festival (default): 20 players, existing 12 Brigada / 5 Cartel / 3 Debusolați deck.
+- concert_mic: 10 players, fixed 6 / 3 / 1:
+  Brigada: sunetist, rocker, grupista, paznic, cenzor, chitarist
+  Cartel: bisnitar, bataus, impostor
+  Debusolat: afon
+  Dropped vs festival: 5 extra chitarist, detector, samsar, trombonist, pirotehnist, solist.
+  Why: no second night kill (SK/pyro would crush a 10-table); detector is weak with one solo; samsar + 3 Cartel + cenzor is too swingy.
+
+- config/game_config.json: add defaultMode "festival" and modes { festival, concert_mic } with playerCount + Romanian label. Keep playerCount: 20 as the festival default.
+- src/roles.js: getRoleDeck(mode) — festival still expands role.count; concert_mic is an explicit 10-id list.
+- src/roleAssignment.js: assignRoles(players, seed, mode) deals that deck; deck length must match players.length.
+- src/gameState.js: store gameMode + playerCount together in createGameState / setGameMode. fillBots already pads to playerCount — keep that. Join reject "Lobby-ul e plin (N/N)" uses the live cap. Refuse concert_mic if human players already > 10 (Romanian error).
+- src/socketHandlers.js: new setGameMode { mode } — TV sockets only, lobby only. Views already send playerCount; also send gameMode + Romanian label. Mode is frozen after START.
+- public/tv.html + public/js/tv_app.js: lobby control next to START — Festival (20) / Concert mic (10). Count line uses view.playerCount.
+- public/js/mobile_app.js: lobby already shows Jucători: X/${view.playerCount} — follow the cap. Spectator / final tables use the actual player list, not "20".
+- Update SPEC.md §2 with both modes (SPEC stays source of truth). Win conditions already treat missing SK/pyro as absent — town wins when Cartel is gone. Do not special-case checkWin.
+- Tests: 10-deck composition; pad-to-10; 11th join rejected; cannot shrink below current humans; existing 20-player tests still pass.
+- Simulator: node test/simulate.js 500 --mode=concert_mic (seed 19800823). Journal the win table. Tune only if a main faction exceeds ~55%.
+
+At the end: update MASTER_PLAN.md — Phase 4.8 DONE, English journal with the 10-player win table, current state next = 5. Commit: "Phase 4.8: game modes festival 20 and concert mic 10".
+```
+
+---
+
 ## Phase 5 — Retro '80 TV look + mobile polish
 
 **Status:** PENDING
@@ -440,7 +512,7 @@ Read SPEC.md and MASTER_PLAN.md. Implement ONLY Phase 5 (retro '80 TV look + mob
 Implementation language: English for code, comments, tests, commit message, and the journal. Player-facing UI copy stays Romanian.
 
 - public/css/style.css: neon palette (amber, blood red, magenta on dark), pixel/mono font with a local fallback, light scanline/tape textures, no heavy dependencies.
-- TV Main Stage from the design doc: top banner with phase + huge timer, 20 artists as audio cassettes with stage names, dead players greyscale with a red X and revealed role, bottom ticker mixing public chat and the event journal.
+- TV Main Stage from the design doc: top banner with phase + huge timer, view.playerCount artists as audio cassettes with stage names (Festival 20 / Concert mic 10), dead players greyscale with a red X and revealed role, bottom ticker mixing public chat and the event journal.
 - Transitions: Night blacks out (power cut at the Casa de Cultură); Day comes back with a large morning recap for a few seconds before debate.
 - Thematic victory screen, different per winning faction.
 - 1080p TV: readable from ~3 meters, one screen, no scroll.
@@ -508,8 +580,8 @@ At the end: update MASTER_PLAN.md — mark Phase 6 DONE, LAN project complete = 
 - [ ] Create Room makes a unique 4-character code, opens `tv.html?room=CODE`, QR points at `https://<PUBLIC_URL>/mobile.html?room=CODE`
 - [ ] Host phone joins the same room as a normal player; only the TV can Start
 - [ ] Two concurrent rooms never share players, chat, votes, or bots
-- [ ] START still pads to 20 bots, unique names from `names.json`, 60s night / 120s day, existing bot chat/vote behavior
-- [ ] Dead players still get full spectator transparency
+- [ ] START still pads to the **selected mode** (`festival` 20 / `concert_mic` 10), unique names from `names.json`, 60s night / 120s day, existing bot chat/vote behavior
+- [ ] Dead players still get full spectator transparency (all roles **in this room**)
 - [ ] `vercel.json` + `.env.example` exist; `npm test` still passes without Redis/Pusher
 - [ ] `npm start` still runs a LAN game (memory adapter)
 
@@ -555,7 +627,7 @@ At the end: update MASTER_PLAN.md — mark Phase 6 DONE, LAN project complete = 
 
 - Role deck, night order, votes, win conditions, bot chat packs, personas, beliefs.
 - Durations: night 60s, day 120s, bot vote window from config, ~30% talk chance (existing `botChat` knobs).
-- Spectator sees all 20 roles. Living players do not get others' secrets.
+- Spectator sees all roles in this room. Living players do not get others' secrets.
 - Headless `runHeadlessGame` / `test/simulate.js` stay in-process and ignore rooms.
 
 ### Execution order (implement in this sequence)
@@ -577,7 +649,7 @@ At the end: update MASTER_PLAN.md — mark Phase 6 DONE, LAN project complete = 
 1. Laptop opens `/` → Creează o sală → server returns `{ room, hostToken }` → redirect `tv.html?room=CODE` (store `hostToken` in `sessionStorage`).
 2. TV shows code + QR → `https://<PUBLIC_URL>/mobile.html?room=CODE`.
 3. Host and players open that URL on phones (or type the code on `/`). Host phone is not a second TV.
-4. TV START → bots fill to 20, roles assign, night begins. Same as today.
+4. TV START → bots fill to the selected mode cap, roles assign, night begins. Same as today.
 
 **Security (minimum):**
 - Room code is the join capability (party game, not a bank).
@@ -600,7 +672,7 @@ Context: the app is a single in-memory Socket.io process (server.js + createGame
 - Extract tick(state, now) so night 60s / day 120s / chat waves / late bot votes are scheduled jobs on the room, not process timers on Vercel.
 - rooms[roomCode], 4-char codes (no 0/O/1/I), JSON-safe state (no Set).
 - index.html: Create Room (TV) vs Join Room (phone). TV: tv.html?room=CODE + QR to {PUBLIC_URL}/mobile.html?room=CODE. Host phone is a normal player. localStorage key playerId:{room}.
-- Keep mechanics: pad to 20 bots, unique names.json, existing bot chat/vote, spectator transparency, no living-role leaks.
+- Keep mechanics: pad to the selected mode cap, unique names.json, existing bot chat/vote, spectator transparency (all roles in this room), no living-role leaks.
 - Files: create the store/realtime/api modules listed in Phase 7; modify server.js, socketHandlers, phaseMachine, gameState, tv/mobile/index clients; add vercel.json and .env.example.
 - Tests: rooms isolation, tick idempotency, existing npm test green without Redis/Pusher.
 
@@ -616,4 +688,4 @@ At the end: update MASTER_PLAN.md — Phase 7 DONE, English journal (files added
 1. Open a **new chat**.
 2. Copy the phase prompt from “Stare curentă → Fază următoare”.
 3. After the agent finishes: check the criteria, test on a phone if needed, note bugs above.
-4. Repeat until Phase 7. Phases 4.5, 4.6, and 4.7 are inserts between 4 and 5; do not renumber. Phase 7 comes after Phase 6 (LAN ship, then cloud).
+4. Repeat until Phase 7. Phases 4.5, 4.6, 4.7, and 4.8 are inserts between 4 and 5; do not renumber. Phase 7 comes after Phase 6 (LAN ship, then cloud).

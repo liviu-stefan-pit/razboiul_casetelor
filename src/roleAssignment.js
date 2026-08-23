@@ -45,16 +45,20 @@ function shuffle(list, seed) {
 }
 
 /**
- * Assigns the fixed 20-role deck. Optional seed makes the shuffle reproducible.
+ * Deals the deck for `mode` (festival = 20, concert_mic = 10).
+ * Optional seed makes the shuffle reproducible.
  * Does not mutate the input players; returns new player objects.
+ * Deck length must match players.length.
  */
-function assignRoles(players, seed) {
-  const deck = shuffle(getRoleDeck(), seed);
+function assignRoles(players, seed, mode) {
+  const deck = shuffle(getRoleDeck(mode), seed);
+  if (deck.length !== players.length) {
+    throw new Error(
+      `Role deck length (${deck.length}) does not match player count (${players.length})`,
+    );
+  }
   return players.map((player, index) => {
     const roleId = deck[index];
-    if (!roleId) {
-      return { ...player };
-    }
     const meta = getRole(roleId);
     return {
       ...player,

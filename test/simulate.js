@@ -15,22 +15,33 @@ function emptyWinCounts() {
   };
 }
 
-function emptyDeathCounts() {
+function emptyDeathCounts(mode) {
   const counts = {};
-  for (const id of new Set(getRoleDeck())) counts[id] = 0;
+  for (const id of new Set(getRoleDeck(mode))) counts[id] = 0;
   return counts;
 }
 
-function runSimulation(n, baseSeed) {
+function configForMode(mode) {
+  const resolved = mode || config.defaultMode || 'festival';
+  const entry = config.modes && config.modes[resolved];
+  return {
+    ...config,
+    defaultMode: resolved,
+    playerCount: entry ? entry.playerCount : config.playerCount,
+  };
+}
+
+function runSimulation(n, baseSeed, mode) {
+  const gameConfig = configForMode(mode);
   const wins = emptyWinCounts();
-  const deathsByRole = emptyDeathCounts();
+  const deathsByRole = emptyDeathCounts(gameConfig.defaultMode);
   let daySum = 0;
 
   for (let i = 0; i < n; i++) {
     const seed = baseSeed + i;
     let result;
     try {
-      result = runHeadlessGame(config, seed);
+      result = runHeadlessGame(gameConfig, seed);
     } catch (err) {
       console.error(`Eroare la meciul ${i + 1}/${n} (seed=${seed}):`);
       console.error(err);
@@ -50,7 +61,7 @@ function runSimulation(n, baseSeed) {
     }
   }
 
-  return { n, baseSeed, wins, deathsByRole, avgDays: daySum / n };
+  return { n, baseSeed, mode: gameConfig.defaultMode, wins, deathsByRole, avgDays: daySum / n };
 }
 
 function pct(count, n) {
@@ -58,8 +69,9 @@ function pct(count, n) {
 }
 
 function printReport(stats) {
-  const { n, baseSeed, wins, deathsByRole, avgDays } = stats;
-  console.log(`=== Simulator: ${n} meciuri (seed de bază ${baseSeed}) ===`);
+  const { n, baseSeed, wins, deathsByRole, avgDays, mode } = stats;
+  const modeBit = mode ? ` mode=${mode}` : '';
+  console.log(`=== Simulator: ${n} meciuri (seed de bază ${baseSeed}${modeBit}) ===`);
   console.log('Câștigători (un meci poate avea mai mulți):');
   const order = ['brigada', 'cartel', 'solist', 'pirotehnist', 'afon', 'draw'];
   for (const key of order) {
@@ -98,14 +110,28 @@ function assertFactions(stats) {
   }
 }
 
+function parseArgs(argv) {
+  let mode;
+  const positionals = [];
+  for (const arg of argv.slice(2)) {
+    if (arg.startsWith('--mode=')) {
+      mode = arg.slice('--mode='.length);
+    } else {
+      positionals.push(arg);
+    }
+  }
+  const n = positionals[0] != null ? Number(positionals[0]) : 200;
+  const baseSeed = positionals[1] != null ? Number(positionals[1]) : 19800823;
+  return { n, baseSeed, mode };
+}
+
 function main() {
-  const n = Number(process.argv[2]) || 200;
-  const baseSeed = process.argv[3] != null ? Number(process.argv[3]) : 19800823;
+  const { n, baseSeed, mode } = parseArgs(process.argv);
   if (!Number.isFinite(n) || n <= 0) {
     console.error('Număr invalid de meciuri.');
     process.exit(1);
   }
-  const stats = runSimulation(n, baseSeed);
+  const stats = runSimulation(n, baseSeed, mode);
   printReport(stats);
   assertFactions(stats);
 }

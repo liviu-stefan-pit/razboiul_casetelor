@@ -468,7 +468,9 @@ function render(next) {
 
   if (inLobby) {
     if (view.you) $('you-lobby').textContent = `Nume de scenă: ${view.you.name}`;
-    $('lobby-count').textContent = `Jucători: ${view.players.length}/${view.playerCount}`;
+    const cap = view.playerCount;
+    const modeBit = view.modeLabel ? ` — ${view.modeLabel}` : '';
+    $('lobby-count').textContent = `Jucători: ${view.players.length}/${cap}${modeBit}`;
     const list = $('lobby-list');
     list.innerHTML = '';
     for (const p of view.players) {

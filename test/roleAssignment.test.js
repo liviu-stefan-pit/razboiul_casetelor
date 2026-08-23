@@ -55,6 +55,39 @@ describe('roles + roleAssignment', () => {
     assert.equal(assigned.filter((p) => p.faction === 'debusolati').length, 3);
     assert.ok(assigned.every((p) => getRole(p.role).faction === p.faction));
   });
+
+  it('concert_mic deck is 6 brigada / 3 cartel / 1 afon', () => {
+    const deck = getRoleDeck('concert_mic');
+    assert.equal(deck.length, 10);
+    const expected = [
+      'sunetist', 'rocker', 'grupista', 'paznic', 'cenzor', 'chitarist',
+      'bisnitar', 'bataus', 'impostor',
+      'afon',
+    ];
+    assert.deepEqual([...deck].sort(), [...expected].sort());
+    assert.equal(deck.filter((id) => id === 'chitarist').length, 1);
+    const factions = deck.map((id) => getRole(id).faction);
+    assert.equal(factions.filter((f) => f === FACTIONS.BRIGADA).length, 6);
+    assert.equal(factions.filter((f) => f === FACTIONS.CARTEL).length, 3);
+    assert.equal(factions.filter((f) => f === FACTIONS.DEBUSOLATI).length, 1);
+    for (const dropped of ['detector', 'samsar', 'trombonist', 'pirotehnist', 'solist']) {
+      assert.equal(deck.includes(dropped), false, dropped);
+    }
+  });
+
+  it('assignRoles concert_mic deals the 10-deck and rejects a length mismatch', () => {
+    const players = Array.from({ length: 10 }, (_, i) => ({ id: `p${i}`, name: `P${i}` }));
+    const assigned = assignRoles(players, 3, 'concert_mic');
+    assert.equal(assigned.length, 10);
+    assert.equal(assigned.filter((p) => p.faction === 'brigada').length, 6);
+    assert.equal(assigned.filter((p) => p.faction === 'cartel').length, 3);
+    assert.equal(assigned.filter((p) => p.role === 'afon').length, 1);
+    const eleven = Array.from({ length: 11 }, (_, i) => ({ id: `q${i}`, name: `Q${i}` }));
+    assert.throws(
+      () => assignRoles(eleven, 3, 'concert_mic'),
+      /does not match player count/,
+    );
+  });
 });
 
 describe('izolare Faza 2', () => {

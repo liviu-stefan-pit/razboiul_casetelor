@@ -11,6 +11,7 @@ const {
   getPlayerBySocketId,
   pushChat,
   allowedChatChannels,
+  setGameMode,
 } = require('./gameState');
 const { noteChat } = require('./botMemory');
 const { resolveMentions, mentionAliases } = require('./nameResolver');
@@ -85,6 +86,8 @@ function buildPlayerView(state, playerId) {
     dayNumber: state.dayNumber,
     endsAt: state.endsAt,
     playerCount: state.playerCount,
+    gameMode: state.gameMode,
+    modeLabel: state.modeLabel,
     you: {
       id: me.id,
       name: me.name,
@@ -144,6 +147,8 @@ function buildTvView(state, meta) {
     dayNumber: state.dayNumber,
     endsAt: state.endsAt,
     playerCount: state.playerCount,
+    gameMode: state.gameMode,
+    modeLabel: state.modeLabel,
     players: state.players.map((p) => publicPlayer(p, null, state)),
     joinUrl: meta.joinUrl,
     qrDataUrl: meta.qrDataUrl,
@@ -244,6 +249,20 @@ function attachSocketHandlers(io, state, meta) {
         playerId: result.player.id,
         name: result.player.name,
       });
+      broadcastViews(io, state, meta);
+    });
+
+    socket.on('setGameMode', (payload = {}) => {
+      if (!state.tvSockets.has(socket.id)) {
+        socket.emit('error', { message: 'Doar TV-ul poate schimba modul.' });
+        return;
+      }
+      const mode = payload && typeof payload === 'object' ? payload.mode : null;
+      const result = setGameMode(state, mode, config);
+      if (!result.ok) {
+        socket.emit('error', { message: result.message });
+        return;
+      }
       broadcastViews(io, state, meta);
     });
 

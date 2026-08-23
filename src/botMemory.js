@@ -169,9 +169,42 @@ function ingestNightKnowledge(state, privateResults, nightActions) {
       mem.lastNight.visitorIds = data.visitorIds || [];
       const { applyNightBelief } = require('./botBelief');
       applyNightBelief(player, data.targetId, 'lookout', data.visitorIds || []);
+      if (state.gameMode === 'concert_mic') {
+        for (const vid of data.visitorIds || []) {
+          if (!mem.knowledge[vid]) mem.knowledge[vid] = 'suspect';
+        }
+      }
     }
     if (pr.kind === 'protect_success') {
       mem.lastNight.saved = true;
+    }
+  }
+  shareConcertMicTownIntel(state);
+}
+
+/** Concert mic only: town bots share last night's checks so the 6-town table can lynch as a bloc. */
+function shareConcertMicTownIntel(state) {
+  if (!state || state.gameMode !== 'concert_mic') return;
+  const town = (state.players || []).filter((p) => p.faction === 'brigada' && p.alive && p.isBot);
+  if (!town.length) return;
+  const shared = {};
+  for (const p of town) {
+    const knowledge = (p.memory && p.memory.knowledge) || {};
+    for (const [id, tag] of Object.entries(knowledge)) {
+      if (tag === 'suspect' || tag === 'debusolat') shared[id] = tag;
+      else if (tag === 'cinstit' && shared[id] !== 'suspect' && shared[id] !== 'debusolat') {
+        shared[id] = 'cinstit';
+      }
+    }
+  }
+  if (!Object.keys(shared).length) return;
+  const { applyNightBelief } = require('./botBelief');
+  for (const p of town) {
+    const mem = ensurePlayerMemory(p);
+    for (const [id, tag] of Object.entries(shared)) {
+      if (mem.knowledge[id] === tag) continue;
+      mem.knowledge[id] = tag;
+      applyNightBelief(p, id, tag);
     }
   }
 }

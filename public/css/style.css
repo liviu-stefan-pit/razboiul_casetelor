@@ -124,6 +124,12 @@ input[type="text"] {
 
 .row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.4rem 0; }
 .pyro-btn { flex: 1; min-width: 8rem; }
+#mode-row button.selected {
+  outline: 3px solid #111;
+  font-weight: bold;
+  background: #e8e8e8;
+}
+
 .pyro-btn.active, .target-btn.selected, .vote-row.selected {
   outline: 3px solid #111;
   font-weight: bold;

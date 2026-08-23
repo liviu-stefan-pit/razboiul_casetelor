@@ -232,7 +232,27 @@ function formatRoleLabel(roleId) {
   return meta.alias ? `${meta.name} (${meta.alias})` : meta.name;
 }
 
-function getRoleDeck() {
+const MODE_FESTIVAL = 'festival';
+const MODE_CONCERT_MIC = 'concert_mic';
+
+/** Concert mic: 6 Brigada / 3 Cartel / 1 Debusolat. No second night kill, detector, or samsar. */
+const CONCERT_MIC_DECK = Object.freeze([
+  'sunetist',
+  'rocker',
+  'grupista',
+  'paznic',
+  'cenzor',
+  'chitarist',
+  'bisnitar',
+  'bataus',
+  'impostor',
+  'afon',
+]);
+
+function getRoleDeck(mode) {
+  if (mode === MODE_CONCERT_MIC) {
+    return CONCERT_MIC_DECK.slice();
+  }
   const deck = [];
   for (const role of ROLES) {
     for (let i = 0; i < role.count; i++) {
@@ -246,6 +266,9 @@ module.exports = {
   FACTIONS,
   NIGHT_ACTIONS,
   ROLES,
+  MODE_FESTIVAL,
+  MODE_CONCERT_MIC,
+  CONCERT_MIC_DECK,
   getRole,
   formatRoleLabel,
   getRoleDeck,

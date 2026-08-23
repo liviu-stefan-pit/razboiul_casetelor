@@ -41,12 +41,75 @@ function createPlayer({ name, isBot = false, id = null }) {
   };
 }
 
+function resolveGameMode(config, mode) {
+  const cfg = config || {};
+  const modes = cfg.modes || {};
+  const requested = mode || cfg.defaultMode || 'festival';
+  if (modes[requested]) {
+    return {
+      gameMode: requested,
+      playerCount: modes[requested].playerCount,
+      label: modes[requested].label,
+    };
+  }
+  if (requested === 'concert_mic') {
+    return { gameMode: 'concert_mic', playerCount: 10, label: 'Concert mic (10)' };
+  }
+  return {
+    gameMode: 'festival',
+    playerCount: cfg.playerCount != null ? cfg.playerCount : 20,
+    label: 'Festival (20)',
+  };
+}
+
+function applyGameMode(state, resolved) {
+  state.gameMode = resolved.gameMode;
+  state.playerCount = resolved.playerCount;
+  state.modeLabel = resolved.label;
+}
+
+function isKnownMode(config, mode) {
+  if (!mode) return false;
+  const modes = (config && config.modes) || {};
+  if (modes[mode]) return true;
+  return mode === 'festival' || mode === 'concert_mic';
+}
+
+/**
+ * Lobby-only. Stores gameMode + playerCount together.
+ * Refuses a smaller cap when human players already exceed it.
+ */
+function setGameMode(state, mode, config) {
+  if (state.phase !== 'lobby') {
+    return { ok: false, message: 'Modul se alege doar în lobby.' };
+  }
+  if (!isKnownMode(config, mode)) {
+    return { ok: false, message: 'Mod necunoscut.' };
+  }
+  const resolved = resolveGameMode(config, mode);
+  if (resolved.gameMode !== mode) {
+    return { ok: false, message: 'Mod necunoscut.' };
+  }
+  const humans = humanCount(state);
+  if (humans > resolved.playerCount) {
+    return {
+      ok: false,
+      message: `Sunt deja ${humans} jucători. Nu poți alege ${resolved.label} (maximum ${resolved.playerCount}).`,
+    };
+  }
+  applyGameMode(state, resolved);
+  return { ok: true };
+}
+
 function createGameState(config) {
+  const resolved = resolveGameMode(config, config && config.defaultMode);
   return {
     phase: 'lobby',
     dayNumber: 0,
     endsAt: null,
-    playerCount: config.playerCount,
+    gameMode: resolved.gameMode,
+    playerCount: resolved.playerCount,
+    modeLabel: resolved.label,
     maxDays: config.maxDays != null ? config.maxDays : 20,
     players: [],
     events: [],
@@ -162,7 +225,8 @@ function joinPlayer(state, { name, playerId, socketId }) {
   }
 
   if (state.players.length >= state.playerCount) {
-    return { ok: false, message: 'Lobby-ul e plin (20/20).' };
+    const n = state.playerCount;
+    return { ok: false, message: `Lobby-ul e plin (${n}/${n}).` };
   }
 
   const assignedName = allocateName(state, name);
@@ -242,7 +306,7 @@ function startGame(state, opts = {}) {
   }
   const rng = randomFn(opts.rng || opts.seed);
   fillBots(state, rng);
-  state.players = assignRoles(state.players, rng);
+  state.players = assignRoles(state.players, rng, state.gameMode);
   for (const player of state.players) {
     player.alive = true;
     player.blocked = false;
@@ -293,6 +357,8 @@ function allowedChatChannels(state, player) {
 module.exports = {
   createGameState,
   createPlayer,
+  resolveGameMode,
+  setGameMode,
   getPlayerById,
   getPlayerBySocketId,
   joinPlayer,

@@ -31,19 +31,31 @@ Aplicație web self-hosted pe Linux (laptop / mini PC / Raspberry Pi) în rețea
 | **Server** | Stare autoritativă, game loop, boți, QR pe IP LAN (`http://<IP>:3000`) |
 | **TV Display** | Lobby (QR), cronometre, animații zi/noapte, eliminări, chat public, victorie |
 | **Mobile Controller** | Nume de scenă, rol secret, acțiuni nocturne, vot, spectator cu roluri vizibile |
-| **Boți** | La START, umplu sloturile până la 20 jucători |
+| **Boți** | La START, umplu sloturile până la `playerCount` al modului ales (20 Festival / 10 Concert mic) |
 
 O singură cameră de joc pe instanță de server.
 
 ---
 
-## 2. Distribuția fixă a celor 20 de roluri
+## 2. Moduri de joc și distribuția rolurilor
+
+Gazda TV alege modul în lobby, înainte de START (`setGameMode`). După START modul e înghețat. `checkWin` nu se specialează: SK/Pirotehnist lipsă = 0 vii, deci Brigada câștigă când Cartelul e eliminat.
+
+| id | Label (RO) | Jucători | Pachet |
+|----|------------|----------|--------|
+| `festival` (default) | Festival (20) | 20 | 12 Brigada / 5 Cartel / 3 Debusolați |
+| `concert_mic` | Concert mic (10) | 10 | 6 Brigada / 3 Cartel / 1 Debusolat |
 
 ```
-Total: 20 Jucători
+Festival — 20 jucători
   ├── 12 × Brigada „Cântăm pe O Ciorbă și Trei Aplauze” (brigada)
   ├──  5 × Cartelul „Mișcă Buzele că Merge Banda” (cartel)
   └──  3 × Debusolații de la Barul Melody (debusolati)
+
+Concert mic — 10 jucători
+  ├──  6 × Brigada
+  ├──  3 × Cartel
+  └──  1 × Debusolat (afon)
 ```
 
 ### Facțiunea 1 — Brigada (12)
@@ -81,6 +93,20 @@ Total: 20 Jucători
 | 18 | `afon` | Cântărețul Afon cu Pile (Jester) | niciuna noaptea; câștigă **doar** dacă e votat afară ziua |
 | 19 | `pirotehnist` | Pirotehnistul Beat Criță (Arsonist) | `douse` pe țintă **sau** `ignite` (Scânteia) pe toți stropiți; câștigă dacă e ultimul viu |
 | 20 | `solist` | Solistul Rebutat la Preselecție (SK) | `sk_kill`; imun la atac de bază și la roleblock; câștigă dacă e ultimul viu |
+
+### Concert mic — pachetul de 10
+
+Fix, fără `role.count`. Roluri:
+
+| Facțiune | id-uri |
+|----------|--------|
+| Brigada (6) | `sunetist`, `rocker`, `grupista`, `paznic`, `cenzor`, `chitarist` |
+| Cartel (3) | `bisnitar`, `bataus`, `impostor` |
+| Debusolat (1) | `afon` |
+
+Scoase față de Festival: 5× `chitarist` extra, `detector`, `samsar`, `trombonist`, `pirotehnist`, `solist`.
+
+De ce: un al doilea kill de noapte (SK / Pirotehnist) strivește o masă de 10; Detectorul e slab cu un singur solo; Samsar + 3 Cartel + Cenzor e prea volatil.
 
 ---
 
@@ -284,6 +310,7 @@ Prioritate la conflict SK vs Pirotehnist ultimii doi: dacă unul îl omoară pe 
 | `join` | `{ name?, playerId? }` | Lobby / reconnect |
 | `tvRegister` | `{}` | TV se înregistrează ca display |
 | `startGame` | `{}` | TV, doar în lobby |
+| `setGameMode` | `{ mode: 'festival'\|'concert_mic' }` | TV, doar în lobby; refuză `concert_mic` dacă sunt deja >10 oameni |
 | `nightAction` | `{ targetId?, action? }` | night |
 | `vote` | `{ targetId \| null }` | day (`null` = retrage) |
 | `chatMessage` | `{ channel: 'public'\|'mafia'\|'dead', text }` | canal permis |
@@ -311,6 +338,11 @@ Prioritate la conflict SK vs Pirotehnist ultimii doi: dacă unul îl omoară pe 
 {
   "port": 3000,
   "playerCount": 20,
+  "defaultMode": "festival",
+  "modes": {
+    "festival": { "playerCount": 20, "label": "Festival (20)" },
+    "concert_mic": { "playerCount": 10, "label": "Concert mic (10)" }
+  },
   "nightDurationSec": 60,
   "dayDurationSec": 120,
   "botVoteWindowSec": 10,
@@ -390,8 +422,8 @@ razboiul_casetelor/
 ## 13. UI — cerințe funcționale
 
 ### TV
-- Lobby: QR + IP + listă jucători X/20 + START
-- In-game: banner fază + cronometru; 20 „casete” cu nume; morți alb-negru + X + rol dezvăluit; ticker chat + jurnal
+- Lobby: QR + IP + listă jucători X/N (N = `playerCount` al modului) + Festival (20) / Concert mic (10) + START
+- In-game: banner fază + cronometru; N „casete” cu nume; morți alb-negru + X + rol dezvăluit; ticker chat + jurnal
 - Noapte: ecran „se stinge curentul”; Zi: bilanț dimineață apoi dezbatere
 - Game over: tematic per facțiune
 
@@ -400,7 +432,7 @@ razboiul_casetelor/
 - Noapte: butoane mari ținte; Pirotehnist douse/ignite; confirmare + schimbare până la final fază
 - Dimineață: rezultate private
 - Zi: chat + vot cu tally live + retragere
-- Spectator: toate rolurile + chat morți
+- Spectator: toate rolurile din cameră (lista reală, nu un 20 hardcodat) + chat morți
 - Reconnect: resync complet din `stateUpdate`
 
 ### Estetică (Faza 5)
@@ -411,7 +443,7 @@ Neon chihlimbar / roșu sângeriu / magenta pe fundal închis; font pixel/mono; 
 ## 14. Testare
 
 - Unit: `npm test` → `node --test` pe night/day/win (≥ 20 cazuri de interacțiune din §6–8).
-- Simulator: `node test/simulate.js [N]` — N meciuri full-bot, seed, raport win distribution; eșuează la excepție sau meci > `maxDays` neterminat.
+- Simulator: `node test/simulate.js [N] [--mode=festival|concert_mic]` — N meciuri full-bot, seed, raport win distribution; eșuează la excepție sau meci > `maxDays` neterminat.
 - Manual telefon: după Faza 1 (smoke QR), după Faza 4 (meci 1+19), după Faza 5 (TV), după Faza 6 (petrecere).
 
 ---

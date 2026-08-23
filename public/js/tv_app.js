@@ -113,6 +113,9 @@ function render(next) {
   if (view.joinUrl) document.getElementById('join-url').textContent = view.joinUrl;
 
   document.getElementById('count').textContent = `Jucători: ${n}/${total}`;
+  const modeLabel = document.getElementById('mode-label');
+  if (modeLabel) modeLabel.textContent = view.modeLabel || '';
+  syncModeButtons(view);
   renderList(document.getElementById('player-list'), view.players, false);
 
   const inLobby = view.phase === 'lobby';
@@ -185,8 +188,24 @@ socket.on('error', (err) => {
   document.getElementById('status').textContent = err && err.message ? err.message : 'Eroare';
 });
 
+function syncModeButtons(next) {
+  const mode = (next && next.gameMode) || 'festival';
+  for (const btn of document.querySelectorAll('#mode-row [data-mode]')) {
+    const on = btn.dataset.mode === mode;
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.classList.toggle('selected', on);
+    btn.disabled = !next || next.phase !== 'lobby';
+  }
+}
+
 document.getElementById('start-btn').addEventListener('click', () => {
   socket.emit('startGame');
+});
+
+document.getElementById('mode-row').addEventListener('click', (ev) => {
+  const btn = ev.target.closest('[data-mode]');
+  if (!btn) return;
+  socket.emit('setGameMode', { mode: btn.dataset.mode });
 });
 
 document.getElementById('rematch-btn').addEventListener('click', () => {

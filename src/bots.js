@@ -98,7 +98,13 @@ function chooseNightAction(state, actor, rng, { mafiaTarget } = {}) {
     return choosePyroAction(state, actor, rng);
   }
 
-  const noise = beliefNoise(state);
+  let noise = beliefNoise(state);
+  if (state.gameMode === 'concert_mic') {
+    if (actor.faction === 'cartel') noise = Math.max(noise, 0.4);
+    else if (actor.role === 'sunetist' || actor.role === 'paznic' || actor.role === 'grupista') {
+      noise = Math.min(noise, 0.12);
+    }
+  }
   let kind = 'heat';
   const opts = {
     excludeFaction: meta.nightAction === 'mafia_kill' ? 'cartel' : null,
@@ -106,8 +112,21 @@ function chooseNightAction(state, actor, rng, { mafiaTarget } = {}) {
   if (actor.role === 'sunetist' || actor.role === 'detector') {
     kind = 'heat';
     opts.uninvestigated = true;
+    if (actor.role === 'sunetist' && state.gameMode === 'concert_mic' && rng() < 0.52) {
+      const guilty = validCandidates(state, actor, opts).filter((p) =>
+        p.faction === 'cartel' && p.role !== 'bisnitar');
+      if (guilty.length) {
+        return { targetId: guilty[Math.floor(rng() * guilty.length)].id };
+      }
+    }
   } else if (actor.role === 'rocker') {
     kind = 'protect';
+    if (state.gameMode === 'concert_mic' && mafiaTarget && rng() < 0.72) {
+      const same = mafiaTarget === actor.id;
+      if (!same || (meta.canTargetSelf && !actor.selfProtectedLastNight)) {
+        return { targetId: mafiaTarget };
+      }
+    }
     const accused = lastAccuser(state, actor.id);
     if (accused && meta.canTargetSelf && !actor.selfProtectedLastNight && rng() < 0.4) {
       return { targetId: actor.id };
@@ -116,6 +135,9 @@ function chooseNightAction(state, actor, rng, { mafiaTarget } = {}) {
     kind = 'cartel';
   } else if (actor.role === 'paznic') {
     kind = 'heat';
+    if (state.gameMode === 'concert_mic' && mafiaTarget && rng() < 0.58) {
+      return { targetId: mafiaTarget };
+    }
   } else if (meta.nightAction === 'mafia_kill') {
     kind = 'town';
     opts.excludeFaction = 'cartel';
@@ -191,7 +213,68 @@ function voteLeaderId(state) {
   return null;
 }
 
+/**
+ * Festival keeps the Phase 4.5–4.7 vote mix.
+ * Concert mic (3 Cartel / 6 town, no SK) was ~90% Cartel with that mix;
+ * town uses night info harder and Cartel piles on less.
+ */
+function voteKnobs(state) {
+  if (state && state.gameMode === 'concert_mic') {
+    return {
+      pileOn: 0.72,
+      cartelPileOn: 0,
+      cartelAvoid: 0,
+      suspicionWeight: 0.85,
+      infoBeatsPileOn: true,
+      smartTown: true,
+      townCaucus: true,
+    };
+  }
+  return {
+    pileOn: 0.6,
+    cartelPileOn: 0.6,
+    cartelAvoid: 0.3,
+    suspicionWeight: 0.15,
+    infoBeatsPileOn: false,
+    smartTown: false,
+    townCaucus: false,
+  };
+}
+
+function concertMicTownCaucusTarget(state, rng) {
+  const alive = state.players.filter((p) => p.alive);
+  const townBots = alive.filter((p) => p.isBot && p.faction === 'brigada');
+  if (!townBots.length) return null;
+  const knowledge = {};
+  for (const bot of townBots) {
+    Object.assign(knowledge, (bot.memory && bot.memory.knowledge) || {});
+  }
+  const marked = alive.filter((p) =>
+    knowledge[p.id] === 'suspect' || knowledge[p.id] === 'debusolat');
+  if (marked.length === 1) return marked[0];
+  if (marked.length > 1) return marked[Math.floor(rng() * marked.length)];
+  const scored = [];
+  for (const p of alive) {
+    if (knowledge[p.id] === 'cinstit') continue;
+    let score = 0;
+    let voters = 0;
+    for (const bot of townBots) {
+      if (p.id === bot.id) continue;
+      score += suspicionScore(state, bot, p);
+      voters += 1;
+    }
+    scored.push({ player: p, avg: voters ? score / voters : 0 });
+  }
+  if (!scored.length) return null;
+  scored.sort((a, b) => b.avg - a.avg);
+  const top = scored[0].avg;
+  const tied = scored.filter((row) => Math.abs(row.avg - top) < 0.2);
+  return tied[Math.floor(rng() * tied.length)].player;
+}
+
 function applyBotVotes(state, rng, opts = {}) {
+  const knobs = voteKnobs(state);
+  const caucus = knobs.townCaucus ? concertMicTownCaucusTarget(state, rng) : null;
   const bots = shuffle(state.players.filter((p) => p.isBot && p.alive), rng);
   for (const bot of bots) {
     const roll = rng();
@@ -200,7 +283,20 @@ function applyBotVotes(state, rng, opts = {}) {
     if (others.length === 0) continue;
     const knowledge = (bot.memory && bot.memory.knowledge) || {};
     const persona = getPersona(bot);
-    if (roll < 0.7 && rng() >= persona.contrarian * 0.5) {
+    if (caucus && bot.faction === 'brigada' && caucus.id !== bot.id && caucus.alive) {
+      state.votes[bot.id] = caucus.id;
+      continue;
+    }
+    if (knobs.infoBeatsPileOn && bot.faction === 'brigada') {
+      const marked = others.find((p) =>
+        knowledge[p.id] === 'suspect' || knowledge[p.id] === 'debusolat');
+      if (marked) {
+        state.votes[bot.id] = marked.id;
+        continue;
+      }
+    }
+    const pileOn = bot.faction === 'cartel' ? knobs.cartelPileOn : knobs.pileOn;
+    if (roll < 0.1 + pileOn && rng() >= persona.contrarian * 0.5) {
       const leader = voteLeaderId(state);
       if (leader && leader !== bot.id && knowledge[leader] !== 'cinstit') {
         const living = others.find((p) => p.id === leader);
@@ -210,16 +306,17 @@ function applyBotVotes(state, rng, opts = {}) {
         }
       }
     }
-    if (bot.faction === 'cartel' && rng() < 0.3) {
+    if (bot.faction === 'cartel' && rng() < knobs.cartelAvoid) {
       const nonCartel = others.filter((p) => p.faction !== 'cartel');
       if (nonCartel.length) others = nonCartel;
     }
-    const dumbTown = bot.role === 'chitarist' || bot.role === 'cenzor' || bot.role === 'trombonist';
+    const dumbTown = !knobs.smartTown
+      && (bot.role === 'chitarist' || bot.role === 'cenzor' || bot.role === 'trombonist');
     const weights = others.map((p) => {
       if (knowledge[p.id] === 'cinstit') return 0.1;
       if (knowledge[p.id] === 'suspect' || knowledge[p.id] === 'debusolat') return 5;
       if (dumbTown) return 1;
-      return 1 + suspicionScore(state, bot, p) * 0.15;
+      return 1 + suspicionScore(state, bot, p) * knobs.suspicionWeight;
     });
     const target = weightedPick(others, weights, rng);
     if (target) state.votes[bot.id] = target.id;
