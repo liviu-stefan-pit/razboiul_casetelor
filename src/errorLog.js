@@ -3,7 +3,10 @@
 const fs = require('fs');
 const path = require('path');
 
-const DEFAULT_FILE = path.join(__dirname, '..', 'logs', 'error.log');
+// Serverless filesystems are read-only apart from /tmp.
+const DEFAULT_FILE = process.env.VERCEL
+  ? path.join('/tmp', 'error.log')
+  : path.join(__dirname, '..', 'logs', 'error.log');
 
 /**
  * Append one JSON line to the error log. Never throws to the caller.
