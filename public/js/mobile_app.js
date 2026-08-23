@@ -284,14 +284,16 @@ function renderNight() {
 function renderDay() {
   const you = view.you;
   const panel = $('day-panel');
-  const isDefense = view.phase === 'defense';
+  const isDefense = view.phase === 'defense' && you.alive;
   const isDay = view.phase === 'day' && you.alive;
   show(panel, isDay || isDefense);
   if (!isDay && !isDefense) return;
 
   const accused = view.defenseTarget;
   const prompt = $('day-prompt');
-  if (isDefense && accused) {
+  if (you.voteCancelled) {
+    prompt.textContent = 'Votul tău e anulat azi. Poți apăsa, dar urna nu se numără.';
+  } else if (isDefense && accused) {
     prompt.textContent = accused.id === you.id
       ? 'Ai 20–30 de secunde să te aperi. Votul încă se poate schimba.'
       : `${accused.name} se apără. Poți schimba votul dacă te convinge — sau dacă apare alt vinovat.`;
@@ -512,10 +514,6 @@ function render(next) {
 }
 
 $('join-btn').addEventListener('click', emitJoin);
-
-$('rematch-btn').addEventListener('click', () => {
-  socket.emit('rematch');
-});
 
 $('targets').addEventListener('click', (ev) => {
   const btn = ev.target.closest('[data-id]');

@@ -4,7 +4,7 @@ const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 const { makePlayer, makeState } = require('./fixtures');
 const { createPhaseRuntime, enterDay } = require('../src/phaseMachine');
-const { planDefenseVoteSwings, readSpeech } = require('../src/defenseVotes');
+const { planDefenseVoteSwings, readSpeech, applyVoteSwing } = require('../src/defenseVotes');
 const { ZERO_ANNOUNCE } = require('../src/announce');
 const { ensurePlayerMemory } = require('../src/botMemory');
 
@@ -59,6 +59,26 @@ describe('defense vote swings', () => {
       text: 'Pe mine? Io n-am omorât pe nimeni. Nu sunt eu, e curat la mine.',
     }, () => 0);
     assert.ok(swings.some((s) => s.botId === 'a' && s.targetId !== 'acc'));
+  });
+
+  it('hunt does not swing onto a dead player', () => {
+    const accused = lawyer('acc', 'Gina Basistă');
+    const botA = lawyer('a', 'Vali Playback');
+    const dead = lawyer('dead', 'Dan Șlagăr', { isBot: false });
+    dead.alive = false;
+    const extra = lawyer('x', 'Nicu Refren', { isBot: false });
+    const state = makeState([accused, botA, dead, extra], { phase: 'defense' });
+    state.defenseTargetId = 'acc';
+    state.votes = { acc: 'a', a: 'acc', x: 'acc' };
+    const swings = planDefenseVoteSwings(state, {
+      fromBot: true,
+      fromId: 'acc',
+      text: 'Nu eu. Votez Dan, e cartel, e vinovat.',
+      mentions: ['dead'],
+    }, () => 0);
+    assert.equal(swings.some((s) => s.targetId === 'dead'), false);
+    assert.equal(applyVoteSwing(state, { botId: 'a', targetId: 'dead' }), false);
+    assert.equal(state.votes.a, 'acc');
   });
 
   it('bots can switch onto someone newly incriminated', () => {

@@ -322,9 +322,9 @@ Prioritate la conflict SK vs Pirotehnist ultimii doi: dacă unul îl omoară pe 
 | `startGame` | `{}` | TV, doar în lobby |
 | `setGameMode` | `{ mode: 'festival'\|'concert_mic' }` | TV, doar în lobby; refuză `concert_mic` dacă sunt deja >10 oameni |
 | `nightAction` | `{ targetId?, action? }` | night |
-| `vote` | `{ targetId \| null }` | day (`null` = retrage) |
+| `vote` | `{ targetId \| null }` | day / defense (`null` = retrage) |
 | `chatMessage` | `{ channel: 'public'\|'mafia'\|'dead', text }` | canal permis |
-| `rematch` | `{}` | TV, gameover (Faza 6) |
+| `rematch` | `{}` | TV, doar gameover |
 | `debug` | `{ cmd, ... }` | TV, dacă `devMode` (Faza 6) |
 
 ### Server → Client

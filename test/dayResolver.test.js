@@ -2,7 +2,7 @@
 
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
-const { resolveVotes } = require('../src/dayResolver');
+const { resolveVotes, buildVoteTally } = require('../src/dayResolver');
 const { checkWin } = require('../src/winConditions');
 const { makePlayer, makeState, pid } = require('./fixtures');
 
@@ -79,6 +79,20 @@ describe('dayResolver', () => {
     const win = checkWin(result.newState);
     assert.deepEqual(win.winners, ['afon']);
     assert.equal(win.over, false);
+  });
+
+  it('buildVoteTally sortează descrescător și marchează acuzatul', () => {
+    const a = makePlayer('chitarist', { id: 'a', name: 'Ana' });
+    const b = makePlayer('chitarist', { id: 'b', name: 'Barbu' });
+    const c = makePlayer('cenzor', { id: 'c', name: 'Cora' });
+    const state = makeState([a, b, c]);
+    const tally = buildVoteTally(state, { a: 'b', b: 'c', c: 'b' });
+    assert.equal(tally[0].id, 'b');
+    assert.equal(tally[0].count, 3);
+    assert.equal(tally[0].accused, true);
+    assert.equal(tally[1].id, 'c');
+    assert.equal(tally[1].count, 1);
+    assert.equal(tally[1].accused, false);
   });
 
   it('consumă anulările de vot după zi', () => {

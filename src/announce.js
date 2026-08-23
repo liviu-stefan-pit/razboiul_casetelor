@@ -137,7 +137,7 @@ function publicSubjects(kind, subjects) {
 /**
  * Build a synced announcement payload. Roles only appear on lynch / morning.
  * @param {string} kind
- * @param {{ name?: string, prev?: string, role?: string, cause?: string, subjects?: object[] }} ctx
+ * @param {{ name?: string, prev?: string, role?: string, cause?: string, subjects?: object[], tally?: object[] }} ctx
  * @param {function} [rng]
  */
 function buildAnnouncement(kind, ctx = {}, rng = Math.random) {
@@ -181,6 +181,12 @@ function buildAnnouncement(kind, ctx = {}, rng = Math.random) {
     line,
     prevName: ctx.prev || null,
     subjects: publicSubjects(kind, subjects),
+    tally: Array.isArray(ctx.tally) ? ctx.tally.map((row) => ({
+      id: row.id || null,
+      name: row.name || '',
+      count: Number(row.count) || 0,
+      accused: !!row.accused,
+    })) : [],
   };
 }
 

@@ -11,7 +11,7 @@ const {
   shouldAbandonNoHumans,
 } = require('./gameState');
 const { resolveNight } = require('./nightResolver');
-const { resolveVotes, peekLynchTarget } = require('./dayResolver');
+const { resolveVotes, peekLynchTarget, buildVoteTally } = require('./dayResolver');
 const { checkWin, abandonWinners } = require('./winConditions');
 const { applyBotNightActions, applyBotDayChat, applyBotVotes, applyDefenseChat, followGodfatherTarget } = require('./bots');
 const { maybeBotLine } = require('./botChat');
@@ -533,6 +533,7 @@ function createPhaseRuntime(state, config, hooks = {}) {
         name: leader.name,
         prev: prev.name,
         subjects: [accusedSubject(leader)].filter(Boolean),
+        tally: buildVoteTally(state, state.votes),
       }, rng);
       enterAnnounceLive(announcement, () => enterDefenseLive(leader));
       return;
@@ -552,6 +553,7 @@ function createPhaseRuntime(state, config, hooks = {}) {
     const announcement = buildAnnouncement('accused', {
       name: accused.name,
       subjects: [accusedSubject(accused)].filter(Boolean),
+      tally: buildVoteTally(state, state.votes),
     }, rng);
     enterAnnounceLive(announcement, () => enterDefenseLive(accused));
   }
@@ -590,6 +592,7 @@ function createPhaseRuntime(state, config, hooks = {}) {
     if (state.phase !== 'day' && state.phase !== 'defense') return;
     clearTimers();
     if (state.phase === 'day') ensureBotVotes({ force: true });
+    const tally = buildVoteTally(state, state.votes);
     const result = resolveDayPhase(state, {
       deathsByRole,
       heatDecay: config.botChat && config.botChat.heatDecay,
@@ -605,6 +608,7 @@ function createPhaseRuntime(state, config, hooks = {}) {
       name: elim ? elim.name : '',
       role: elim ? formatRoleLabel(elim.role) : '',
       subjects: elim ? [lynchSubject(elim)] : [],
+      tally,
     }, rng);
     enterAnnounceLive(judgment, () => {
       const nightfall = buildAnnouncement('nightfall', {}, rng);

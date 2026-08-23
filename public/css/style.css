@@ -255,6 +255,32 @@ body.tv .announce-name { font-size: 2.4rem; }
   color: #666;
   font-size: 1.1rem;
 }
+.announce-tally {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+}
+.announce-tally li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.15rem 0;
+}
+.announce-tally-lead {
+  font-weight: bold;
+}
+.tv-tally {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.tv-tally li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.15rem 0;
+}
+.tv-tally-lead { font-weight: bold; }
 .announce-line { margin: 0.4rem 0; }
 .announce-reveal {
   margin: 0.5rem 0 0;

@@ -30,6 +30,21 @@ describe('announce picker', () => {
     assert.equal(a.subjects[0].name, 'Gina Basistă');
     assert.equal(a.subjects[0].role, undefined);
     assert.equal(a.subjects[0].roleName, undefined);
+    assert.deepEqual(a.tally, []);
+  });
+
+  it('păstrează tally-ul public fără roluri', () => {
+    const a = buildAnnouncement('no_lynch', {
+      tally: [
+        { id: 'gina', name: 'Gina Basistă', count: 4, accused: true, role: 'bisnitar' },
+        { id: 'dan', name: 'Dan Șlagăr', count: 4, accused: false },
+      ],
+    }, lock);
+    assert.equal(a.tally.length, 2);
+    assert.equal(a.tally[0].name, 'Gina Basistă');
+    assert.equal(a.tally[0].count, 4);
+    assert.equal(a.tally[0].accused, true);
+    assert.equal(Object.prototype.hasOwnProperty.call(a.tally[0], 'role'), false);
   });
 
   it('fills {prev} and {name} on retarget without roles', () => {

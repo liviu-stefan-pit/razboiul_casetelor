@@ -50,6 +50,40 @@ function renderList(target, players, dead) {
   }
 }
 
+function renderTally(view) {
+  const wrap = document.getElementById('tv-tally-wrap');
+  const list = document.getElementById('tv-tally');
+  if (!wrap || !list) return;
+  const voting = view.phase === 'day' || view.phase === 'defense';
+  wrap.hidden = !voting;
+  if (!voting) {
+    list.innerHTML = '';
+    return;
+  }
+  const counts = view.voteCounts || {};
+  const accusedId = view.defenseTarget && view.defenseTarget.id;
+  const rows = (view.players || [])
+    .filter((p) => p.alive && (counts[p.id] || 0) > 0)
+    .map((p) => ({
+      id: p.id,
+      name: p.name,
+      count: counts[p.id] || 0,
+      accused: p.id === accusedId,
+    }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'ro'));
+  list.innerHTML = '';
+  for (const row of rows) {
+    const li = document.createElement('li');
+    if (row.accused) li.className = 'tv-tally-lead';
+    const name = document.createElement('span');
+    name.textContent = row.name;
+    const count = document.createElement('span');
+    count.textContent = String(row.count);
+    li.append(name, count);
+    list.appendChild(li);
+  }
+}
+
 function renderJournal(target, events) {
   target.innerHTML = '';
   for (const ev of events || []) {
@@ -145,6 +179,7 @@ function render(next) {
     document.getElementById('dead-count').textContent = String(dead.length);
     renderList(document.getElementById('alive-list'), alive, false);
     renderList(document.getElementById('dead-list'), dead, true);
+    renderTally(view);
     renderJournal(document.getElementById('journal'), view.events);
     renderChat(document.getElementById('tv-chat'), view.chat);
   }

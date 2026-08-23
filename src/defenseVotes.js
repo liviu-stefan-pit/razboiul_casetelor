@@ -15,6 +15,12 @@ function resetDefenseSwings(state) {
   }
 }
 
+function livingTargetId(state, targetId) {
+  if (!targetId) return null;
+  const target = (state.players || []).find((p) => p.id === targetId && p.alive);
+  return target ? target.id : null;
+}
+
 function satDownIds(state, accusedId) {
   const out = new Set();
   for (const id of state.defenseHistory || []) {
@@ -151,9 +157,11 @@ function planDefenseVoteSwings(state, msg, rng, config) {
       if (bot.id === accusedId || current === accusedId) continue;
       nextId = accusedId;
     } else if (speech.kind === 'hunt') {
-      if (!speech.huntId || bot.id === speech.huntId || current === speech.huntId) continue;
-      nextId = speech.huntId;
+      const huntId = livingTargetId(state, speech.huntId);
+      if (!huntId || bot.id === huntId || current === huntId) continue;
+      nextId = huntId;
     }
+    nextId = livingTargetId(state, nextId);
     if (!nextId || nextId === bot.id) continue;
     if (left.includes(nextId)) continue;
     if (blocked.has(nextId)) continue;
@@ -180,8 +188,15 @@ function planDefenseVoteSwings(state, msg, rng, config) {
 
 function applyVoteSwing(state, swing) {
   if (!swing || !swing.botId) return false;
-  if (swing.targetId) state.votes[swing.botId] = swing.targetId;
-  else delete state.votes[swing.botId];
+  const bot = (state.players || []).find((p) => p.id === swing.botId && p.alive);
+  if (!bot) return false;
+  if (swing.targetId) {
+    const targetId = livingTargetId(state, swing.targetId);
+    if (!targetId || targetId === bot.id) return false;
+    state.votes[swing.botId] = targetId;
+  } else {
+    delete state.votes[swing.botId];
+  }
   return true;
 }
 

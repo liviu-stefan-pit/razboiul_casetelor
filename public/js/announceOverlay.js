@@ -31,6 +31,7 @@
     const names = root.querySelector('[data-announce="names"]');
     const line = root.querySelector('[data-announce="line"]');
     const reveal = root.querySelector('[data-announce="reveal"]');
+    const tally = root.querySelector('[data-announce="tally"]');
 
     text(kicker, announcement.title || KIND_LABELS[kind] || 'Anunț');
     text(line, announcement.line || '');
@@ -62,6 +63,22 @@
         .filter((s) => s.roleName || s.role)
         .map((s) => `${s.name}: ${s.roleName || s.role}`);
       text(reveal, bits.join(' · '));
+    }
+
+    if (tally) {
+      tally.innerHTML = '';
+      const rows = announcement.tally || [];
+      for (const row of rows) {
+        const li = document.createElement('li');
+        if (row.accused) li.className = 'announce-tally-lead';
+        const name = document.createElement('span');
+        name.textContent = row.name || '';
+        const count = document.createElement('span');
+        count.textContent = String(row.count || 0);
+        li.append(name, count);
+        tally.appendChild(li);
+      }
+      tally.hidden = !rows.length;
     }
   }
 

@@ -105,6 +105,7 @@ function buildPlayerView(state, playerId) {
       selfProtectedLastNight: !!me.selfProtectedLastNight,
       pendingNightAction: state.nightActions[me.id] || null,
       vote: state.votes[me.id] || null,
+      voteCancelled: (state.cancelledVoteIds || []).includes(me.id),
     },
     players: state.players.map((p) => publicPlayer(p, me, state)),
     voteCounts: (state.phase === 'day' || state.phase === 'defense')
@@ -280,10 +281,8 @@ function attachSocketHandlers(io, state, meta) {
     });
 
     socket.on('rematch', () => {
-      const isTv = state.tvSockets.has(socket.id);
-      const player = getPlayerBySocketId(state, socket.id);
-      if (!isTv && (!player || player.isBot)) {
-        socket.emit('error', { message: 'Doar TV-ul sau un jucător poate da rematch.' });
+      if (!state.tvSockets.has(socket.id)) {
+        socket.emit('error', { message: 'Doar TV-ul poate da rematch.' });
         return;
       }
       const result = runtime.rematch();

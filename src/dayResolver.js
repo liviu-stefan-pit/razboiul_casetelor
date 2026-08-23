@@ -34,6 +34,26 @@ function peekLynchTarget(state, votes) {
   return state.players.find((p) => p.id === leaders[0] && p.alive) || null;
 }
 
+function buildVoteTally(state, votes) {
+  const source = votes != null ? votes : state.votes;
+  const voteCounts = tallyVotes(state, source);
+  const accused = peekLynchTarget(state, source);
+  const accusedId = accused ? accused.id : null;
+  const rows = [];
+  for (const [id, count] of Object.entries(voteCounts)) {
+    if (!(count > 0)) continue;
+    const player = (state.players || []).find((p) => p.id === id);
+    rows.push({
+      id,
+      name: player ? player.name : id,
+      count,
+      accused: id === accusedId,
+    });
+  }
+  rows.sort((a, b) => b.count - a.count || String(a.name).localeCompare(String(b.name), 'ro'));
+  return rows;
+}
+
 function tallyVotes(state, votes = {}) {
   const voteCounts = {};
   const cancelled = new Set(state.cancelledVoteIds || []);
@@ -98,4 +118,5 @@ module.exports = {
   resolveVotes,
   tallyVotes,
   peekLynchTarget,
+  buildVoteTally,
 };

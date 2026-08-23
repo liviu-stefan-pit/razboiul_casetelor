@@ -317,5 +317,10 @@ describe('nightResolver', () => {
       samsar: { targetId: town.id },
     }));
     assert.deepEqual(result.newState.cancelledVoteIds, [town.id]);
+    const note = result.privateResults.find((r) => r.playerId === town.id);
+    assert.ok(note);
+    assert.equal(note.kind, 'vote_cancelled');
+    assert.match(note.text, /anulat/);
+    assert.equal(/samsar/i.test(note.text), false);
   });
 });

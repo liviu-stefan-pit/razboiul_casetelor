@@ -62,6 +62,10 @@ function formatProtectSuccess(targetName) {
   return `Azi-noapte scutul a ținut. ${targetName} a scăpat de atac.`;
 }
 
+function formatVoteCancelled() {
+  return 'Cineva ți-a anulat locul la huiduiala de azi. Poți vota, dar urna ta nu se numără.';
+}
+
 function formatNightFall() {
   return 'S-a tăiat curentul la Casa de Cultură. Se aude doar fâșâitul benzii.';
 }
@@ -103,6 +107,7 @@ module.exports = {
   formatDetect,
   formatLookout,
   formatProtectSuccess,
+  formatVoteCancelled,
   formatNightFall,
   formatMorning,
   formatWin,

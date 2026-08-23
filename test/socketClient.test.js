@@ -126,3 +126,66 @@ describe('socket payload (jucător viu)', () => {
     tv.disconnect();
   });
 });
+
+describe('rematch is TV-only', () => {
+  it('player rematch is refused; TV rematch returns to lobby', async () => {
+    const config = {
+      ...require('../config/game_config.json'),
+      nightDurationSec: 0.2,
+      dayDurationSec: 0.2,
+      defenseDurationSec: 0.1,
+      botVoteWindowSec: 0.05,
+    };
+    const app = express();
+    app.use(express.static(path.join(__dirname, '../public')));
+    const server = http.createServer(app);
+    const io = new Server(server);
+    const state = createGameState(config);
+    const runtime = attachSocketHandlers(io, state, {
+      joinUrl: 'http://127.0.0.1/',
+      qrDataUrl: '',
+      ip: '127.0.0.1',
+      port: 0,
+      config,
+    });
+
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const url = `http://127.0.0.1:${server.address().port}`;
+    const tv = ioc(url, { transports: ['websocket'] });
+    const mobile = ioc(url, { transports: ['websocket'] });
+
+    const tvReady = waitFor(tv, 'stateUpdate');
+    tv.emit('tvRegister');
+    await tvReady;
+    mobile.emit('join', { name: 'Gigel Sinteză' });
+    await waitFor(mobile, 'joined');
+    tv.emit('startGame');
+    let started = await waitFor(mobile, 'stateUpdate');
+    const deadline = Date.now() + 3000;
+    while (started.phase === 'lobby' && Date.now() < deadline) {
+      started = await waitFor(mobile, 'stateUpdate');
+    }
+    assert.notEqual(started.phase, 'lobby');
+
+    state.phase = 'gameover';
+    state.winners = ['cartel'];
+
+    const refused = waitFor(mobile, 'error');
+    mobile.emit('rematch');
+    const err = await refused;
+    assert.match(err.message, /TV/);
+    assert.equal(state.phase, 'gameover');
+
+    const back = waitFor(tv, 'stateUpdate');
+    tv.emit('rematch');
+    const lobby = await back;
+    assert.equal(state.phase, 'lobby');
+    assert.equal(lobby.phase, 'lobby');
+
+    mobile.disconnect();
+    tv.disconnect();
+    runtime.destroy();
+    io.close();
+    server.close();
+  });
+});

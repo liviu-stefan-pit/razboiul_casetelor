@@ -8,6 +8,7 @@ const {
   formatDetect,
   formatLookout,
   formatProtectSuccess,
+  formatVoteCancelled,
 } = require('./events');
 
 const RESULT_INNOCENT = 'Cinstit';
@@ -308,6 +309,11 @@ function resolveNight(state, actions = {}) {
     if (validTarget(samsar, target)) {
       recordVisit(newState, samsar.id, target.id);
       newState.cancelledVoteIds.push(target.id);
+      privateResults.push({
+        playerId: target.id,
+        kind: 'vote_cancelled',
+        text: formatVoteCancelled(),
+      });
     }
   }
 

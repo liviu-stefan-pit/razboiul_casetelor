@@ -111,6 +111,17 @@ describe('buildPlayerView / buildTvView', () => {
     }
   });
 
+  it('voteCancelled is only on the cancelled voter', () => {
+    const state = deckState({ phase: 'day', dayNumber: 2 });
+    const victim = state.players.find((p) => p.role === 'chitarist');
+    const other = state.players.find((p) => p.role === 'sunetist');
+    state.cancelledVoteIds = [victim.id];
+    const mine = buildPlayerView(state, victim.id);
+    const theirs = buildPlayerView(state, other.id);
+    assert.equal(mine.you.voteCancelled, true);
+    assert.equal(theirs.you.voteCancelled, false);
+  });
+
   it('rezultatele private apar doar la destinatar', () => {
     const state = deckState({ phase: 'day', dayNumber: 1 });
     const sunetist = state.players.find((p) => p.role === 'sunetist');
