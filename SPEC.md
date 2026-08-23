@@ -301,7 +301,7 @@ Prioritate la conflict SK vs Pirotehnist ultimii doi: dacă unul îl omoară pe 
 - Stare **doar pe server**. Clientul primește exclusiv proiecții prin `buildPlayerView(playerId)` / `buildTvView()`.
 - **Niciodată** nu se emite starea brută (roluri secrete vizibile în DevTools pentru jucători vii).
 - `playerId` (UUID) în `localStorage`; la reconnect reintră în același slot.
-- Deconectat > **45s** → `AFK`; boții îi joacă acțiunile până revine (Faza 6; până atunci reconnect e suficient).
+- Deconectat > **45s** (`afkTimeoutSec`) → `AFK`; boții îi joacă acțiunile de noapte și votul. La reconnect e imediat om din nou. TV-ul arată un punct discret de conexiune (conectat / deconectat / AFK) pe oamenii, nu pe boți.
 - Chat canale: `public` (ziua), `mafia` (noaptea, doar cartel), `dead` (permanent între eliminați; spectatorii văd toate rolurile).
 
 ### `buildPlayerView(playerId)` — principii
@@ -328,7 +328,19 @@ Prioritate la conflict SK vs Pirotehnist ultimii doi: dacă unul îl omoară pe 
 | `vote` | `{ targetId \| null }` | day / defense (`null` = retrage) |
 | `chatMessage` | `{ channel: 'public'\|'mafia'\|'dead', text }` | canal permis |
 | `rematch` | `{}` | TV, doar gameover |
-| `debug` | `{ cmd, ... }` | TV, dacă `devMode` (Faza 6) |
+| `debug` | `{ cmd, ... }` | TV, doar dacă `devMode` |
+
+`debug.cmd`:
+
+| cmd | Payload | Efect |
+|-----|---------|-------|
+| `skipPhase` | — | Termină imediat faza curentă (night / day / defense / announce) |
+| `forceRole` | `{ playerId, role }` | Schimbă rolul după START |
+| `fastMode` | `{ on? }` | Noapte 15s / zi 30s (`config.fastMode`); fără `on` = toggle |
+| `addBot` | — | Adaugă un bot (până la capul mesei) |
+| `removeBot` | — | Scoate ultimul bot |
+
+Payload-urile invalide sunt respinse; o excepție în handler sau în bucla de fază se scrie în `logs/error.log` și nu oprește procesul.
 
 ### Server → Client
 

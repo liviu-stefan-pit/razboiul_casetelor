@@ -11,7 +11,7 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <link rel="stylesheet" href="/css/tv.css?v=layout7">
+  <link rel="stylesheet" href="/css/tv.css?v=layout8">
 </head>
 <body class="tv" data-phase="lobby">
   <header class="tv-mast">
@@ -139,6 +139,23 @@
       </div>
     </div>
   </section>
+
+  <aside id="debug-panel" class="debug-panel" hidden>
+    <p class="debug-kicker">Debug</p>
+    <div class="debug-row">
+      <button type="button" id="dbg-skip" class="tv-btn">Sari faza</button>
+      <button type="button" id="dbg-fast" class="tv-btn" aria-pressed="false">Mod rapid</button>
+      <button type="button" id="dbg-add-bot" class="tv-btn">Adaugă bot</button>
+      <button type="button" id="dbg-remove-bot" class="tv-btn">Scoate bot</button>
+    </div>
+    <div class="debug-row">
+      <label class="debug-label" for="dbg-player">Jucător</label>
+      <select id="dbg-player"></select>
+      <label class="debug-label" for="dbg-role">Rol</label>
+      <select id="dbg-role"></select>
+      <button type="button" id="dbg-force" class="tv-btn">Forțează rol</button>
+    </div>
+  </aside>
 
   <script src="/js/theme.js"></script>
   <script src="/socket.io/socket.io.js"></script>

@@ -16,11 +16,11 @@ Implementare pe **fazele 1–7** (plus inserțiile 4.5, 4.6, 4.7, 4.8 și 4.9). 
 
 | Câmp | Valoare |
 |------|---------|
-| **Fază următoare** | Faza 6 |
-| **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3, Faza 4, Faza 4.5, Faza 4.6, Faza 4.7, Faza 4.8, Faza 4.9, Faza 5 |
-| **Ce merge deja** | Lobby + roles + game loop + bots + socket protocol + **full phone UI** + working TV + **template chat** + **game modes Festival (20) / Concert mic (10)** + **announce cards** + **one defense stand swap** + **rules/roles overlay** + **public deck counts** + **plain-language ending** + **dark/normal theme** + **1080p cassette TV** + **ToS-style announce motion**. 500-game simulator (both modes). `npm test` passes. |
-| **Cum se pornește** | `npm install && node server.js` — TV: `http://localhost:3000/tv.html`; telefon: QR sau `http://<IP>:3000/mobile.html`; teste: `npm test` |
-| **Proiect complet** | Nu |
+| **Fază următoare** | Faza 7 |
+| **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3, Faza 4, Faza 4.5, Faza 4.6, Faza 4.7, Faza 4.8, Faza 4.9, Faza 5, Faza 6 |
+| **Ce merge deja** | Full LAN party game: lobby, roles, bots, phone + TV, rematch, AFK takeover, debug panel (`devMode`), validated sockets, `README.md`. 500-game simulator. `npm test` passes. |
+| **Cum se pornește** | `npm install && node server.js` — TV: `http://localhost:3000/tv.html`; telefon: QR sau `http://<IP>:3000/mobile.html`; detalii: `README.md`; teste: `npm test` |
+| **Proiect complet** | Yes (LAN). Cloud / multi-room = Faza 7. |
 
 ---
 
@@ -262,13 +262,42 @@ Deviation from the plan:
 - One defense stand swap, decided when the first defense timer ends. A second leader change goes to judgment then night. After the swap, bots are spare-only (one `postSwapSwings`), no A→B→A, no piling onto `defenseHistory`.
 - Plain card overlay on TV and mobile. No new palette, fonts, or keyframes — those belong to Phase 5.
 
+### Phase 6 (2026-08-23)
+- AFK: disconnected human after `afkTimeoutSec` (45s) is marked `afk`; bots fill night actions and votes (`isBotControlled`). Reconnect clears AFK immediately. TV shows a small connection pip on humans only (on / off / AFK).
+- Rematch: TV **Joacă din nou** on gameover → `resetToLobby`, keep connected humans, drop bots. Second START works without a process restart (already wired in Phase 4/5; covered by tests).
+- Debug panel when `config.devMode` is true: `skipPhase`, `forceRole`, `fastMode` (night 15s / day 30s), `addBot` / `removeBot`. Hidden otherwise.
+- Robustness: every socket handler coerces payloads (`src/validate.js`) and is try/caught; exceptions go to `logs/error.log` (`src/errorLog.js`). Live phase timers and the abandon path are guarded so a thrown resolve cannot kill the process.
+- Tests: `test/afk.test.js`, `test/debug.test.js`, `test/robustness.test.js`. `npm test` 223/223.
+- README: Linux install, start, TV/phone, optional systemd, 20-role table, troubleshooting (firewall, phone cannot see the server, old TV browser).
+- Simulator `node test/simulate.js 500` (seed `19800823`):
+
+| Winner | Games | Rate | Phase 4.9 | Phase 4.6 | Phase 4.5 | Phase 3 (200) |
+|--------|-------|------|-----------|-----------|-----------|---------------|
+| brigada | 69 | 13.8% | 13.8% | 14.2% | 14.0% | 11.5% |
+| cartel | 216 | 43.2% | 49.2% | 53.0% | 52.8% | 47.5% |
+| solist | 157 | 31.4% | 26.8% | 25.6% | 29.4% | 32.5% |
+| pirotehnist | 23 | 4.6% | 5.0% | 7.0% | 3.4% | 7.5% |
+| afon | 124 | 24.8% | 26.4% | 28.2% | 29.8% | 29.0% |
+| draw | 35 | 7.0% | 5.2% | 0.2% | 0.4% | 1.0% |
+
+Average length: **8.46 days**. No main faction over ~55%. No balance tweak.
+
+Deviation from the plan:
+- Fast mode changes the *next* phase duration; skip the current phase if you want the short clock immediately.
+- AFK takeover is night actions + votes only (no bot chat in the human's name).
+
 ---
 
 ## Buguri și ajustări din testarea manuală
 
 _(Tu adaugi aici ce observi de pe telefon / TV. Faza următoare le preia.)_
 
-- (gol)
+Remaining known gaps (not blocking a LAN party):
+- Bots still do not react to explicit role claims or to being voted.
+- No bot reply when the insulted name is already dead.
+- No bot chat during night or announce cards.
+- Fast mode does not rewrite the timer already running for the current phase.
+- `forceRole` can create duplicate unique roles (debug only).
 
 ---
 
@@ -651,15 +680,15 @@ At the end: update MASTER_PLAN.md (Phase 5 DONE, journal, current state → phas
 
 ## Phase 6 — Robustness, debug tools, shipping
 
-**Status:** PENDING
+**Status:** DONE
 
 **Goal:** AFK→bot, rematch, debug panel, validation, balance, README.
 
 **Acceptance criteria:**
-- [ ] `npm test` + simulator pass
-- [ ] Two matches in a row without a server restart (rematch)
-- [ ] README is enough to run a party without opening the code
-- [ ] Balance tweaks (if any) recorded in the Journal
+- [x] `npm test` + simulator pass
+- [x] Two matches in a row without a server restart (rematch)
+- [x] README is enough to run a party without opening the code
+- [x] Balance tweaks (if any) recorded in the Journal
 
 ### Copy-paste prompt (Phase 6)
 

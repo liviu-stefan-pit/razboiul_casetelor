@@ -423,6 +423,23 @@ body.tv:not([data-phase="lobby"]) .tv-kicker { display: none; }
   opacity: 0.5;
   color: var(--muted);
 }
+.conn-pip {
+  position: absolute;
+  bottom: 0.22rem;
+  left: 0.28rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--paper);
+}
+.conn-pip[data-conn="off"] { background: var(--muted); }
+.conn-pip[data-conn="afk"] { background: var(--danger); }
+.tile .conn-pip {
+  left: auto;
+  right: 0.3rem;
+  bottom: 0.25rem;
+}
 
 .lobby-bar {
   display: flex;
@@ -897,6 +914,50 @@ body.tv[data-phase="announce"] .tv-rail-chat { flex: 1 1 30%; }
   .stat-v { font-size: 1.15rem; }
   .lobby-grid { grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); padding: 0.6rem 0.8rem; }
   .tv-board { grid-template-columns: minmax(0, 1fr) 17rem; padding: 0.4rem 0.6rem 0.55rem; }
+}
+
+.debug-panel {
+  position: fixed;
+  left: 0.8rem;
+  bottom: 0.8rem;
+  z-index: 20;
+  max-width: min(42rem, calc(100vw - 1.6rem));
+  padding: 0.45rem 0.65rem 0.55rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  font-size: 0.85rem;
+}
+.debug-kicker {
+  margin: 0 0 0.35rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+.debug-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+}
+.debug-label {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.debug-panel select {
+  max-width: 12rem;
+  background: var(--tile);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 0.2rem 0.35rem;
+  font: inherit;
+}
+.debug-panel .tv-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 a { color: var(--accent); }

@@ -108,7 +108,8 @@ describe('buildPlayerView / buildTvView', () => {
         assert.equal(p.role, undefined);
         assert.equal(p.faction, undefined);
       }
-      assert.equal(p.isBot, undefined);
+      assert.equal(typeof p.isBot, 'boolean');
+      assert.equal(p.afk, false);
     }
   });
 

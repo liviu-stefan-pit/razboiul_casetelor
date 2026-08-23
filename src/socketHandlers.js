@@ -1,7 +1,9 @@
 'use strict';
 
 const rolesJson = require('../config/roles.json');
-const { getRole, formatRoleLabel, getDeckSummary } = require('./roles');
+const { getRole, formatRoleLabel, getDeckSummary, ROLES } = require('./roles');
+const { logError } = require('./errorLog');
+const { asObject, asString, asOptionalId, asBool, asChannel } = require('./validate');
 const { publicRules, playerWon, reasonText, winLabelsMap, killedByList, formatSaved } = require('./rulesCopy');
 const { tallyVotes } = require('./dayResolver');
 const { createPhaseRuntime, gameOverPayload } = require('./phaseMachine');
@@ -47,6 +49,7 @@ function publicPlayer(p, viewer, state) {
     name: p.name,
     alive: p.alive,
     connected: p.connected,
+    afk: !!p.afk,
     revealedRole: p.revealedRole || null,
     revealedRoleName: p.revealedRole ? roleDisplayName(p.revealedRole) : null,
     mentionAliases: mentionAliases(p.name),
@@ -68,8 +71,8 @@ function publicPlayer(p, viewer, state) {
     base.lastNightSaved = true;
     base.savedHow = formatSaved();
   }
-  if (state.phase === 'lobby') {
-    base.isBot = p.isBot;
+  if (state.phase === 'lobby' || !viewer) {
+    base.isBot = !!p.isBot;
   }
   const showSecrets =
     state.phase === 'gameover' ||
@@ -112,6 +115,7 @@ function buildPlayerView(state, playerId) {
       name: me.name,
       alive: me.alive,
       connected: me.connected,
+      afk: !!me.afk,
       isBot: me.isBot,
       role: me.role,
       faction: me.faction,
@@ -225,6 +229,11 @@ function buildTvView(state, meta) {
     winLabels: winLabelsMap(),
     rules: publicRules(),
     deck: getDeckSummary(state.gameMode),
+    devMode: !!(meta.config && meta.config.devMode),
+    fastMode: !!state.fastMode,
+    debugRoles: (meta.config && meta.config.devMode)
+      ? ROLES.map((r) => ({ id: r.id, name: r.name }))
+      : undefined,
   };
 }
 
@@ -293,16 +302,28 @@ function attachSocketHandlers(io, state, meta) {
     },
   });
 
+  function attachHandler(socket, event, fn) {
+    socket.on(event, (payload) => {
+      try {
+        fn(payload);
+      } catch (err) {
+        logError(err, { event, socketId: socket.id });
+        socket.emit('error', { message: 'Cerere invalidă.' });
+      }
+    });
+  }
+
   io.on('connection', (socket) => {
-    socket.on('tvRegister', () => {
+    attachHandler(socket, 'tvRegister', () => {
       state.tvSockets.add(socket.id);
       emitView(socket, state, meta);
     });
 
-    socket.on('join', (payload = {}) => {
+    attachHandler(socket, 'join', (raw) => {
+      const payload = asObject(raw);
       const result = joinPlayer(state, {
-        name: payload.name,
-        playerId: payload.playerId,
+        name: asString(payload.name, 24) || undefined,
+        playerId: asOptionalId(payload.playerId),
         socketId: socket.id,
       });
       if (!result.ok) {
@@ -316,13 +337,13 @@ function attachSocketHandlers(io, state, meta) {
       broadcastViews(io, state, meta);
     });
 
-    socket.on('setGameMode', (payload = {}) => {
+    attachHandler(socket, 'setGameMode', (raw) => {
       if (!state.tvSockets.has(socket.id)) {
         socket.emit('error', { message: 'Doar TV-ul poate schimba modul.' });
         return;
       }
-      const mode = payload && typeof payload === 'object' ? payload.mode : null;
-      const result = setGameMode(state, mode, config);
+      const mode = asString(asObject(raw).mode, 32);
+      const result = setGameMode(state, mode || null, config);
       if (!result.ok) {
         socket.emit('error', { message: result.message });
         return;
@@ -330,12 +351,12 @@ function attachSocketHandlers(io, state, meta) {
       broadcastViews(io, state, meta);
     });
 
-    socket.on('kickPlayer', (payload = {}) => {
+    attachHandler(socket, 'kickPlayer', (raw) => {
       if (!state.tvSockets.has(socket.id)) {
         socket.emit('error', { message: 'Doar TV-ul poate scoate jucători.' });
         return;
       }
-      const playerId = payload && typeof payload === 'object' ? payload.playerId : null;
+      const playerId = asOptionalId(asObject(raw).playerId);
       const result = kickPlayer(state, playerId);
       if (!result.ok) {
         socket.emit('error', { message: result.message });
@@ -350,7 +371,7 @@ function attachSocketHandlers(io, state, meta) {
       broadcastViews(io, state, meta);
     });
 
-    socket.on('startGame', () => {
+    attachHandler(socket, 'startGame', () => {
       if (!state.tvSockets.has(socket.id)) {
         socket.emit('error', { message: 'Doar TV-ul poate porni jocul.' });
         return;
@@ -361,7 +382,7 @@ function attachSocketHandlers(io, state, meta) {
       }
     });
 
-    socket.on('rematch', () => {
+    attachHandler(socket, 'rematch', () => {
       if (!state.tvSockets.has(socket.id)) {
         socket.emit('error', { message: 'Doar TV-ul poate da rematch.' });
         return;
@@ -372,37 +393,66 @@ function attachSocketHandlers(io, state, meta) {
       }
     });
 
-    socket.on('nightAction', (payload = {}) => {
+    attachHandler(socket, 'debug', (raw) => {
+      if (!state.tvSockets.has(socket.id)) {
+        socket.emit('error', { message: 'Doar TV-ul poate folosi debug.' });
+        return;
+      }
+      if (!config.devMode) {
+        socket.emit('error', { message: 'devMode e oprit.' });
+        return;
+      }
+      const payload = asObject(raw);
+      const cmd = asString(payload.cmd, 40);
+      const result = runtime.debug(cmd, {
+        playerId: asOptionalId(payload.playerId),
+        role: asString(payload.role || payload.roleId, 40),
+        on: payload.on == null ? undefined : asBool(payload.on),
+      });
+      if (!result || !result.ok) {
+        socket.emit('error', { message: (result && result.message) || 'Comandă debug eșuată.' });
+      }
+    });
+
+    attachHandler(socket, 'nightAction', (raw) => {
       const player = getPlayerBySocketId(state, socket.id);
       if (!player) {
         socket.emit('error', { message: 'Nu ești în joc.' });
         return;
       }
-      const data = payload && typeof payload === 'object' ? payload : {};
-      const error = runtime.submitNightAction(player.id, data);
+      const data = asObject(raw);
+      const error = runtime.submitNightAction(player.id, {
+        targetId: asOptionalId(data.targetId),
+        action: asString(data.action, 24) || undefined,
+      });
       if (error) socket.emit('error', { message: error });
     });
 
-    socket.on('vote', (payload = {}) => {
+    attachHandler(socket, 'vote', (raw) => {
       const player = getPlayerBySocketId(state, socket.id);
       if (!player) {
         socket.emit('error', { message: 'Nu ești în joc.' });
         return;
       }
-      const targetId = payload && typeof payload === 'object' ? payload.targetId : undefined;
-      const error = runtime.submitVote(player.id, targetId === undefined ? null : targetId);
+      const data = asObject(raw);
+      const rawTarget = data.targetId;
+      const targetId = rawTarget === null || rawTarget === undefined
+        ? null
+        : asOptionalId(rawTarget);
+      const error = runtime.submitVote(player.id, targetId);
       if (error) socket.emit('error', { message: error });
     });
 
-    socket.on('chatMessage', (payload = {}) => {
+    attachHandler(socket, 'chatMessage', (raw) => {
       const player = getPlayerBySocketId(state, socket.id);
       if (!player) {
         socket.emit('error', { message: 'Nu ești în joc.' });
         return;
       }
-      const channel = payload && payload.channel;
-      const text = String((payload && payload.text) || '').trim().slice(0, MAX_CHAT);
-      if (!text) return;
+      const data = asObject(raw);
+      const channel = asChannel(data.channel);
+      const text = asString(data.text, MAX_CHAT);
+      if (!text || !channel) return;
       const allowed = allowedChatChannels(state, player);
       if (!allowed.includes(channel)) {
         socket.emit('error', { message: 'Canal de chat nepermis acum.' });
@@ -426,8 +476,12 @@ function attachSocketHandlers(io, state, meta) {
     });
 
     socket.on('disconnect', () => {
-      markDisconnected(state, socket.id);
-      broadcastViews(io, state, meta);
+      try {
+        markDisconnected(state, socket.id);
+        broadcastViews(io, state, meta);
+      } catch (err) {
+        logError(err, { event: 'disconnect', socketId: socket.id });
+      }
     });
   });
 

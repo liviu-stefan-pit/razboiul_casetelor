@@ -28,6 +28,8 @@ function createPlayer({ name, isBot = false, id = null }) {
     isBot,
     socketId: null,
     connected: false,
+    afk: false,
+    disconnectedAt: null,
     alive: true,
     role: null,
     faction: null,
@@ -134,7 +136,12 @@ function createGameState(config) {
     visits: {},
     afonWon: false,
     botMemory: null,
+    fastMode: false,
   };
+}
+
+function isBotControlled(player) {
+  return !!(player && (player.isBot || player.afk));
 }
 
 function getPlayerById(state, playerId) {
@@ -216,6 +223,9 @@ function tryRename(state, player, proposed) {
 function joinPlayer(state, { name, playerId, socketId }) {
   const bySocket = getPlayerBySocketId(state, socketId);
   if (bySocket) {
+    bySocket.connected = true;
+    bySocket.afk = false;
+    bySocket.disconnectedAt = null;
     tryRename(state, bySocket, name);
     return { ok: true, player: bySocket, reconnected: true };
   }
@@ -224,6 +234,8 @@ function joinPlayer(state, { name, playerId, socketId }) {
   if (existing) {
     existing.socketId = socketId;
     existing.connected = true;
+    existing.afk = false;
+    existing.disconnectedAt = null;
     tryRename(state, existing, name);
     return { ok: true, player: existing, reconnected: true };
   }
@@ -266,9 +278,79 @@ function markDisconnected(state, socketId) {
   if (player && player.socketId === socketId) {
     player.connected = false;
     player.socketId = null;
+    player.disconnectedAt = Date.now();
     return player;
   }
   return null;
+}
+
+/**
+ * Mark disconnected humans AFK after timeoutMs. Does not play actions.
+ */
+function sweepAfkPlayers(state, now = Date.now(), timeoutMs = 45000) {
+  const marked = [];
+  const limit = timeoutMs != null ? Number(timeoutMs) : 45000;
+  const t = now != null ? now : Date.now();
+  for (const player of state.players) {
+    if (player.isBot || player.afk || player.connected) continue;
+    if (player.disconnectedAt == null) continue;
+    if (t - player.disconnectedAt >= limit) {
+      player.afk = true;
+      marked.push(player);
+    }
+  }
+  return marked;
+}
+
+function addOneBot(state, rng = Math.random) {
+  if (state.players.length >= state.playerCount) {
+    return { ok: false, message: 'Masa e plină.' };
+  }
+  const used = usedNameSet(state.players);
+  const available = shuffle(names.filter((n) => !used.has(n.toLowerCase())), rng);
+  const botName = available[0] || `Bot ${state.players.length + 1}`;
+  const bot = createPlayer({ name: botName, isBot: true });
+  bot.connected = true;
+  if (state.phase !== 'lobby') {
+    bot.role = 'chitarist';
+    bot.faction = 'brigada';
+    bot.memory = {
+      lastNight: null,
+      knowledge: {},
+      beliefs: {},
+      reactsToday: 0,
+      lastReactAt: 0,
+      stance: null,
+    };
+  }
+  state.players.push(bot);
+  return { ok: true, player: bot };
+}
+
+function removeOneBot(state) {
+  let idx = -1;
+  for (let i = state.players.length - 1; i >= 0; i--) {
+    if (state.players[i].isBot) {
+      idx = i;
+      break;
+    }
+  }
+  if (idx < 0) return { ok: false, message: 'Niciun bot de scos.' };
+  const [bot] = state.players.splice(idx, 1);
+  if (state.nightActions) delete state.nightActions[bot.id];
+  if (state.votes) delete state.votes[bot.id];
+  return { ok: true, player: bot };
+}
+
+function forcePlayerRole(state, playerId, roleId) {
+  const player = getPlayerById(state, playerId);
+  if (!player) return { ok: false, message: 'Jucător inexistent.' };
+  const meta = getRole(roleId);
+  if (!meta) return { ok: false, message: 'Rol necunoscut.' };
+  player.role = roleId;
+  player.faction = meta.faction;
+  if (!player.alive) player.revealedRole = roleId;
+  return { ok: true, player };
 }
 
 function fillBots(state, rng = Math.random) {
@@ -323,6 +405,8 @@ function resetToLobby(state) {
     player.selfProtectedLastNight = false;
     player.memory = { lastNight: null, knowledge: {} };
     player.persona = null;
+    player.afk = false;
+    if (player.connected) player.disconnectedAt = null;
   }
   state.phase = 'lobby';
   state.dayNumber = 0;
@@ -398,6 +482,11 @@ module.exports = {
   joinPlayer,
   kickPlayer,
   markDisconnected,
+  sweepAfkPlayers,
+  isBotControlled,
+  addOneBot,
+  removeOneBot,
+  forcePlayerRole,
   fillBots,
   startGame,
   allocateName,

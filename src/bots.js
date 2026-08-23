@@ -4,7 +4,7 @@ const { getRole } = require('./roles');
 const { shuffle } = require('./roleAssignment');
 const { tallyVotes, peekLynchTarget } = require('./dayResolver');
 const { runBotChatWave, maybeBotLine } = require('./botChat');
-const { pushChat } = require('./gameState');
+const { pushChat, isBotControlled } = require('./gameState');
 const { noteChat, suspicionScore, weightedPick, lastAccuser } = require('./botMemory');
 const { pickBeliefTarget } = require('./botBelief');
 const { getPersona } = require('./botPersona');
@@ -159,7 +159,7 @@ function chooseNightAction(state, actor, rng, { mafiaTarget } = {}) {
 function followGodfatherTarget(state, targetId) {
   if (!targetId) return;
   for (const player of state.players) {
-    if (!player.isBot || !player.alive || player.faction !== 'cartel') continue;
+    if (!isBotControlled(player) || !player.alive || player.faction !== 'cartel') continue;
     if (player.role === 'bisnitar') continue;
     const meta = getRole(player.role);
     if (!meta || !meta.nightAction) continue;
@@ -167,14 +167,20 @@ function followGodfatherTarget(state, targetId) {
   }
 }
 
-function applyBotNightActions(state, rng, config) {
+function applyBotNightActions(state, rng, config, opts = {}) {
   if (config && config.botChat) state._botChatCfg = config.botChat;
+  const onlyIds = opts.onlyIds || null;
+  const allow = (p) => {
+    if (!p || !p.alive || !isBotControlled(p)) return false;
+    if (onlyIds && !onlyIds.has(p.id)) return false;
+    return true;
+  };
   const gf = state.players.find((p) => p.role === 'bisnitar');
   let mafiaTarget = null;
 
   if (gf && gf.alive && state.nightActions[gf.id] && state.nightActions[gf.id].targetId) {
     mafiaTarget = state.nightActions[gf.id].targetId;
-  } else if (gf && gf.alive && gf.isBot) {
+  } else if (gf && allow(gf)) {
     const action = chooseNightAction(state, gf, rng, { mafiaTarget: null });
     if (action) {
       state.nightActions[gf.id] = action;
@@ -183,8 +189,9 @@ function applyBotNightActions(state, rng, config) {
   }
 
   for (const bot of state.players) {
-    if (!bot.isBot || !bot.alive) continue;
+    if (!allow(bot)) continue;
     if (bot.role === 'bisnitar') continue;
+    if (state.nightActions[bot.id]) continue;
     const action = chooseNightAction(state, bot, rng, { mafiaTarget });
     if (action) state.nightActions[bot.id] = action;
   }
@@ -275,7 +282,13 @@ function concertMicTownCaucusTarget(state, rng) {
 function applyBotVotes(state, rng, opts = {}) {
   const knobs = voteKnobs(state);
   const caucus = knobs.townCaucus ? concertMicTownCaucusTarget(state, rng) : null;
-  const bots = shuffle(state.players.filter((p) => p.isBot && p.alive), rng);
+  const onlyIds = opts.onlyIds || null;
+  const bots = shuffle(state.players.filter((p) => {
+    if (!p.alive || !isBotControlled(p)) return false;
+    if (onlyIds && !onlyIds.has(p.id)) return false;
+    if (state.votes[p.id]) return false;
+    return true;
+  }), rng);
   for (const bot of bots) {
     const roll = rng();
     if (!opts.force && roll < 0.1) continue;

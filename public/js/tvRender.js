@@ -90,6 +90,15 @@
     return winners[0] || 'draw';
   }
 
+  function appendConnPip(parent, p) {
+    if (!parent || !p || p.isBot) return;
+    const pip = el('span', 'conn-pip');
+    const conn = p.afk ? 'afk' : (p.connected === false ? 'off' : 'on');
+    pip.dataset.conn = conn;
+    pip.title = p.afk ? 'AFK' : (p.connected === false ? 'Deconectat' : 'Conectat');
+    parent.appendChild(pip);
+  }
+
   function fillRoster(root, players, playerCount) {
     if (!root) return;
     clear(root);
@@ -111,6 +120,7 @@
         kick.setAttribute('aria-label', `Scoate pe ${p.name}`);
         slot.appendChild(kick);
         if (p.connected === false) slot.classList.add('is-off');
+        appendConnPip(slot, p);
       }
       root.appendChild(slot);
     }
@@ -137,6 +147,7 @@
       tile.dataset.id = p.id;
       if (!p.alive) tile.classList.add('is-dead');
       if (p.connected === false) tile.classList.add('is-off');
+      appendConnPip(tile, p);
       if (p.lastNightSaved) tile.classList.add('is-saved');
       if (accusedId && p.id === accusedId) tile.classList.add('is-accused');
       if (uniqueLead && p.id === uniqueLead) tile.classList.add('is-leader');

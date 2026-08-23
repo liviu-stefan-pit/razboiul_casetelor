@@ -219,6 +219,45 @@ function render(next) {
 
   const overlay = document.getElementById('tv-deck-overlay');
   if (overlay && !overlay.hidden) RulesPanel.fillColumn(document.getElementById('tv-deck-body'), view);
+  syncDebug(view);
+}
+
+function fillSelect(sel, items, valueKey, labelKey, keep) {
+  if (!sel) return;
+  const prev = keep || sel.value;
+  sel.innerHTML = '';
+  for (const item of items || []) {
+    const opt = document.createElement('option');
+    opt.value = item[valueKey];
+    opt.textContent = item[labelKey];
+    sel.appendChild(opt);
+  }
+  if (prev && [...sel.options].some((o) => o.value === prev)) sel.value = prev;
+}
+
+function syncDebug(next) {
+  const panel = document.getElementById('debug-panel');
+  if (!panel) return;
+  const on = !!(next && next.devMode);
+  panel.hidden = !on;
+  if (!on) return;
+  const fast = document.getElementById('dbg-fast');
+  if (fast) {
+    fast.setAttribute('aria-pressed', next.fastMode ? 'true' : 'false');
+    fast.textContent = next.fastMode ? 'Mod rapid: ON' : 'Mod rapid';
+  }
+  fillSelect(
+    document.getElementById('dbg-player'),
+    (next.players || []).map((p) => ({ id: p.id, name: p.name })),
+    'id',
+    'name',
+  );
+  fillSelect(
+    document.getElementById('dbg-role'),
+    next.debugRoles || [],
+    'id',
+    'name',
+  );
 }
 
 socket.on('connect', () => {
@@ -280,6 +319,33 @@ document.getElementById('mode-row').addEventListener('click', (ev) => {
 document.getElementById('rematch-btn').addEventListener('click', () => {
   socket.emit('rematch');
 });
+
+function emitDebug(cmd, extra) {
+  socket.emit('debug', Object.assign({ cmd }, extra || {}));
+}
+
+const dbgSkip = document.getElementById('dbg-skip');
+if (dbgSkip) dbgSkip.addEventListener('click', () => emitDebug('skipPhase'));
+const dbgFast = document.getElementById('dbg-fast');
+if (dbgFast) {
+  dbgFast.addEventListener('click', () => {
+    const on = dbgFast.getAttribute('aria-pressed') !== 'true';
+    emitDebug('fastMode', { on });
+  });
+}
+const dbgAdd = document.getElementById('dbg-add-bot');
+if (dbgAdd) dbgAdd.addEventListener('click', () => emitDebug('addBot'));
+const dbgRemove = document.getElementById('dbg-remove-bot');
+if (dbgRemove) dbgRemove.addEventListener('click', () => emitDebug('removeBot'));
+const dbgForce = document.getElementById('dbg-force');
+if (dbgForce) {
+  dbgForce.addEventListener('click', () => {
+    const playerId = document.getElementById('dbg-player').value;
+    const role = document.getElementById('dbg-role').value;
+    if (!playerId || !role) return;
+    emitDebug('forceRole', { playerId, role });
+  });
+}
 
 function bindDeckToggle(id) {
   const btn = document.getElementById(id);
