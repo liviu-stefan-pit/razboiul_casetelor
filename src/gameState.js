@@ -26,6 +26,7 @@ function createPlayer({ name, isBot = false, id = null }) {
     id: id || crypto.randomUUID(),
     name,
     isBot,
+    token: crypto.randomBytes(16).toString('hex'),
     socketId: null,
     connected: false,
     afk: false,
@@ -118,7 +119,11 @@ function createGameState(config) {
     maxDays: config.maxDays != null ? config.maxDays : 20,
     players: [],
     events: [],
-    tvSockets: new Set(),
+    tvIds: [],
+    roomCode: null,
+    hostToken: null,
+    schedule: [],
+    announceNext: null,
     nightActions: {},
     votes: {},
     chat: { public: [], mafia: [], dead: [] },
@@ -138,6 +143,28 @@ function createGameState(config) {
     botMemory: null,
     fastMode: false,
   };
+}
+
+function ensureTvIds(state) {
+  if (!Array.isArray(state.tvIds)) state.tvIds = [];
+  return state.tvIds;
+}
+
+function addTv(state, tvId) {
+  if (!tvId) return;
+  const list = ensureTvIds(state);
+  if (!list.includes(tvId)) list.push(tvId);
+}
+
+function hasTv(state, tvId) {
+  if (!tvId) return false;
+  return ensureTvIds(state).includes(tvId);
+}
+
+function removeTv(state, tvId) {
+  if (!tvId || !Array.isArray(state.tvIds)) return;
+  const idx = state.tvIds.indexOf(tvId);
+  if (idx >= 0) state.tvIds.splice(idx, 1);
 }
 
 function isBotControlled(player) {
@@ -273,7 +300,7 @@ function kickPlayer(state, playerId) {
 }
 
 function markDisconnected(state, socketId) {
-  state.tvSockets.delete(socketId);
+  removeTv(state, socketId);
   const player = getPlayerBySocketId(state, socketId);
   if (player && player.socketId === socketId) {
     player.connected = false;
@@ -385,6 +412,8 @@ function resetLoopFields(state) {
   state.visits = {};
   state.afonWon = false;
   state.events = [];
+  state.schedule = [];
+  state.announceNext = null;
   delete state._botsVoted;
 }
 
@@ -489,6 +518,9 @@ module.exports = {
   forcePlayerRole,
   fillBots,
   startGame,
+  addTv,
+  hasTv,
+  removeTv,
   allocateName,
   humanCount,
   hadHuman,

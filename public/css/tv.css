@@ -325,6 +325,13 @@ body.tv:not([data-phase="lobby"]) .tv-kicker { display: none; }
   word-break: break-all;
   color: var(--accent);
 }
+.room-code {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 3.2rem;
+  letter-spacing: 0.28em;
+  color: var(--accent);
+}
 .tv-label {
   margin: 0;
   font-size: 0.78rem;

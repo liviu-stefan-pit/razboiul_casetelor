@@ -1,6 +1,10 @@
 'use strict';
 
-const socket = io();
+const roomCode = (window.RealtimeClient && RealtimeClient.roomFromUrl()) || '';
+if (!roomCode) {
+  location.replace('/');
+}
+const socket = RealtimeClient.connect({ role: 'tv', room: roomCode });
 
 const PHASE_LABELS = {
   lobby: 'Lobby',
@@ -161,6 +165,8 @@ function render(next) {
   const total = view.playerCount || 0;
   if (view.qrDataUrl) document.getElementById('qr').src = view.qrDataUrl;
   if (view.joinUrl) document.getElementById('join-url').textContent = view.joinUrl;
+  const codeNode = document.getElementById('room-code');
+  if (codeNode) codeNode.textContent = view.roomCode || roomCode || '—';
 
   document.getElementById('count').textContent = `${n}/${total}`;
   const modeLabel = document.getElementById('mode-label');

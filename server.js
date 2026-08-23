@@ -5,11 +5,18 @@ const path = require('path');
 const os = require('os');
 const express = require('express');
 const { Server } = require('socket.io');
-const QRCode = require('qrcode');
 
 const config = require('./config/game_config.json');
 const { createGameState } = require('./src/gameState');
-const { attachSocketHandlers } = require('./src/socketHandlers');
+const { attachSocketHandlers, makeRuntimeHooks } = require('./src/socketHandlers');
+const { createPhaseRuntime } = require('./src/phaseMachine');
+const { createMemoryStore } = require('./src/store/roomStore');
+const { createMemoryBus } = require('./src/realtime/memoryBus');
+const { createRoomRecord, normalizeCode, isValidCode } = require('./src/rooms');
+const { mountApi, joinUrlFor, qrFor } = require('./src/httpHandlers');
+const { publicUrlFrom, realtimeMode } = require('./src/cloudDeps');
+
+const DEFAULT_ROOM = 'LOCL';
 
 function getLanIp() {
   const nets = os.networkInterfaces();
@@ -39,20 +46,90 @@ async function boot() {
   const server = http.createServer(app);
   const io = new Server(server);
 
+  app.use(express.json({ limit: '200kb' }));
   app.use(express.static(path.join(__dirname, 'public')));
 
   const port = config.port;
   const ip = getLanIp();
-  const joinUrl = `http://${ip}:${port}/`;
-  const qrDataUrl = await QRCode.toDataURL(joinUrl);
+  const publicUrl = publicUrlFrom(process.env) || `http://${ip}:${port}`;
+  const store = createMemoryStore();
+  const runtimes = new Map();
+  const qrByCode = new Map();
 
-  const state = createGameState(config);
-  attachSocketHandlers(io, state, { joinUrl, qrDataUrl, ip, port, config });
+  function roomMeta(state) {
+    const code = state && state.roomCode;
+    const cached = (code && qrByCode.get(code)) || {};
+    return {
+      joinUrl: cached.joinUrl || (code ? joinUrlFor(publicUrl, code) : `${publicUrl}/mobile.html`),
+      qrDataUrl: cached.qrDataUrl || '',
+      ip,
+      port,
+      config,
+    };
+  }
+
+  async function fillQr(state) {
+    if (!state || !state.roomCode) return;
+    const url = joinUrlFor(publicUrl, state.roomCode);
+    const data = await qrFor(url);
+    qrByCode.set(state.roomCode, { joinUrl: url, qrDataUrl: data });
+  }
+
+  function ensureRuntime(state) {
+    if (!state || !state.roomCode) return null;
+    if (runtimes.has(state.roomCode)) return runtimes.get(state.roomCode);
+    const runtime = createPhaseRuntime(state, config, makeRuntimeHooks(io, state, roomMeta(state)));
+    runtimes.set(state.roomCode, runtime);
+    return runtime;
+  }
+
+  const local = createRoomRecord(config, { code: DEFAULT_ROOM, hostToken: 'local-host' });
+  store.save(DEFAULT_ROOM, local.state);
+  ensureRuntime(local.state);
+  await fillQr(local.state);
+
+  const bus = createMemoryBus({
+    io,
+    getState: (code) => store.load(code),
+    allStates: () => store.list().map((code) => store.load(code)).filter(Boolean),
+  });
+
+  const deps = {
+    store,
+    bus,
+    config,
+    publicUrl,
+    realtime: realtimeMode(),
+    ip,
+    port,
+    onRoomCreated(state) {
+      ensureRuntime(state);
+      fillQr(state);
+    },
+    onMutated() {},
+  };
+
+  mountApi(app, deps);
+
+  attachSocketHandlers(io, local.state, roomMeta(local.state), {
+    runtime: runtimes.get(DEFAULT_ROOM),
+    resolveContext(socket) {
+      const raw = (socket.handshake.query && socket.handshake.query.room) || DEFAULT_ROOM;
+      const code = isValidCode(normalizeCode(raw)) ? normalizeCode(raw) : DEFAULT_ROOM;
+      const state = store.load(code);
+      if (!state) return { state: local.state, runtime: runtimes.get(DEFAULT_ROOM), meta: roomMeta(local.state) };
+      return {
+        state,
+        runtime: ensureRuntime(state),
+        meta: roomMeta(state),
+      };
+    },
+  });
 
   server.listen(port, '0.0.0.0', () => {
-    console.log(`Războiul Casetelor — http://${ip}:${port}/`);
-    console.log(`TV:        http://localhost:${port}/tv.html`);
-    console.log(`Join URL:  ${joinUrl}`);
+    console.log(`Războiul Casetelor — ${publicUrl}/`);
+    console.log(`TV:        ${publicUrl}/tv.html?room=${DEFAULT_ROOM}`);
+    console.log(`Join URL:  ${joinUrlFor(publicUrl, DEFAULT_ROOM)}`);
   });
 }
 

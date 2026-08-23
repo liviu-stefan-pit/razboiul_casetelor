@@ -16,11 +16,11 @@ Implementare pe **fazele 1–7** (plus inserțiile 4.5, 4.6, 4.7, 4.8 și 4.9). 
 
 | Câmp | Valoare |
 |------|---------|
-| **Fază următoare** | Faza 7 |
-| **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3, Faza 4, Faza 4.5, Faza 4.6, Faza 4.7, Faza 4.8, Faza 4.9, Faza 5, Faza 6 |
-| **Ce merge deja** | Full LAN party game: lobby, roles, bots, phone + TV, rematch, AFK takeover, debug panel (`devMode`), validated sockets, `README.md`. 500-game simulator. `npm test` passes. |
-| **Cum se pornește** | `npm install && node server.js` — TV: `http://localhost:3000/tv.html`; telefon: QR sau `http://<IP>:3000/mobile.html`; detalii: `README.md`; teste: `npm test` |
-| **Proiect complet** | Yes (LAN). Cloud / multi-room = Faza 7. |
+| **Fază următoare** | none |
+| **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3, Faza 4, Faza 4.5, Faza 4.6, Faza 4.7, Faza 4.8, Faza 4.9, Faza 5, Faza 6, Faza 7 |
+| **Ce merge deja** | Full party game on LAN and cloud: multi-room codes, host-as-TV, QR join URLs, Redis/Pusher adapters behind `REALTIME=pusher`. `npm start` still uses the memory + Socket.io path. `npm test` 231/231. Simulator unchanged vs Phase 6. |
+| **Cum se pornește** | `npm install && node server.js` — open `/` to create or join a room; TV: `tv.html?room=CODE`; phone: QR or `mobile.html?room=CODE`. Cloud: set env from `.env.example` and deploy on Vercel. Tests: `npm test` |
+| **Proiect complet** | Yes (LAN + cloud / multi-room). |
 
 ---
 
@@ -285,6 +285,19 @@ Average length: **8.46 days**. No main faction over ~55%. No balance tweak.
 Deviation from the plan:
 - Fast mode changes the *next* phase duration; skip the current phase if you want the short clock immediately.
 - AFK takeover is night actions + votes only (no bot chat in the human's name).
+
+### Phase 7 (2026-08-23)
+- Extracted live timers into `src/tick.js`: `state.schedule[]` + `announceNext` replace `setTimeout` / `announceDone`. `tick(state, now)` is idempotent. LAN `createPhaseRuntime` is a thin driver that arms one timeout at `nextDueAt`.
+- JSON-safe room state: `tvIds[]` (no `Set`), `roomCode`, `hostToken`, player `token`. `JSON.parse(JSON.stringify(state))` round-trips.
+- In-memory multi-room + 4-char codes (`ABCDEFGHJKLMNPQRSTUVWXYZ23456789`). Landing: **Creează o sală (TV)** / **Intră în sală (telefon)**. TV `tv.html?room=CODE`, QR `{PUBLIC_URL}/mobile.html?room=CODE`. `localStorage` key `playerId:{room}`. Host phone is a normal player.
+- HTTP `/api/*` (create/join/action/tick/view/pusher-auth/config) shared by Express and Vercel. Default `REALTIME=memory` keeps Socket.io for LAN mutations.
+- Cloud adapters use REST + `fetch` (no new npm deps): Upstash Redis (`src/store/redisStore.js`) and Pusher Channels (`src/realtime/pusherBus.js`). `vercel.json` + `.env.example`.
+- Tests: `test/rooms.test.js`, `test/tick.test.js`. `npm test` 231/231 without Redis/Pusher. Simulator 500 (seed `19800823`) identical to Phase 6 (brigada 13.8% / cartel 43.2% / solist 31.4% / pirotehnist 4.6% / afon 24.8% / draw 7.0%, 8.46 days).
+
+Deviation from the plan:
+- No `pusher` / `@upstash/redis` packages — REST adapters only, so `npm test` and `npm start` need no extra install.
+- LAN clients still emit Socket.io events; `/api/*` is mounted and used by tests + the cloud client. Pusher mode polls `tick` ~1s.
+- Vercel deploy was not smoked here (no project credentials). Cloud path is code-complete; verify create/join/START on a real deployment.
 
 ---
 
@@ -713,7 +726,7 @@ At the end: update MASTER_PLAN.md — mark Phase 6 DONE, LAN project complete = 
 
 ## Phase 7 — Vercel hosting, multi-room, host-as-TV
 
-**Status:** PENDING
+**Status:** DONE
 
 **Goal:** Anyone on the internet can host a game from a laptop (TV) and play from phones, without LAN. Multiple rooms run at once. Game rules, bots, names, and phase timings stay the same. The existing `node server.js` LAN path must keep working.
 
@@ -729,14 +742,14 @@ At the end: update MASTER_PLAN.md — mark Phase 6 DONE, LAN project complete = 
 - **Local LAN adapter:** `REALTIME=memory` (default) keeps Express + Socket.io + one in-memory room map so parties still run with `npm start`.
 
 **Acceptance criteria:**
-- [ ] Landing page offers Create Room (TV) and Join Room (phone); no more auto-redirect that skips the choice
-- [ ] Create Room makes a unique 4-character code, opens `tv.html?room=CODE`, QR points at `https://<PUBLIC_URL>/mobile.html?room=CODE`
-- [ ] Host phone joins the same room as a normal player; only the TV can Start
-- [ ] Two concurrent rooms never share players, chat, votes, or bots
-- [ ] START still pads to the **selected mode** (`festival` 20 / `concert_mic` 10), unique names from `names.json`, 60s night / 120s day, existing bot chat/vote behavior
-- [ ] Dead players still get full spectator transparency (all roles **in this room**)
-- [ ] `vercel.json` + `.env.example` exist; `npm test` still passes without Redis/Pusher
-- [ ] `npm start` still runs a LAN game (memory adapter)
+- [x] Landing page offers Create Room (TV) and Join Room (phone); no more auto-redirect that skips the choice
+- [x] Create Room makes a unique 4-character code, opens `tv.html?room=CODE`, QR points at `https://<PUBLIC_URL>/mobile.html?room=CODE`
+- [x] Host phone joins the same room as a normal player; only the TV can Start
+- [x] Two concurrent rooms never share players, chat, votes, or bots
+- [x] START still pads to the **selected mode** (`festival` 20 / `concert_mic` 10), unique names from `names.json`, 60s night / 120s day, existing bot chat/vote behavior
+- [x] Dead players still get full spectator transparency (all roles **in this room**)
+- [x] `vercel.json` + `.env.example` exist; `npm test` still passes without Redis/Pusher
+- [x] `npm start` still runs a LAN game (memory adapter)
 
 ### Files to create
 

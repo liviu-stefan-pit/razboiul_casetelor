@@ -50,6 +50,7 @@
     <div class="lobby-grid">
       <div class="lobby-join">
         <p class="tv-label">Scanează și intră</p>
+        <p id="room-code" class="room-code">—</p>
         <img id="qr" alt="Cod QR pentru join" width="280" height="280">
         <p id="join-url" class="join-url">—</p>
         <div id="lobby-chips" class="faction-chips"></div>
@@ -158,7 +159,7 @@
   </aside>
 
   <script src="/js/theme.js"></script>
-  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/realtimeClient.js"></script>
   <script src="/js/chatFormat.js"></script>
   <script src="/js/rulesPanel.js"></script>
   <script src="/js/announceOverlay.js"></script>

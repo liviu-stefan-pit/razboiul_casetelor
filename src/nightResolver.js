@@ -18,12 +18,7 @@ const RESULT_INNOCENT = 'Cinstit';
 const RESULT_SUSPECT = 'Suspect/Playbackist';
 
 function cloneState(state) {
-  const { tvSockets, ...rest } = state;
-  const cloned = structuredClone(rest);
-  if (tvSockets !== undefined) {
-    cloned.tvSockets = tvSockets;
-  }
-  return cloned;
+  return structuredClone(state);
 }
 
 function byId(state, id) {

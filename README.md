@@ -1,8 +1,8 @@
 # Cântarea României '80: Războiul Casetelor
 
-Joc de deducție pentru o petrecere pe rețeaua Wi-Fi locală. Un laptop sau mini-PC ține serverul, un televizor arată masa, telefoanele sunt controlere.
+Joc de deducție pentru o petrecere. Poți rula totul pe Wi-Fi local (`npm start`) sau poți găzdui săli pe internet (Vercel + Redis + Pusher). Un ecran e TV-ul, telefoanele sunt controlere.
 
-Nu trebuie să deschizi codul. Ai nevoie de Linux, Node.js 20+ și aceeași rețea Wi-Fi pentru TV și telefoane.
+Pentru LAN ai nevoie de Linux, Node.js 20+ și aceeași rețea Wi-Fi. Pentru cloud, vezi secțiunea de mai jos.
 
 ## Instalare (Linux)
 
@@ -30,14 +30,13 @@ npm start
 
 Serverul ascultă pe **portul 3000**, pe toate interfețele (`0.0.0.0`). În consolă apare IP-ul LAN detectat.
 
-- **TV (laptop / stick / browser pe televizor):** [http://localhost:3000/tv.html](http://localhost:3000/tv.html)
-- **Telefoane:** scanează QR-ul de pe TV sau deschide `http://<IP-LAN>:3000/mobile.html`
-
-Pagina de start (`http://<IP>:3000/`) redirecționează automat: telefon → mobil, desktop → TV.
+- **Start:** [http://localhost:3000/](http://localhost:3000/) — **Creează o sală (TV)** sau **Intră în sală (telefon)**
+- **TV:** `http://localhost:3000/tv.html?room=COD` (sau sala implicită `LOCL`)
+- **Telefoane:** scanează QR-ul de pe TV (`/mobile.html?room=COD`)
 
 ### Pe TV
 
-1. Deschide `tv.html` (ideal pe ecran plin, F11).
+1. De pe laptop, deschide `/` și apasă **Creează o sală (TV)** (ideal ecran plin, F11).
 2. Alege **Festival (20)** sau **Concert mic (10)**.
 3. Lasă QR-ul vizibil. Jucătorii apar în listă pe măsură ce se conectează.
 4. Apasă **START**. Sloturile goale se umplu cu boți.
@@ -119,7 +118,31 @@ sudo ufw allow 3000/tcp
 
 **Browser vechi pe TV.** Folosește un Chrome / Chromium / Firefox recent. Browserul din televizor (Tizen, WebOS, Android TV vechi) poate bloca Socket.io. Soluție: un laptop sau un stick HDMI (Chromecast with Google TV, Raspberry Pi) deschide `tv.html` și ieșirea merge pe HDMI.
 
-**QR-ul duce la 127.0.0.1.** Serverul n-a găsit un IP LAN. Conectează laptopul la Wi-Fi, repornește `node server.js`, sau tastează manual `http://<IP>:3000/mobile.html` pe telefoane.
+**QR-ul duce la 127.0.0.1.** Serverul n-a găsit un IP LAN. Conectează laptopul la Wi-Fi, repornește `node server.js`, sau tastează manual `http://<IP>:3000/mobile.html?room=COD` pe telefoane.
+
+## Cloud (Vercel)
+
+Oricine de pe internet poate deschide URL-ul, crea o sală și juca de pe telefon. Nu e nevoie de LAN.
+
+1. Creează un proiect [Vercel](https://vercel.com) din acest repo (Node 20).
+2. În Upstash, fă un Redis (REST URL + token).
+3. În Pusher Channels, fă o aplicație (app id, key, secret, cluster).
+4. Copiază `.env.example` în variabilele de mediu Vercel:
+
+```
+PUBLIC_URL=https://your-app.vercel.app
+REALTIME=pusher
+UPSTASH_REDIS_REST_URL=...
+UPSTASH_REDIS_REST_TOKEN=...
+PUSHER_APP_ID=...
+PUSHER_KEY=...
+PUSHER_SECRET=...
+PUSHER_CLUSTER=eu
+```
+
+5. Deploy. Laptopul deschide URL-ul → **Creează o sală (TV)**. Telefoanele scanează QR-ul sau tastează codul de 4 caractere.
+
+`REALTIME=memory` (implicit) păstrează `npm start` + Socket.io pe laptop, fără Redis sau Pusher.
 
 **Ecran alb / temă greșită.** Pe TV și telefon există **Temă: Întunecat / Luminos**. Implicit e întunecat (camera de petrecere).
 
@@ -127,6 +150,6 @@ sudo ufw allow 3000/tcp
 
 **Al doilea meci.** Nu reporni serverul. Pe TV, la ecranul final, **Joacă din nou**.
 
-**Teste (doar dacă dezvolți):** `npm test` și `node test/simulate.js 500`.
+**Teste (doar dacă dezvolți):** `npm test` și `node test/simulate.js 500`. Nu cer Redis sau Pusher.
 
 Detalii de regulament: `SPEC.md`.

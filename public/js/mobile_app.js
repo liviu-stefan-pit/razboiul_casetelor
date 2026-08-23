@@ -1,7 +1,11 @@
 'use strict';
 
-const STORAGE_KEY = 'playerId';
-const socket = io();
+const roomCode = (window.RealtimeClient && RealtimeClient.roomFromUrl()) || '';
+if (!roomCode) {
+  location.replace('/');
+}
+const STORAGE_KEY = roomCode ? ('playerId:' + roomCode) : 'playerId';
+const socket = RealtimeClient.connect({ role: 'player', room: roomCode });
 
 const FACTION_LABELS = {
   brigada: 'Brigada „Cântăm pe O Ciorbă și Trei Aplauze” (Town)',
@@ -692,6 +696,9 @@ socket.on('connect', () => {
 socket.on('joined', (payload) => {
   suppressAutoJoin = false;
   localStorage.setItem(STORAGE_KEY, payload.playerId);
+  if (payload.token && roomCode) {
+    try { sessionStorage.setItem(RealtimeClient.playerTokenKey(roomCode), payload.token); } catch { /* ignore */ }
+  }
   $('you-lobby').textContent = `Nume de scenă: ${payload.name}`;
   maybeAutoRules();
 });

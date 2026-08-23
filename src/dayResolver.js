@@ -4,12 +4,7 @@ const { getRole } = require('./roles');
 const { formatDeath, formatNoLynch } = require('./events');
 
 function cloneState(state) {
-  const { tvSockets, ...rest } = state;
-  const cloned = structuredClone(rest);
-  if (tvSockets !== undefined) {
-    cloned.tvSockets = tvSockets;
-  }
-  return cloned;
+  return structuredClone(state);
 }
 
 function lynchLeaders(voteCounts) {

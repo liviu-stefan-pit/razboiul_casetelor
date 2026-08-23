@@ -16,6 +16,8 @@ const {
   pushChat,
   allowedChatChannels,
   setGameMode,
+  addTv,
+  hasTv,
 } = require('./gameState');
 const { noteChat } = require('./botMemory');
 const { resolveMentions, mentionAliases } = require('./nameResolver');
@@ -110,6 +112,7 @@ function buildPlayerView(state, playerId) {
     playerCount: state.playerCount,
     gameMode: state.gameMode,
     modeLabel: state.modeLabel,
+    roomCode: state.roomCode || null,
     you: {
       id: me.id,
       name: me.name,
@@ -194,6 +197,7 @@ function buildTvView(state, meta) {
     playerCount: state.playerCount,
     gameMode: state.gameMode,
     modeLabel: state.modeLabel,
+    roomCode: state.roomCode || null,
     players: state.players.map((p) => publicPlayer(p, null, state)),
     joinUrl: meta.joinUrl,
     qrDataUrl: meta.qrDataUrl,
@@ -238,7 +242,7 @@ function buildTvView(state, meta) {
 }
 
 function emitView(socket, state, meta) {
-  if (state.tvSockets.has(socket.id)) {
+  if (hasTv(state, socket.id)) {
     socket.emit('stateUpdate', buildTvView(state, meta));
     return;
   }
@@ -248,15 +252,27 @@ function emitView(socket, state, meta) {
   }
 }
 
+function socketInRoom(socket, state) {
+  if (!state.roomCode) return true;
+  return socket.rooms && socket.rooms.has(state.roomCode);
+}
+
+function emitRoom(io, state, event, payload) {
+  if (state.roomCode) io.to(state.roomCode).emit(event, payload);
+  else io.emit(event, payload);
+}
+
 function broadcastViews(io, state, meta) {
   for (const socket of io.sockets.sockets.values()) {
+    if (!socketInRoom(socket, state)) continue;
     emitView(socket, state, meta);
   }
 }
 
 function emitChatBroadcast(io, state, msg) {
   for (const socket of io.sockets.sockets.values()) {
-    if (state.tvSockets.has(socket.id)) {
+    if (!socketInRoom(socket, state)) continue;
+    if (hasTv(state, socket.id)) {
       if (msg.channel === 'public') socket.emit('chatBroadcast', msg);
       continue;
     }
@@ -279,28 +295,39 @@ function emitToPlayer(io, state, playerId, event, payload) {
   if (sock) sock.emit(event, payload);
 }
 
-function attachSocketHandlers(io, state, meta) {
-  const config = meta.config;
-  const runtime = createPhaseRuntime(state, config, {
+function makeRuntimeHooks(io, state, meta) {
+  return {
     onBroadcast() {
       broadcastViews(io, state, meta);
     },
     onPhaseChange(payload) {
-      io.emit('phaseChange', payload);
+      emitRoom(io, state, 'phaseChange', payload);
     },
     onPrivateMessage(playerId, msg) {
       emitToPlayer(io, state, playerId, 'privateMessage', msg);
     },
     onGameEvent(event) {
-      io.emit('gameEvent', { text: event.text, type: event.type });
+      emitRoom(io, state, 'gameEvent', { text: event.text, type: event.type });
     },
     onGameOver(payload) {
-      io.emit('gameOver', payload);
+      emitRoom(io, state, 'gameOver', payload);
     },
     onChat(msg) {
       emitChatBroadcast(io, state, msg);
     },
-  });
+  };
+}
+
+function attachSocketHandlers(io, state, meta, extra = {}) {
+  const config = meta.config;
+  const runtime = extra.runtime || createPhaseRuntime(state, config, makeRuntimeHooks(io, state, meta));
+
+  function contextFor(socket) {
+    if (typeof extra.resolveContext === 'function') {
+      return extra.resolveContext(socket) || { state, runtime, meta };
+    }
+    return { state, runtime, meta };
+  }
 
   function attachHandler(socket, event, fn) {
     socket.on(event, (payload) => {
@@ -314,14 +341,27 @@ function attachSocketHandlers(io, state, meta) {
   }
 
   io.on('connection', (socket) => {
+    const boot = contextFor(socket);
+    if (boot.state && boot.state.roomCode) socket.join(boot.state.roomCode);
+
     attachHandler(socket, 'tvRegister', () => {
-      state.tvSockets.add(socket.id);
-      emitView(socket, state, meta);
+      const ctx = contextFor(socket);
+      if (!ctx.state) {
+        socket.emit('error', { message: 'Sala nu există.' });
+        return;
+      }
+      addTv(ctx.state, socket.id);
+      emitView(socket, ctx.state, ctx.meta);
     });
 
     attachHandler(socket, 'join', (raw) => {
+      const ctx = contextFor(socket);
+      if (!ctx.state) {
+        socket.emit('error', { message: 'Sala nu există.' });
+        return;
+      }
       const payload = asObject(raw);
-      const result = joinPlayer(state, {
+      const result = joinPlayer(ctx.state, {
         name: asString(payload.name, 24) || undefined,
         playerId: asOptionalId(payload.playerId),
         socketId: socket.id,
@@ -333,31 +373,34 @@ function attachSocketHandlers(io, state, meta) {
       socket.emit('joined', {
         playerId: result.player.id,
         name: result.player.name,
+        token: result.player.token,
       });
-      broadcastViews(io, state, meta);
+      broadcastViews(io, ctx.state, ctx.meta);
     });
 
     attachHandler(socket, 'setGameMode', (raw) => {
-      if (!state.tvSockets.has(socket.id)) {
+      const ctx = contextFor(socket);
+      if (!ctx.state || !hasTv(ctx.state, socket.id)) {
         socket.emit('error', { message: 'Doar TV-ul poate schimba modul.' });
         return;
       }
       const mode = asString(asObject(raw).mode, 32);
-      const result = setGameMode(state, mode || null, config);
+      const result = setGameMode(ctx.state, mode || null, ctx.meta.config);
       if (!result.ok) {
         socket.emit('error', { message: result.message });
         return;
       }
-      broadcastViews(io, state, meta);
+      broadcastViews(io, ctx.state, ctx.meta);
     });
 
     attachHandler(socket, 'kickPlayer', (raw) => {
-      if (!state.tvSockets.has(socket.id)) {
+      const ctx = contextFor(socket);
+      if (!ctx.state || !hasTv(ctx.state, socket.id)) {
         socket.emit('error', { message: 'Doar TV-ul poate scoate jucători.' });
         return;
       }
       const playerId = asOptionalId(asObject(raw).playerId);
-      const result = kickPlayer(state, playerId);
+      const result = kickPlayer(ctx.state, playerId);
       if (!result.ok) {
         socket.emit('error', { message: result.message });
         return;
@@ -368,43 +411,46 @@ function attachSocketHandlers(io, state, meta) {
       if (sock) {
         sock.emit('kicked', { message: 'Ai fost scos din lobby.' });
       }
-      broadcastViews(io, state, meta);
+      broadcastViews(io, ctx.state, ctx.meta);
     });
 
     attachHandler(socket, 'startGame', () => {
-      if (!state.tvSockets.has(socket.id)) {
+      const ctx = contextFor(socket);
+      if (!ctx.state || !hasTv(ctx.state, socket.id)) {
         socket.emit('error', { message: 'Doar TV-ul poate porni jocul.' });
         return;
       }
-      const result = runtime.begin();
+      const result = ctx.runtime.begin();
       if (!result.ok) {
         socket.emit('error', { message: result.message });
       }
     });
 
     attachHandler(socket, 'rematch', () => {
-      if (!state.tvSockets.has(socket.id)) {
+      const ctx = contextFor(socket);
+      if (!ctx.state || !hasTv(ctx.state, socket.id)) {
         socket.emit('error', { message: 'Doar TV-ul poate da rematch.' });
         return;
       }
-      const result = runtime.rematch();
+      const result = ctx.runtime.rematch();
       if (!result.ok) {
         socket.emit('error', { message: result.message });
       }
     });
 
     attachHandler(socket, 'debug', (raw) => {
-      if (!state.tvSockets.has(socket.id)) {
+      const ctx = contextFor(socket);
+      if (!ctx.state || !hasTv(ctx.state, socket.id)) {
         socket.emit('error', { message: 'Doar TV-ul poate folosi debug.' });
         return;
       }
-      if (!config.devMode) {
+      if (!ctx.meta.config.devMode) {
         socket.emit('error', { message: 'devMode e oprit.' });
         return;
       }
       const payload = asObject(raw);
       const cmd = asString(payload.cmd, 40);
-      const result = runtime.debug(cmd, {
+      const result = ctx.runtime.debug(cmd, {
         playerId: asOptionalId(payload.playerId),
         role: asString(payload.role || payload.roleId, 40),
         on: payload.on == null ? undefined : asBool(payload.on),
@@ -415,13 +461,14 @@ function attachSocketHandlers(io, state, meta) {
     });
 
     attachHandler(socket, 'nightAction', (raw) => {
-      const player = getPlayerBySocketId(state, socket.id);
+      const ctx = contextFor(socket);
+      const player = ctx.state ? getPlayerBySocketId(ctx.state, socket.id) : null;
       if (!player) {
         socket.emit('error', { message: 'Nu ești în joc.' });
         return;
       }
       const data = asObject(raw);
-      const error = runtime.submitNightAction(player.id, {
+      const error = ctx.runtime.submitNightAction(player.id, {
         targetId: asOptionalId(data.targetId),
         action: asString(data.action, 24) || undefined,
       });
@@ -429,7 +476,8 @@ function attachSocketHandlers(io, state, meta) {
     });
 
     attachHandler(socket, 'vote', (raw) => {
-      const player = getPlayerBySocketId(state, socket.id);
+      const ctx = contextFor(socket);
+      const player = ctx.state ? getPlayerBySocketId(ctx.state, socket.id) : null;
       if (!player) {
         socket.emit('error', { message: 'Nu ești în joc.' });
         return;
@@ -439,12 +487,13 @@ function attachSocketHandlers(io, state, meta) {
       const targetId = rawTarget === null || rawTarget === undefined
         ? null
         : asOptionalId(rawTarget);
-      const error = runtime.submitVote(player.id, targetId);
+      const error = ctx.runtime.submitVote(player.id, targetId);
       if (error) socket.emit('error', { message: error });
     });
 
     attachHandler(socket, 'chatMessage', (raw) => {
-      const player = getPlayerBySocketId(state, socket.id);
+      const ctx = contextFor(socket);
+      const player = ctx.state ? getPlayerBySocketId(ctx.state, socket.id) : null;
       if (!player) {
         socket.emit('error', { message: 'Nu ești în joc.' });
         return;
@@ -453,7 +502,7 @@ function attachSocketHandlers(io, state, meta) {
       const channel = asChannel(data.channel);
       const text = asString(data.text, MAX_CHAT);
       if (!text || !channel) return;
-      const allowed = allowedChatChannels(state, player);
+      const allowed = allowedChatChannels(ctx.state, player);
       if (!allowed.includes(channel)) {
         socket.emit('error', { message: 'Canal de chat nepermis acum.' });
         return;
@@ -463,22 +512,24 @@ function attachSocketHandlers(io, state, meta) {
         from: player.name,
         fromId: player.id,
         text,
-        mentions: mentionsFromText(text, state.players),
+        mentions: mentionsFromText(text, ctx.state.players),
         at: Date.now(),
       };
-      pushChat(state, msg);
+      pushChat(ctx.state, msg);
       if (channel === 'public') {
-        noteChat(state, msg);
-        runtime.onPublicChat(msg);
+        noteChat(ctx.state, msg);
+        ctx.runtime.onPublicChat(msg);
       }
-      emitChatBroadcast(io, state, msg);
-      broadcastViews(io, state, meta);
+      emitChatBroadcast(io, ctx.state, msg);
+      broadcastViews(io, ctx.state, ctx.meta);
     });
 
     socket.on('disconnect', () => {
       try {
-        markDisconnected(state, socket.id);
-        broadcastViews(io, state, meta);
+        const ctx = contextFor(socket);
+        if (!ctx.state) return;
+        markDisconnected(ctx.state, socket.id);
+        broadcastViews(io, ctx.state, ctx.meta);
       } catch (err) {
         logError(err, { event: 'disconnect', socketId: socket.id });
       }
@@ -493,6 +544,7 @@ module.exports = {
   buildPlayerView,
   buildTvView,
   broadcastViews,
+  makeRuntimeHooks,
   gameOverPayload,
   mentionsFromText,
 };
