@@ -1,6 +1,6 @@
 'use strict';
 
-const { getRole } = require('./roles');
+const { formatRoleLabel } = require('./roles');
 
 function playerName(player) {
   return (player && (player.name || player.id)) || 'un artist';
@@ -8,8 +8,8 @@ function playerName(player) {
 
 function roleName(roleOrPlayer) {
   const id = typeof roleOrPlayer === 'string' ? roleOrPlayer : roleOrPlayer && roleOrPlayer.role;
-  const meta = getRole(id);
-  return meta ? meta.name : id || 'rol necunoscut';
+  if (!id) return 'rol necunoscut';
+  return formatRoleLabel(id);
 }
 
 function formatDeath(player, cause) {

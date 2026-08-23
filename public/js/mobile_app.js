@@ -4,9 +4,9 @@ const STORAGE_KEY = 'playerId';
 const socket = io();
 
 const FACTION_LABELS = {
-  brigada: 'Brigada „Cântăm pe O Ciorbă și Trei Aplauze”',
-  cartel: 'Cartelul „Mișcă Buzele că Merge Banda”',
-  debusolati: 'Debusolații de la Barul Melody',
+  brigada: 'Brigada „Cântăm pe O Ciorbă și Trei Aplauze” (Town)',
+  cartel: 'Cartelul „Mișcă Buzele că Merge Banda” (Mafia)',
+  debusolati: 'Debusolații de la Barul Melody (Neutral)',
 };
 
 const WIN_LABELS = {
@@ -161,7 +161,7 @@ function fillRoster(tbody, players, { showSecrets }) {
   for (const p of players) {
     const tr = document.createElement('tr');
     const nameTd = document.createElement('td');
-    nameTd.textContent = p.isBot ? `${p.name} (bot)` : p.name;
+    nameTd.textContent = p.name;
     if (!p.alive) nameTd.className = 'dead-name';
     const stTd = document.createElement('td');
     stTd.textContent = p.alive ? 'viu' : 'eliminat';
@@ -210,6 +210,7 @@ function renderNight() {
   show(panel, isNight);
   if (!isNight) {
     if (view.phase !== 'night') pyroPick = null;
+    show($('night-ready'), false);
     return;
   }
 
@@ -230,9 +231,16 @@ function renderNight() {
     $('night-title').textContent = 'Noapte în cabină';
     $('night-prompt').textContent = '';
     $('night-idle').textContent = IDLE_NIGHT[you.role] || 'Noaptea n-ai acțiune. Stai în cabină și așteaptă dimineața.';
-    show($('night-confirm'), false);
+    const waiting = pending && (pending.action === 'wait' || pending.action === 'pass');
+    show($('night-ready'), !waiting);
+    show($('night-confirm'), waiting);
+    if (waiting) {
+      $('night-confirm').textContent = 'Ești gata. Noaptea se încheie când toți și-au făcut treaba, sau la finalul minutului.';
+    }
     return;
   }
+
+  show($('night-ready'), false);
 
   $('night-title').textContent = 'Acțiune nocturnă';
   if (isPyro) {
@@ -331,22 +339,36 @@ function renderChat() {
   const log = $('chat-log');
   log.innerHTML = '';
   for (const msg of view.chat || []) {
-    const div = document.createElement('div');
-    div.className = 'chat-msg';
-    const chan = document.createElement('span');
-    chan.className = 'chat-chan';
-    if (msg.channel === 'mafia') chan.textContent = '[Cartel] ';
-    else if (msg.channel === 'dead') chan.textContent = '[Morți] ';
-    const from = document.createElement('span');
-    from.className = 'from';
-    from.textContent = `${msg.from}: `;
-    div.append(chan, from, document.createTextNode(msg.text || ''));
-    log.appendChild(div);
+    appendChatLine(log, msg);
   }
   log.scrollTop = log.scrollHeight;
 
   const form = $('chat-form');
   show(form, allowed.length > 0);
+}
+
+function appendChatLine(log, msg) {
+  const div = document.createElement('div');
+  div.className = 'chat-msg';
+  const chan = document.createElement('span');
+  chan.className = 'chat-chan';
+  if (msg.channel === 'mafia') chan.textContent = '[Cartel] ';
+  else if (msg.channel === 'dead') chan.textContent = '[Morți] ';
+  const from = document.createElement('span');
+  from.className = 'from';
+  from.textContent = `${msg.from}: `;
+  div.append(chan, from, document.createTextNode(msg.text || ''));
+  log.appendChild(div);
+}
+
+function canSeeChatMessage(msg) {
+  if (!view || !view.you || !msg) return false;
+  if (msg.channel === 'public') {
+    return !view.you.alive || view.phase === 'day' || view.phase === 'resolve' || view.phase === 'gameover';
+  }
+  if (msg.channel === 'mafia') return view.you.alive && view.you.faction === 'cartel';
+  if (msg.channel === 'dead') return !view.you.alive;
+  return false;
 }
 
 function renderHud() {
@@ -403,7 +425,7 @@ function render(next) {
     list.innerHTML = '';
     for (const p of view.players) {
       const li = document.createElement('li');
-      li.textContent = p.isBot ? `${p.name} (bot)` : p.name;
+      li.textContent = p.name;
       list.appendChild(li);
     }
     setStatus(view.you ? 'Ești în lobby. Așteaptă START de pe TV.' : 'Alege un nume și intră.');
@@ -462,6 +484,10 @@ $('pyro-ignite').addEventListener('click', () => {
   socket.emit('nightAction', { action: 'ignite' });
 });
 
+$('night-ready').addEventListener('click', () => {
+  socket.emit('nightAction', { action: 'wait' });
+});
+
 $('vote-list').addEventListener('click', (ev) => {
   const btn = ev.target.closest('[data-id]');
   if (!btn) return;
@@ -499,8 +525,21 @@ socket.on('stateUpdate', (next) => {
   render(next);
 });
 
-socket.on('phaseChange', () => {
-  if (view) tickTimer();
+socket.on('phaseChange', (payload) => {
+  if (view && payload) {
+    view.phase = payload.phase;
+    view.endsAt = payload.endsAt;
+    view.dayNumber = payload.dayNumber;
+  }
+  tickTimer();
+});
+
+socket.on('chatBroadcast', (msg) => {
+  if (!canSeeChatMessage(msg)) return;
+  const log = $('chat-log');
+  if (!log || $('chat-panel').hidden) return;
+  appendChatLine(log, msg);
+  log.scrollTop = log.scrollHeight;
 });
 
 socket.on('privateMessage', () => {

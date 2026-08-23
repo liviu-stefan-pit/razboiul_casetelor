@@ -1,7 +1,7 @@
 'use strict';
 
 const rolesJson = require('../config/roles.json');
-const { getRole } = require('./roles');
+const { getRole, formatRoleLabel } = require('./roles');
 const { tallyVotes } = require('./dayResolver');
 const { createPhaseRuntime, gameOverPayload } = require('./phaseMachine');
 const {
@@ -19,9 +19,10 @@ const MAX_CHAT = 200;
 function roleDisplayName(roleId) {
   if (!roleId) return null;
   const meta = getRole(roleId);
-  if (meta) return meta.name;
+  if (meta) return formatRoleLabel(roleId);
   const info = ROLE_INFO[roleId];
-  return (info && info.name) || roleId;
+  if (!info) return roleId;
+  return info.alias ? `${info.name} (${info.alias})` : info.name;
 }
 
 function publicPlayer(p, viewer, state) {
@@ -30,10 +31,12 @@ function publicPlayer(p, viewer, state) {
     name: p.name,
     alive: p.alive,
     connected: p.connected,
-    isBot: p.isBot,
     revealedRole: p.revealedRole || null,
     revealedRoleName: p.revealedRole ? roleDisplayName(p.revealedRole) : null,
   };
+  if (state.phase === 'lobby') {
+    base.isBot = p.isBot;
+  }
   const showSecrets =
     state.phase === 'gameover' ||
     (viewer && !viewer.alive) ||
@@ -76,7 +79,8 @@ function buildPlayerView(state, playerId) {
       isBot: me.isBot,
       role: me.role,
       faction: me.faction,
-      roleName: meta ? meta.name : me.role,
+      roleName: me.role ? formatRoleLabel(me.role) : me.role,
+      alias: (meta && meta.alias) || info.alias || '',
       description: info.description || '',
       nightAction: meta ? meta.nightAction : null,
       needsTarget: !!(meta && meta.needsTarget),

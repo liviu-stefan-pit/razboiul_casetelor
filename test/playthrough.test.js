@@ -92,15 +92,21 @@ describe('playthrough 1 om + 19 boți', () => {
         throw new Error(`meciul nu s-a terminat (fază=${state.phase}, zi=${state.dayNumber})`);
       }
       const human = state.players.find((p) => p.id === humanId);
-      if (state.phase === 'night' && human.alive && hasNightAction(human) && !state.nightActions[human.id]) {
-        const payload = nightPayload(state, human);
-        if (payload) {
-          const err = runtime.submitNightAction(humanId, payload);
+      if (state.phase === 'night' && human.alive && !state.nightActions[human.id]) {
+        if (hasNightAction(human)) {
+          const payload = nightPayload(state, human);
+          if (payload) {
+            const err = runtime.submitNightAction(humanId, payload);
+            assert.equal(err, null, err);
+          }
+        } else {
+          const err = runtime.submitNightAction(humanId, { action: 'wait' });
           assert.equal(err, null, err);
         }
       }
-      if (state.phase === 'day' && human.alive && !state.votes[humanId]) {
-        const targetId = firstOtherAlive(state, human);
+      const still = state.players.find((p) => p.id === humanId);
+      if (state.phase === 'day' && still.alive && !state.votes[humanId]) {
+        const targetId = firstOtherAlive(state, still);
         if (targetId) {
           const err = runtime.submitVote(humanId, targetId);
           assert.equal(err, null, err);
@@ -127,5 +133,36 @@ describe('playthrough 1 om + 19 boți', () => {
     const resync = buildPlayerView(state, humanId);
     assert.deepEqual(resync.winners, finalView.winners);
     assert.equal(resync.you.id, humanId);
+  });
+
+  it('noaptea nu sare până umanul fără acțiune confirmă; apoi trece imediat', async () => {
+    const config = {
+      ...configJson,
+      nightDurationSec: 2,
+      dayDurationSec: 8,
+      botVoteWindowSec: 1,
+    };
+    const state = createGameState(config);
+    const joined = joinPlayer(state, {
+      name: 'Gigel Sinteză',
+      socketId: 'human-socket-2',
+    });
+    assert.equal(joined.ok, true);
+    const humanId = joined.player.id;
+    const runtime = createPhaseRuntime(state, config, {});
+    const started = runtime.begin({ seed: 7 });
+    assert.equal(started.ok, true);
+    assert.equal(state.phase, 'night');
+    const human = state.players.find((p) => p.id === humanId);
+    await new Promise((r) => setTimeout(r, 80));
+    assert.equal(state.phase, 'night', 'noaptea nu sare imediat doar pentru că boții au acționat');
+    if (hasNightAction(human)) {
+      const payload = nightPayload(state, human);
+      assert.equal(runtime.submitNightAction(humanId, payload), null);
+    } else {
+      assert.equal(runtime.submitNightAction(humanId, { action: 'wait' }), null);
+    }
+    assert.notEqual(state.phase, 'night', 'după ce umanul e gata, noaptea se încheie');
+    runtime.destroy();
   });
 });

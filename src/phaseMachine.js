@@ -93,6 +93,18 @@ function allNightActionsIn(state) {
   );
 }
 
+function idleHumansReady(state) {
+  return state.players
+    .filter((p) => p.alive && !p.isBot && !hasNightAction(p))
+    .every((p) => Object.prototype.hasOwnProperty.call(state.nightActions, p.id));
+}
+
+function allLivingHumansVoted(state) {
+  const humans = state.players.filter((p) => p.alive && !p.isBot);
+  if (humans.length === 0) return false;
+  return humans.every((p) => state.votes[p.id]);
+}
+
 function allAliveVoted(state) {
   const alive = state.players.filter((p) => p.alive);
   if (alive.length === 0) return true;
@@ -103,7 +115,11 @@ function validateNightAction(state, player, payload) {
   if (state.phase !== 'night') return 'Nu e noapte.';
   if (!player || !player.alive) return 'Ești spectator.';
   const meta = getRole(player.role);
-  if (!meta || !meta.nightAction) return 'Rolul tău nu are acțiune nocturnă.';
+
+  if (!meta || !meta.nightAction) {
+    if (payload && (payload.action === 'wait' || payload.action === 'pass')) return null;
+    return 'Rolul tău nu are acțiune nocturnă.';
+  }
 
   if (player.role === 'pirotehnist') {
     if (payload.action === 'ignite') return null;
@@ -240,12 +256,11 @@ function createPhaseRuntime(state, config, hooks = {}) {
     const voteWindow = (config.botVoteWindowSec || 10) * 1000;
     state.endsAt = Date.now() + dayMs;
     emitPhase();
-    broadcast();
-
     const chats = applyBotDayChat(state, rng, config);
     if (hooks.onChat) {
       for (const msg of chats) hooks.onChat(msg);
     }
+    broadcast();
 
     const untilVote = Math.max(0, dayMs - voteWindow);
     timers.botVote = setTimeout(() => {
@@ -320,13 +335,15 @@ function createPhaseRuntime(state, config, hooks = {}) {
   }
 
   function maybeAdvanceNight() {
-    if (state.phase === 'night' && allNightActionsIn(state)) {
+    if (state.phase !== 'night') return;
+    if (allNightActionsIn(state) && idleHumansReady(state)) {
       completeNightLive();
     }
   }
 
   function maybeAdvanceDay() {
-    if (state.phase === 'day' && allAliveVoted(state)) {
+    if (state.phase !== 'day') return;
+    if (allLivingHumansVoted(state) || allAliveVoted(state)) {
       completeDayLive();
     }
   }

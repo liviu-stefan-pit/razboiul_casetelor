@@ -2,121 +2,136 @@
   {
     "id": "sunetist",
     "name": "Sunetistul Surd de la Mixer",
+    "alias": "Investigator",
     "faction": "brigada",
     "count": 1,
     "nightAction": "investigate",
-    "description": "Verifică noaptea un jucător. Află dacă este Cinstit sau Suspect/Playbackist."
+    "description": "Noaptea verifici un om: ți se spune dacă pare cinstit sau suspect (mafia / ucigaș / pirotehnist)."
   },
   {
     "id": "rocker",
     "name": "Rockerul Nespălat cu Plete",
+    "alias": "Doctor",
     "faction": "brigada",
     "count": 1,
     "nightAction": "protect",
-    "description": "Alege noaptea un jucător pe care îl protejează de atacuri. Nu se poate autoproteja două nopți la rând."
+    "description": "Noaptea salvezi pe cineva de la atac. Nu te poți salva tu însuți două nopți la rând."
   },
   {
     "id": "grupista",
     "name": "Grupista Agasantă",
+    "alias": "Escort",
     "faction": "brigada",
     "count": 1,
     "nightAction": "roleblock",
-    "description": "Distrage atenția unui jucător noaptea; ținta nu își poate folosi abilitatea nocturnă."
+    "description": "Noaptea blochezi un om: nu-și poate folosi puterea."
   },
   {
     "id": "cenzor",
     "name": "Tovarășul Cenzor de la Județeană",
+    "alias": "Mayor",
     "faction": "brigada",
     "count": 1,
     "nightAction": null,
-    "description": "Nu are acțiuni noaptea. Ziua, votul său valorează 2 voturi."
+    "description": "Nu faci nimic noaptea. Ziua votul tău contează dublu."
   },
   {
     "id": "paznic",
     "name": "Paznicul cu Insomnie și Bâtă",
+    "alias": "Lookout",
     "faction": "brigada",
     "count": 1,
     "nightAction": "lookout",
-    "description": "Pândește cabina unui jucător noaptea și primește lista cu toți cei care l-au vizitat."
+    "description": "Noaptea pândești un om și vezi cine i-a bătut la ușă."
   },
   {
     "id": "detector",
     "name": "Detectorul de Falsități",
+    "alias": "Neutral detector",
     "faction": "brigada",
     "count": 1,
     "nightAction": "detect_neutral",
-    "description": "Verifică noaptea dacă ținta face parte din facțiunea Debusolaților."
+    "description": "Noaptea afli dacă ținta e Debusolat (Jester / Arsonist / Serial Killer), nu dacă e mafia."
   },
   {
     "id": "chitarist",
     "name": "Chitarist de Acompaniament",
+    "alias": "Town",
     "faction": "brigada",
     "count": 6,
     "nightAction": null,
-    "description": "Fără abilități speciale nocturne. Participă la dezbaterile de zi și votează."
+    "description": "Ești orășean simplu. Noaptea n-ai putere. Ziua vorbești și votezi."
   },
   {
     "id": "bisnitar",
     "name": "Bișnițarul Șef cu Lanț",
+    "alias": "Mafia / Godfather",
     "faction": "cartel",
     "count": 1,
     "nightAction": "mafia_kill",
-    "description": "Decide atacul nocturn al Cartelului. Apare Cinstit la Sunetist. Nu e imun la atac."
+    "description": "Șeful mafiei. Tu alegi cine moare noaptea. La Investigator pari cinstit."
   },
   {
     "id": "impostor",
     "name": "Impostorul cu Casetofon Dublu",
+    "alias": "Mafia / Framer",
     "faction": "cartel",
     "count": 1,
     "nightAction": "frame",
-    "description": "Încurcă casetele unei ținte noaptea; dacă e verificată în aceeași noapte, apare Suspect/Playbackist."
+    "description": "Noaptea „încurci” pe cineva ca la Investigator să pară suspect."
   },
   {
     "id": "bataus",
     "name": "Bătăușul de Turneu",
+    "alias": "Mafia",
     "faction": "cartel",
     "count": 1,
     "nightAction": "mafia_kill",
-    "description": "Execută atacul Cartelului dacă Bișnițarul e blocat, mort sau indisponibil."
+    "description": "Omoară dacă șeful e blocat sau mort."
   },
   {
     "id": "samsar",
     "name": "Samsar de Bilete",
+    "alias": "Mafia / Vote cancel",
     "faction": "cartel",
     "count": 1,
     "nightAction": "cancel_vote",
-    "description": "Anulează în taină votul țintei pentru runda de zi următoare."
+    "description": "Noaptea anulezi votul unui om pentru ziua următoare."
   },
   {
     "id": "trombonist",
     "name": "Trombonistul Fals",
+    "alias": "Mafia",
     "faction": "cartel",
     "count": 1,
     "nightAction": null,
-    "description": "Membru al Cartelului fără abilitate nocturnă. Votant de rezervă."
+    "description": "Ești mafia, dar n-ai putere noaptea. Votezi și taci în chatul de Cartel."
   },
   {
     "id": "afon",
     "name": "Cântărețul Afon cu Pile",
+    "alias": "Jester",
     "faction": "debusolati",
     "count": 1,
     "nightAction": null,
-    "description": "Câștigă exclusiv dacă e votat afară la huiduiala de zi."
+    "description": "Tu vrei să fii votat afară ziua. Dacă te huiduie lumea, ai câștigat."
   },
   {
     "id": "pirotehnist",
     "name": "Pirotehnistul Beat Criță",
+    "alias": "Arsonist",
     "faction": "debusolati",
     "count": 1,
     "nightAction": "douse",
-    "description": "Noaptea stropește o țintă (douse) sau aprinde Scânteia pe toți stropiții (ignite). Câștigă dacă e ultimul viu."
+    "description": "Noaptea stropești pe cineva SAU aprinzi pe toți stropiții. Câștigi dacă rămâi ultimul viu."
   },
   {
     "id": "solist",
     "name": "Solistul Rebutat la Preselecție",
+    "alias": "Serial Killer",
     "faction": "debusolati",
     "count": 1,
     "nightAction": "sk_kill",
-    "description": "Ucide noaptea independent. Imun la atac de bază și la roleblock. Câștigă dacă e ultimul viu."
+    "description": "Omoari noaptea singur. Mafia nu te poate omorî. Câștigi dacă rămâi ultimul viu."
   }
 ]

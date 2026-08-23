@@ -62,7 +62,10 @@ describe('buildPlayerView / buildTvView', () => {
     for (const p of otherLiving) {
       assert.equal(p.role, undefined);
       assert.equal(p.faction, undefined);
+      assert.equal(p.isBot, undefined);
     }
+    assert.match(view.you.roleName, / \(.+\)$/);
+    assert.ok(view.you.alias);
   });
 
   it('Cartelul viu își vede colegii, dar nu rolurile Brigăzii / Debusolaților vii', () => {
@@ -101,6 +104,7 @@ describe('buildPlayerView / buildTvView', () => {
         assert.equal(p.role, undefined);
         assert.equal(p.faction, undefined);
       }
+      assert.equal(p.isBot, undefined);
     }
   });
 

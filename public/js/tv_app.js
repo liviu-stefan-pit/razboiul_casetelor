@@ -30,8 +30,7 @@ function formatRemain(endsAt) {
 
 function playerLine(p) {
   const bits = [p.name];
-  if (p.isBot) bits.push('(bot)');
-  if (!p.connected && !p.isBot) bits.push('(deconectat)');
+  if (p.connected === false) bits.push('(deconectat)');
   if (!p.alive && (p.revealedRoleName || p.revealedRole)) {
     bits.push(`— ${p.revealedRoleName || p.revealedRole}`);
   }
@@ -43,8 +42,7 @@ function renderList(target, players, dead) {
   for (const p of players) {
     const li = document.createElement('li');
     li.textContent = playerLine(p);
-    if (!p.connected && !p.isBot) li.classList.add('disconnected');
-    if (p.isBot) li.classList.add('bot');
+    if (p.connected === false) li.classList.add('disconnected');
     if (dead) li.classList.add('dead-name');
     target.appendChild(li);
   }
@@ -60,16 +58,20 @@ function renderJournal(target, events) {
   target.scrollTop = target.scrollHeight;
 }
 
+function appendChatLine(target, msg) {
+  const div = document.createElement('div');
+  div.className = 'chat-msg';
+  const from = document.createElement('span');
+  from.className = 'from';
+  from.textContent = `${msg.from}: `;
+  div.append(from, document.createTextNode(msg.text || ''));
+  target.appendChild(div);
+}
+
 function renderChat(target, messages) {
   target.innerHTML = '';
   for (const msg of messages || []) {
-    const div = document.createElement('div');
-    div.className = 'chat-msg';
-    const from = document.createElement('span');
-    from.className = 'from';
-    from.textContent = `${msg.from}: `;
-    div.append(from, document.createTextNode(msg.text || ''));
-    target.appendChild(div);
+    appendChatLine(target, msg);
   }
   target.scrollTop = target.scrollHeight;
 }
@@ -79,7 +81,7 @@ function fillTable(tbody, players) {
   for (const p of players) {
     const tr = document.createElement('tr');
     const nameTd = document.createElement('td');
-    nameTd.textContent = p.isBot ? `${p.name} (bot)` : p.name;
+    nameTd.textContent = p.name;
     if (!p.alive) nameTd.className = 'dead-name';
     const stTd = document.createElement('td');
     stTd.textContent = p.alive ? 'viu' : 'eliminat';
@@ -154,8 +156,22 @@ socket.on('connect', () => {
 
 socket.on('stateUpdate', render);
 
-socket.on('phaseChange', () => {
+socket.on('phaseChange', (payload) => {
+  if (view && payload) {
+    view.phase = payload.phase;
+    view.endsAt = payload.endsAt;
+    view.dayNumber = payload.dayNumber;
+  }
   tickTimer();
+});
+
+socket.on('chatBroadcast', (msg) => {
+  if (!view || view.phase === 'lobby' || !msg || msg.channel !== 'public') return;
+  const log = document.getElementById('tv-chat');
+  const ingame = document.getElementById('ingame');
+  if (!log || (ingame && ingame.hidden)) return;
+  appendChatLine(log, msg);
+  log.scrollTop = log.scrollHeight;
 });
 
 socket.on('error', (err) => {

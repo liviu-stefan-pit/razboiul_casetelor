@@ -26,6 +26,7 @@ const ROLES = Object.freeze([
   Object.freeze({
     id: 'sunetist',
     name: 'Sunetistul Surd de la Mixer',
+    alias: 'Investigator',
     faction: FACTIONS.BRIGADA,
     count: 1,
     nightAction: NIGHT_ACTIONS.INVESTIGATE,
@@ -38,6 +39,7 @@ const ROLES = Object.freeze([
   Object.freeze({
     id: 'rocker',
     name: 'Rockerul Nespălat cu Plete',
+    alias: 'Doctor',
     faction: FACTIONS.BRIGADA,
     count: 1,
     nightAction: NIGHT_ACTIONS.PROTECT,
@@ -50,6 +52,7 @@ const ROLES = Object.freeze([
   Object.freeze({
     id: 'grupista',
     name: 'Grupista Agasantă',
+    alias: 'Escort',
     faction: FACTIONS.BRIGADA,
     count: 1,
     nightAction: NIGHT_ACTIONS.ROLEBLOCK,
@@ -62,6 +65,7 @@ const ROLES = Object.freeze([
   Object.freeze({
     id: 'cenzor',
     name: 'Tovarășul Cenzor de la Județeană',
+    alias: 'Mayor',
     faction: FACTIONS.BRIGADA,
     count: 1,
     nightAction: null,
@@ -74,6 +78,7 @@ const ROLES = Object.freeze([
   Object.freeze({
     id: 'paznic',
     name: 'Paznicul cu Insomnie și Bâtă',
+    alias: 'Lookout',
     faction: FACTIONS.BRIGADA,
     count: 1,
     nightAction: NIGHT_ACTIONS.LOOKOUT,
@@ -86,6 +91,7 @@ const ROLES = Object.freeze([
   Object.freeze({
     id: 'detector',
     name: 'Detectorul de Falsități',
+    alias: 'Neutral detector',
     faction: FACTIONS.BRIGADA,
     count: 1,
     nightAction: NIGHT_ACTIONS.DETECT_NEUTRAL,
@@ -98,6 +104,7 @@ const ROLES = Object.freeze([
   Object.freeze({
     id: 'chitarist',
     name: 'Chitarist de Acompaniament',
+    alias: 'Town',
     faction: FACTIONS.BRIGADA,
     count: 6,
     nightAction: null,
@@ -110,6 +117,7 @@ const ROLES = Object.freeze([
   Object.freeze({
     id: 'bisnitar',
     name: 'Bișnițarul Șef cu Lanț',
+    alias: 'Mafia / Godfather',
     faction: FACTIONS.CARTEL,
     count: 1,
     nightAction: NIGHT_ACTIONS.MAFIA_KILL,
@@ -122,6 +130,7 @@ const ROLES = Object.freeze([
   Object.freeze({
     id: 'impostor',
     name: 'Impostorul cu Casetofon Dublu',
+    alias: 'Mafia / Framer',
     faction: FACTIONS.CARTEL,
     count: 1,
     nightAction: NIGHT_ACTIONS.FRAME,
@@ -134,6 +143,7 @@ const ROLES = Object.freeze([
   Object.freeze({
     id: 'bataus',
     name: 'Bătăușul de Turneu',
+    alias: 'Mafia',
     faction: FACTIONS.CARTEL,
     count: 1,
     nightAction: NIGHT_ACTIONS.MAFIA_KILL,
@@ -146,6 +156,7 @@ const ROLES = Object.freeze([
   Object.freeze({
     id: 'samsar',
     name: 'Samsar de Bilete',
+    alias: 'Mafia / Vote cancel',
     faction: FACTIONS.CARTEL,
     count: 1,
     nightAction: NIGHT_ACTIONS.CANCEL_VOTE,
@@ -158,6 +169,7 @@ const ROLES = Object.freeze([
   Object.freeze({
     id: 'trombonist',
     name: 'Trombonistul Fals',
+    alias: 'Mafia',
     faction: FACTIONS.CARTEL,
     count: 1,
     nightAction: null,
@@ -170,6 +182,7 @@ const ROLES = Object.freeze([
   Object.freeze({
     id: 'afon',
     name: 'Cântărețul Afon cu Pile',
+    alias: 'Jester',
     faction: FACTIONS.DEBUSOLATI,
     count: 1,
     nightAction: null,
@@ -182,6 +195,7 @@ const ROLES = Object.freeze([
   Object.freeze({
     id: 'pirotehnist',
     name: 'Pirotehnistul Beat Criță',
+    alias: 'Arsonist',
     faction: FACTIONS.DEBUSOLATI,
     count: 1,
     nightAction: NIGHT_ACTIONS.DOUSE,
@@ -194,6 +208,7 @@ const ROLES = Object.freeze([
   Object.freeze({
     id: 'solist',
     name: 'Solistul Rebutat la Preselecție',
+    alias: 'Serial Killer',
     faction: FACTIONS.DEBUSOLATI,
     count: 1,
     nightAction: NIGHT_ACTIONS.SK_KILL,
@@ -211,6 +226,12 @@ function getRole(id) {
   return BY_ID[id] || null;
 }
 
+function formatRoleLabel(roleId) {
+  const meta = getRole(roleId);
+  if (!meta) return roleId || 'rol necunoscut';
+  return meta.alias ? `${meta.name} (${meta.alias})` : meta.name;
+}
+
 function getRoleDeck() {
   const deck = [];
   for (const role of ROLES) {
@@ -226,5 +247,6 @@ module.exports = {
   NIGHT_ACTIONS,
   ROLES,
   getRole,
+  formatRoleLabel,
   getRoleDeck,
 };

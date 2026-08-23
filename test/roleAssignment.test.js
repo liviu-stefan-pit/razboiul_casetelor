@@ -4,7 +4,7 @@ const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { ROLES, getRole, getRoleDeck, FACTIONS } = require('../src/roles');
+const { ROLES, getRole, getRoleDeck, FACTIONS, formatRoleLabel } = require('../src/roles');
 const { assignRoles } = require('../src/roleAssignment');
 
 describe('roles + roleAssignment', () => {
@@ -21,7 +21,7 @@ describe('roles + roleAssignment', () => {
   it('fiecare rol are metadata cerută', () => {
     for (const role of ROLES) {
       assert.ok(role.id);
-      assert.ok(role.name);
+      assert.ok(role.alias);
       assert.ok(Object.values(FACTIONS).includes(role.faction));
       assert.equal(typeof role.needsTarget, 'boolean');
       assert.equal(typeof role.canTargetSelf, 'boolean');
@@ -32,6 +32,8 @@ describe('roles + roleAssignment', () => {
     assert.equal(getRole('solist').immunities.roleblock, true);
     assert.equal(getRole('bisnitar').appearsInnocent, true);
     assert.equal(getRole('cenzor').voteWeight, 2);
+    assert.match(formatRoleLabel('solist'), /Serial Killer/);
+    assert.match(formatRoleLabel('bisnitar'), /Mafia \/ Godfather/);
   });
 
   it('același seed produce aceeași distribuție', () => {
