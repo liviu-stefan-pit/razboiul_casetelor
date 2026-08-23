@@ -189,4 +189,8 @@ document.getElementById('start-btn').addEventListener('click', () => {
   socket.emit('startGame');
 });
 
+document.getElementById('rematch-btn').addEventListener('click', () => {
+  socket.emit('rematch');
+});
+
 setInterval(tickTimer, 250);

@@ -7,10 +7,12 @@ const {
   hasNightAction,
   getPlayerById,
   pushChat,
+  resetToLobby,
+  shouldAbandonNoHumans,
 } = require('./gameState');
 const { resolveNight } = require('./nightResolver');
 const { resolveVotes, peekLynchTarget } = require('./dayResolver');
-const { checkWin } = require('./winConditions');
+const { checkWin, abandonWinners } = require('./winConditions');
 const { applyBotNightActions, applyBotDayChat, applyBotVotes, applyDefenseChat, followGodfatherTarget } = require('./bots');
 const { maybeBotLine } = require('./botChat');
 const { ingestNightKnowledge, noteChat } = require('./botMemory');
@@ -283,6 +285,19 @@ function createPhaseRuntime(state, config, hooks = {}) {
     broadcast();
   }
 
+  function finishIfOverOrAbandoned() {
+    const win = checkWin(state);
+    if (win.over) {
+      finishAsGameOver(win.winners);
+      return true;
+    }
+    if (shouldAbandonNoHumans(state)) {
+      finishAsGameOver(abandonWinners(state));
+      return true;
+    }
+    return false;
+  }
+
   function emitBotChat(msg) {
     if (!msg) return;
     pushChat(state, msg);
@@ -475,11 +490,7 @@ function createPhaseRuntime(state, config, hooks = {}) {
     const result = resolveNightPhase(state, { deathsByRole });
     emitPrivates(result.privateResults);
     emitEvents(result.publicEvents);
-    const win = checkWin(state);
-    if (win.over) {
-      finishAsGameOver(win.winners);
-      return;
-    }
+    if (finishIfOverOrAbandoned()) return;
     enterDayLive();
   }
 
@@ -493,11 +504,7 @@ function createPhaseRuntime(state, config, hooks = {}) {
     });
     state.defenseTargetId = null;
     emitEvents(result.publicEvents);
-    const win = checkWin(state);
-    if (win.over) {
-      finishAsGameOver(win.winners);
-      return;
-    }
+    if (finishIfOverOrAbandoned()) return;
 
     state.phase = 'resolve';
     state.endsAt = Date.now() + RESOLVE_MS;
@@ -572,12 +579,24 @@ function createPhaseRuntime(state, config, hooks = {}) {
     return null;
   }
 
+  function rematch() {
+    if (state.phase !== 'gameover') {
+      return { ok: false, message: 'Rematch doar la final de festival.' };
+    }
+    clearTimers();
+    resetToLobby(state);
+    emitPhase();
+    broadcast();
+    return { ok: true };
+  }
+
   function destroy() {
     clearTimers();
   }
 
   return {
     begin,
+    rematch,
     submitNightAction,
     submitVote,
     onPublicChat,

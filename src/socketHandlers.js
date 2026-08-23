@@ -258,6 +258,19 @@ function attachSocketHandlers(io, state, meta) {
       }
     });
 
+    socket.on('rematch', () => {
+      const isTv = state.tvSockets.has(socket.id);
+      const player = getPlayerBySocketId(state, socket.id);
+      if (!isTv && (!player || player.isBot)) {
+        socket.emit('error', { message: 'Doar TV-ul sau un jucător poate da rematch.' });
+        return;
+      }
+      const result = runtime.rematch();
+      if (!result.ok) {
+        socket.emit('error', { message: result.message });
+      }
+    });
+
     socket.on('nightAction', (payload = {}) => {
       const player = getPlayerBySocketId(state, socket.id);
       if (!player) {

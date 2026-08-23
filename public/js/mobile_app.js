@@ -516,6 +516,10 @@ function render(next) {
 
 $('join-btn').addEventListener('click', emitJoin);
 
+$('rematch-btn').addEventListener('click', () => {
+  socket.emit('rematch');
+});
+
 $('targets').addEventListener('click', (ev) => {
   const btn = ev.target.closest('[data-id]');
   if (!btn || !view || !view.you) return;

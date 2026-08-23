@@ -105,6 +105,18 @@ function humanCount(state) {
   return state.players.filter((p) => !p.isBot).length;
 }
 
+function hadHuman(state) {
+  return (state.players || []).some((p) => !p.isBot);
+}
+
+function hasLivingHuman(state) {
+  return (state.players || []).some((p) => p.alive && !p.isBot);
+}
+
+function shouldAbandonNoHumans(state) {
+  return hadHuman(state) && !hasLivingHuman(state);
+}
+
 function alivePlayers(state) {
   return state.players.filter((p) => p.alive);
 }
@@ -199,6 +211,29 @@ function resetLoopFields(state) {
   state.visits = {};
   state.afonWon = false;
   state.events = [];
+  delete state._botsVoted;
+}
+
+function resetToLobby(state) {
+  state.players = state.players.filter((p) => !p.isBot);
+  for (const player of state.players) {
+    player.alive = true;
+    player.role = null;
+    player.faction = null;
+    player.revealedRole = null;
+    player.blocked = false;
+    player.framed = false;
+    player.protected = false;
+    player.doused = false;
+    player.selfProtectedLastNight = false;
+    player.memory = { lastNight: null, knowledge: {} };
+    player.persona = null;
+  }
+  state.phase = 'lobby';
+  state.dayNumber = 0;
+  state.endsAt = null;
+  state.botMemory = null;
+  resetLoopFields(state);
 }
 
 function startGame(state, opts = {}) {
@@ -266,6 +301,10 @@ module.exports = {
   startGame,
   allocateName,
   humanCount,
+  hadHuman,
+  hasLivingHuman,
+  shouldAbandonNoHumans,
+  resetToLobby,
   alivePlayers,
   hasNightAction,
   eligibleNightActors,
