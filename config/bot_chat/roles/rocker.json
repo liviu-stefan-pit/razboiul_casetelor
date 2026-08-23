@@ -1,113 +1,49 @@
 {
   "info": [
     {
-      "t": "ba l-am ținut pe {tinta} e viu in plm",
-      "r": "moldova_ro",
+      "t": "Azi-noapte am ținut scutu' pe {tinta}. Și a ținut, {inj}. Cineva a vrut să-l stingă.",
       "need": [
         "tinta"
       ]
     },
     {
-      "t": "ba l-am ținut pe {tinta} e viu na hui",
-      "r": "basarabia",
+      "t": "Ăla cu pletele raportează: {tinta} trebuia să moară și n-a murit. Mulțumiți pletelor.",
       "need": [
         "tinta"
       ]
     },
     {
-      "t": "no l-am ținut pe {tinta} e viu blyat",
-      "r": "ardeal",
+      "t": "L-am acoperit pe {tinta}. Atacu' a venit și s-a spart de mine. Asta e informație, nu laudă.",
       "need": [
         "tinta"
       ]
     },
     {
-      "t": "plm l-am ținut pe {tinta} e viu blyat",
-      "r": "sud",
+      "t": "{tinta} e viu din cauza mea. Gândiți-vă cine voia să nu fie.",
       "need": [
         "tinta"
       ]
     },
     {
-      "t": "io zic l-am ținut pe {tinta} e viu bro",
-      "r": "moldova_ro",
+      "t": "Scutul a mers. {tinta} a scăpat. ăștia de noapte s-a enervat, simt io mirosu' de lanț.",
       "need": [
         "tinta"
       ]
     },
     {
-      "t": "da ce l-am ținut pe {tinta} e viu wtf",
-      "r": "basarabia",
+      "t": "Am salvat pe {tinta} azi-noapte. Dacă-l mai acuzați, mă oftic și-l las data viitoare.",
       "need": [
         "tinta"
       ]
     },
     {
-      "t": "wait l-am ținut pe {tinta} e viu in plm",
-      "r": "ardeal",
+      "t": "{tinta} trebuia să cadă. N-a căzut. Scutul a ținut.",
       "need": [
         "tinta"
       ]
     },
     {
-      "t": "bre {tinta} trebuia să moară n-a murit muie",
-      "r": "sud",
-      "need": [
-        "tinta"
-      ]
-    },
-    {
-      "t": "măi {tinta} trebuia să moară n-a murit blyat",
-      "r": "moldova_ro",
-      "need": [
-        "tinta"
-      ]
-    },
-    {
-      "t": "blyat {tinta} trebuia să moară n-a murit suka",
-      "r": "basarabia",
-      "need": [
-        "tinta"
-      ]
-    },
-    {
-      "t": "măi {tinta} trebuia să moară n-a murit wtf",
-      "r": "ardeal",
-      "need": [
-        "tinta"
-      ]
-    },
-    {
-      "t": "wtf {tinta} trebuia să moară n-a murit da-l in plm",
-      "r": "sud",
-      "need": [
-        "tinta"
-      ]
-    },
-    {
-      "t": "păi {tinta} trebuia să moară n-a murit da-l",
-      "r": "moldova_ro",
-      "need": [
-        "tinta"
-      ]
-    },
-    {
-      "t": "amu {tinta} trebuia să moară n-a murit davai",
-      "r": "basarabia",
-      "need": [
-        "tinta"
-      ]
-    },
-    {
-      "t": "ba {tinta} trebuia să moară n-a murit bro",
-      "r": "ardeal",
-      "need": [
-        "tinta"
-      ]
-    },
-    {
-      "t": "plm am stat la {tinta} e ok fuck",
-      "r": "sud",
+      "t": "Am acoperit pe {tinta}. Atacu' s-a spart.",
       "need": [
         "tinta"
       ]
@@ -115,519 +51,215 @@
   ],
   "lie": [
     {
-      "t": "ba am păzit pe cineva nu zic in plm",
-      "r": "moldova_ro"
-    },
-    {
-      "t": "ba am păzit pe cineva nu zic na hui",
-      "r": "basarabia"
-    },
-    {
-      "t": "no am păzit pe cineva nu zic blyat",
-      "r": "ardeal"
-    },
-    {
-      "t": "plm am păzit pe cineva nu zic blyat",
-      "r": "sud"
-    },
-    {
-      "t": "io zic am păzit pe cineva nu zic bro",
-      "r": "moldova_ro"
-    },
-    {
-      "t": "da ce am păzit pe cineva nu zic wtf",
-      "r": "basarabia"
-    },
-    {
-      "t": "wait am păzit pe cineva nu zic in plm",
-      "r": "ardeal"
-    },
-    {
-      "t": "bre {n1} e ăla muie",
-      "r": "sud",
+      "t": "Am stat pe {n1} și n-a pățit nimic. Ori n-au atacat acolo, ori sunt zeu.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "măi {n1} e ăla blyat",
-      "r": "moldova_ro",
-      "need": [
-        "n1"
-      ]
+      "t": "Zic că am salvat pe cineva. Nu zic pe cine. Vă place misterul, nu?"
     },
     {
-      "t": "blyat {n1} e ăla suka",
-      "r": "basarabia",
-      "need": [
-        "n1"
-      ]
+      "t": "Pletele mele au oprit un cuțit. Sau o chitară. Nu mai știu, eram beat."
     },
     {
-      "t": "măi {n1} e ăla wtf",
-      "r": "ardeal",
+      "t": "Zic că am salvat pe {n1}. Ori n-au atacat, ori sunt zeu.",
       "need": [
         "n1"
-      ]
-    },
-    {
-      "t": "wtf {n1} e ăla da-l in plm",
-      "r": "sud",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "păi {n1} e ăla da-l",
-      "r": "moldova_ro",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "amu {n1} e ăla davai",
-      "r": "basarabia",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "ba {n1} e ăla bro",
-      "r": "ardeal",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "plm sunt {rol} idk fuck",
-      "r": "sud",
-      "need": [
-        "rol"
       ]
     }
   ],
   "filler": [
     {
-      "t": "ba votez {n1} in plm",
-      "r": "moldova_ro",
+      "t": "Nu mă pot spăla două zile la rând, nu mă pot proteja două nopți pe mine. Regulament de rocker."
+    },
+    {
+      "t": "Cineva vrea sânge. Io vreau țuică și un om viu dimineața."
+    },
+    {
+      "t": "Dacă mă blochează Aia care ține oameni, muriți ca proștii. Țineți-o minte."
+    },
+    {
+      "t": "Am bătături, am plete, am o treabă. Nu mă întrebați de partitură."
+    },
+    {
+      "t": "No, în vestiar miroase a spirt și a frică. Frica nu e a mea."
+    },
+    {
+      "t": "Vreau un om viu dimineața. Voi vreți sânge."
+    },
+    {
+      "t": "Nu mă protejez pe mine două nopți. Regulament."
+    },
+    {
+      "t": "Pletele astea țin și de vânt, și de cuțit, când trebuie."
+    },
+    {
+      "t": "Nu mă spăl, nu mint. E un pachet."
+    },
+    {
+      "t": "Scutul e o ușă. Ușa a ținut. Restu' e discuție."
+    },
+    {
+      "t": "Cineva vrea sânge. Io vreau un om viu."
+    },
+    {
+      "t": "{n1} e ușor de acuzat. Greu e să-l ții în viață.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "ba votez {n1} na hui",
-      "r": "basarabia",
+      "t": "Nu mă pot spăla două zile, nu mă pot proteja două nopți pe mine."
+    },
+    {
+      "t": "Dacă mă blochează Aia care ține oameni, muriți ca proștii."
+    },
+    {
+      "t": "Plete, scut, țuică. Alegeți ce credeți."
+    },
+    {
+      "t": "Ușa a ținut. Sala nu."
+    },
+    {
+      "t": "Scut e meserie. Sânge e lene."
+    },
+    {
+      "t": "Am stat în prag. {n1} a stat în vorbă.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "no votez {n1} blyat",
-      "r": "ardeal",
+      "t": "Pletele sunt ude. Vinovăția lu' {n1} e uscată.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "plm votez {n1} blyat",
-      "r": "sud",
+      "t": "Nu mă spăl. Nu mint. Pachet."
+    },
+    {
+      "t": "Dacă pic, n-aveți ușă."
+    },
+    {
+      "t": "Un om viu dimineața. Asta cer."
+    },
+    {
+      "t": "Nu mă protejez pe mine iar. Regulament."
+    },
+    {
+      "t": "Cine vrea sânge, să-l ia pe {n1}, nu pe scut.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "io zic votez {n1} bro",
-      "r": "moldova_ro",
+      "t": "Lanț greu, cap limpede."
+    },
+    {
+      "t": "Am ținut. Voi discutați."
+    },
+    {
+      "t": "Doctoru' nu e cuțit."
+    },
+    {
+      "t": "Dacă mă blochează, muriți frumos."
+    },
+    {
+      "t": "Țuică, plete, ușă. Alegeți ce credeți."
+    },
+    {
+      "t": "Nu-s erou. Sunt prag."
+    },
+    {
+      "t": "{n1} e ușor. Viața e grea. Țineți viața.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "da ce votez {n1} wtf",
-      "r": "basarabia",
+      "t": "Am acoperit. Restu' e gura voastră."
+    },
+    {
+      "t": "Noaptea stau. Ziua arăt."
+    },
+    {
+      "t": "Cine lovește ușa, nu e de-al nostru."
+    },
+    {
+      "t": "Scutul nu votează. Io da: {n1}.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "wait votez {n1} in plm",
-      "r": "ardeal",
+      "t": "Scutul meu e pentru oameni, nu pentru {n1}.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "bre {n1} e ăla muie",
-      "r": "sud",
+      "t": "Am stat în ușă. {n1} a stat în vorbă. Vorbă e ieftină.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "măi {n1} e ăla blyat",
-      "r": "moldova_ro",
+      "t": "Lanțu' e greu. Vinovăția lu' {n1} e mai grea.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "blyat {n1} e ăla suka",
-      "r": "basarabia",
+      "t": "N-am dormit. {n1} arată ca unu' care a lucrat.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "măi {n1} e ăla wtf",
-      "r": "ardeal",
+      "t": "ăla cu pletele nu se scuză. Arată. {n1}.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "wtf {n1} e ăla da-l in plm",
-      "r": "sud",
-      "need": [
-        "n1"
-      ]
+      "t": "Dacă cade iar cineva, n-am fost io. Am fost scut, nu cuțit."
     },
     {
-      "t": "păi {n1} e ăla da-l",
-      "r": "moldova_ro",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "amu {n1} e ăla davai",
-      "r": "basarabia",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "ba {n1} e ăla bro",
-      "r": "ardeal",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "plm {n1} e criminal fuck",
-      "r": "sud",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "io zic {n1} e criminal wtf",
-      "r": "moldova_ro",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "da ce {n1} e criminal pizdec",
-      "r": "basarabia",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "wait {n1} e criminal no",
-      "r": "ardeal",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "băi {n1} e criminal wtf",
-      "r": "sud",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "wait {n1} e criminal idk",
-      "r": "moldova_ro",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "suka {n1} e criminal in plm",
-      "r": "basarabia",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "stai {n1} e criminal idk",
-      "r": "ardeal",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "wtf {n1} minte blyat",
-      "r": "sud",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "păi {n1} minte bro",
-      "r": "moldova_ro",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "amu {n1} minte wtf",
-      "r": "basarabia",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "ba {n1} minte in plm",
-      "r": "ardeal",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "băi idk dar {n1} da-l in plm",
-      "r": "sud",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "stai {n1} minte in plm",
-      "r": "moldova_ro",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "wait {n1} minte na hui",
-      "r": "basarabia",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "păi {n1} minte blyat",
-      "r": "ardeal",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "ba idk dar {n1} muie",
-      "r": "sud",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "wait idk dar {n1} da-l",
-      "r": "moldova_ro",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "suka idk dar {n1} davai",
-      "r": "basarabia",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "stai idk dar {n1} bro",
-      "r": "ardeal",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "stai {n1} și {n2} mint wtf",
-      "r": "sud",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "ba idk dar {n1} blyat",
-      "r": "moldova_ro",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "ba idk dar {n1} suka",
-      "r": "basarabia",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "no idk dar {n1} wtf",
-      "r": "ardeal",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "bre {n1} și {n2} mint fuck",
-      "r": "sud",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "stai {n1} și {n2} mint idk",
-      "r": "moldova_ro",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "wait {n1} și {n2} mint in plm",
-      "r": "basarabia",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "păi {n1} și {n2} mint idk",
-      "r": "ardeal",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "plm am băut da {n1} blyat",
-      "r": "sud",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "măi {n1} și {n2} mint wtf",
-      "r": "moldova_ro",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "blyat {n1} și {n2} mint pizdec",
-      "r": "basarabia",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "măi {n1} și {n2} mint no",
-      "r": "ardeal",
-      "need": [
-        "n1",
-        "n2"
-      ]
-    },
-    {
-      "t": "bre nu {n1} stai ba da {n1} muie",
-      "r": "sud",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "ba am băut da {n1} in plm",
-      "r": "moldova_ro",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "ba am băut da {n1} na hui",
-      "r": "basarabia",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "no am băut da {n1} blyat",
-      "r": "ardeal",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "wtf nu {n1} stai ba da {n1} da-l in plm",
-      "r": "sud",
-      "need": [
-        "n1"
-      ]
+      "t": "Scutul e greu. Gura voastră e ușoară."
     }
   ],
   "apara": [
     {
-      "t": "ba nu eu in plm",
-      "r": "moldova_ro"
+      "t": "{acuzator} dă în mine, doctoru'. Vrea să moară lumea, ași e?",
+      "need": [
+        "acuzator"
+      ]
     },
     {
-      "t": "ba nu eu na hui",
-      "r": "basarabia"
+      "t": "Mă votați pe mine, ăla cu pletele? Atunci noaptea viitoare vă pup. Fără scut.",
+      "need": [
+        "acuzator"
+      ]
     },
     {
-      "t": "no nu eu blyat",
-      "r": "ardeal"
+      "t": "Io salvez oameni, {acuzator} îi vânează cu gura. Alegeți.",
+      "need": [
+        "acuzator"
+      ]
     },
     {
-      "t": "plm nu eu blyat",
-      "r": "sud"
+      "t": "Dacă pic eu, nu mai are cine să țină ușa. Gândiți, {inj}."
     },
     {
-      "t": "io zic nu eu bro",
-      "r": "moldova_ro"
+      "t": "{acuzator} vânează doctoru'. Vrea noapte fără ușă.",
+      "need": [
+        "acuzator"
+      ]
     },
     {
-      "t": "da ce nu eu wtf",
-      "r": "basarabia"
-    },
-    {
-      "t": "wait nu eu in plm",
-      "r": "ardeal"
-    },
-    {
-      "t": "bre n-am omorât muie",
-      "r": "sud"
-    },
-    {
-      "t": "măi n-am omorât blyat",
-      "r": "moldova_ro"
-    },
-    {
-      "t": "blyat n-am omorât suka",
-      "r": "basarabia"
-    },
-    {
-      "t": "măi n-am omorât wtf",
-      "r": "ardeal"
-    },
-    {
-      "t": "wtf n-am omorât da-l in plm",
-      "r": "sud"
+      "t": "Dacă pic, vă pup fără scut."
     }
   ]
 }

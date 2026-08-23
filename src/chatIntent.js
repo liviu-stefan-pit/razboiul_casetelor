@@ -67,7 +67,9 @@ function classifyIntent(text, mentions, opts = {}) {
     const now = opts.now != null ? opts.now : Date.now();
     const at = opts.lastSpeakerAt;
     const recent = at == null || now - at < 20000;
-    if (isSecondPerson(folded) || recent) {
+    const words = folded.split(/\s+/).filter(Boolean).length;
+    const shortBurst = words <= 5;
+    if (isSecondPerson(folded) || (recent && shortBurst)) {
       mentionIds = [opts.lastSpeakerId];
     }
   }

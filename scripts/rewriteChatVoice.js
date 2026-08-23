@@ -1,5 +1,8 @@
 'use strict';
 
+console.error('rewriteChatVoice.js e retras. Producea salată de injurături. Folosește scripts/gen_bot_chat.js.');
+process.exit(1);
+
 const fs = require('fs');
 const path = require('path');
 

@@ -19,7 +19,7 @@ describe('winConditions', () => {
     assert.equal(win.over, true);
   });
 
-  it('cartel câștigă la greutate de vot > restul, fără SK/Pirotehnist', () => {
+  it('cartel NU câștigă la 2v1 (un vot diferență — se mai joacă ziua)', () => {
     const state = makeState([
       makePlayer('bisnitar'),
       makePlayer('bataus'),
@@ -28,8 +28,23 @@ describe('winConditions', () => {
       makePlayer('pirotehnist', { alive: false }),
     ]);
     const win = checkWin(state);
+    assert.deepEqual(win.winners, []);
+    assert.equal(win.over, false);
+  });
+
+  it('cartel câștigă la 3v1 (două voturi peste sală), fără SK/Pirotehnist', () => {
+    const state = makeState([
+      makePlayer('bisnitar'),
+      makePlayer('bataus'),
+      makePlayer('impostor'),
+      makePlayer('chitarist'),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ]);
+    const win = checkWin(state);
     assert.deepEqual(win.winners, ['cartel']);
     assert.equal(win.over, true);
+    assert.equal(win.reason, 'cartel_majority');
   });
 
   it('cartel NU câștigă la 3v3 capete dacă Cenzorul și Afonul încă țin votul', () => {
@@ -290,6 +305,97 @@ describe('winConditions', () => {
     assert.equal(win.over, false);
   });
 
+  it('3 town vs 3 Cartel: se joacă ziua, Cartelul nu închide', () => {
+    const state = makeState([
+      makePlayer('bisnitar'),
+      makePlayer('bataus'),
+      makePlayer('impostor'),
+      makePlayer('chitarist'),
+      makePlayer('sunetist'),
+      makePlayer('paznic'),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, []);
+    assert.equal(win.over, false);
+  });
+
+  it('3 Cartel vs 2 town (Rocker + Grupista): un vot diferență, noaptea încă contează', () => {
+    const state = makeState([
+      makePlayer('bisnitar'),
+      makePlayer('bataus'),
+      makePlayer('impostor'),
+      makePlayer('rocker'),
+      makePlayer('grupista'),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, []);
+    assert.equal(win.over, false);
+  });
+
+  it('2 Cartel vs Rocker: 2v1 se joacă (scutul mai ține o noapte)', () => {
+    const state = makeState([
+      makePlayer('bisnitar'),
+      makePlayer('impostor'),
+      makePlayer('rocker'),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, []);
+    assert.equal(win.over, false);
+  });
+
+  it('Samsar anulează un vot la 3v3: tot nu închide (anularea e pe o zi)', () => {
+    const town = makePlayer('chitarist');
+    const state = makeState([
+      makePlayer('bisnitar'),
+      makePlayer('bataus'),
+      makePlayer('samsar'),
+      town,
+      makePlayer('sunetist'),
+      makePlayer('paznic'),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ], { cancelledVoteIds: [town.id] });
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, []);
+    assert.equal(win.over, false);
+  });
+
+  it('4 Cartel vs 2 town: două voturi diferență, Cartelul închide', () => {
+    const state = makeState([
+      makePlayer('bisnitar'),
+      makePlayer('bataus'),
+      makePlayer('impostor'),
+      makePlayer('trombonist'),
+      makePlayer('chitarist'),
+      makePlayer('sunetist'),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, ['cartel']);
+    assert.equal(win.over, true);
+  });
+
+  it('3 Cartel vs Cenzor singur: vot 3-2, un vot diferență, se joacă', () => {
+    const state = makeState([
+      makePlayer('bisnitar'),
+      makePlayer('bataus'),
+      makePlayer('impostor'),
+      makePlayer('cenzor'),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, []);
+    assert.equal(win.over, false);
+  });
+
   it('Cartel fără kill vs town 1v1: remiză, nu victorie pe capete', () => {
     const state = makeState([
       makePlayer('impostor'),
@@ -404,6 +510,7 @@ describe('winConditions', () => {
         state: makeState([
           makePlayer('bisnitar'),
           makePlayer('bataus'),
+          makePlayer('impostor'),
           makePlayer('chitarist'),
           makePlayer('solist', { alive: false }),
           makePlayer('pirotehnist', { alive: false }),

@@ -70,6 +70,16 @@
     }).filter(Boolean).join(' · ');
   }
 
+  function formatSaved() {
+    return 'A fost atacat, dar scutul a ținut (Healed)';
+  }
+
+  function formatLastAction(lastAction) {
+    if (!lastAction) return '';
+    if (typeof lastAction === 'string') return lastAction;
+    return lastAction.text || '';
+  }
+
   function appendKilledBy(parent, killedBy) {
     if (!killedBy || !killedBy.length) return parent;
     killedBy.forEach((item, i) => {
@@ -166,6 +176,8 @@
     factionSummary,
     appendWinner,
     formatKilledBy,
+    formatSaved,
+    formatLastAction,
     appendKilledBy,
     renderOverlay,
     markSeen,

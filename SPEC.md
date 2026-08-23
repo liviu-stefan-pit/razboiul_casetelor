@@ -147,6 +147,9 @@ La join, serverul alocă un nume liber din `config/names.json` (fără duplicate
 - 30% — țintă aleatorie
 - 10% — se abține
 
+### Fără oameni vii
+Jocul se închide tot instant (fără cronometre live). Înainte de cardul `final`, boții derulează restul de nopți și zile pe loop-ul headless; jurnalul ține minte ce-au făcut. `abandonWinners` rămâne doar ca referință de test, nu ca cale live.
+
 ### Replici (minim în `bot_lines.json`)
 
 **A — Acuzații**
@@ -216,7 +219,7 @@ LOBBY (QR, join, START → umple boți → atribuie roluri)
 
 **Apărare, o singură mutare:** la finalul primei apărări, dacă `peekLynchTarget` e alt jucător viu, acuzatul coboară și noul lider primește un stand complet (25s) + card `retarget`. O a doua schimbare de lider **nu** deschide un al treilea stand: se merge la bilanț, apoi noapte. Boții după retarget pot doar să părăsească noul acuzat (spare-only, un swing), nu să se întoarcă sau să îngrămădească.
 
-`resolve` nu mai e fază live; linger-ul e `announce`. Închiderea meciului trece prin cardul `final` (~6s) înainte de `gameover`. `checkWin` întoarce și `reason` (`town_cleared`, `cartel_majority`, `last_alive`, `duo_solo`, `afon_lynched`, `stalemate`, `max_days`, `no_survivors`); abandonul fără oameni vii folosește `abandoned`.
+`resolve` nu mai e fază live; linger-ul e `announce`. Închiderea meciului trece prin cardul `final` (~6s) înainte de `gameover`. `checkWin` întoarce și `reason` (`town_cleared`, `cartel_majority`, `last_alive`, `duo_solo`, `afon_lynched`, `stalemate`, `max_days`, `no_survivors`). Când nu mai e niciun om viu, boții joacă instant restul de zile (același loop headless); jurnalul primește nopțile, morțile și huiduielile, iar câștigătorii vin din `checkWin` — nu dintr-o victorie automată.
 
 Timerele sunt **autoritative pe server**. Clienții primesc `endsAt` (timestamp ms) și doar afișează. Avans automat la expirare **și** avans imediat când toți jucătorii vii eligibili și-au trimis acțiunea/votul.
 
@@ -281,7 +284,7 @@ Verificate după fiecare rezolvare de noapte și după fiecare eliminare de zi.
 | Câștigător | Condiție |
 |------------|----------|
 | **brigada** | 0 cartel / 0 `solist` / 0 `pirotehnist` vii ȘI cel puțin un membru Brigadă viu |
-| **cartel** | 0 `solist` / 0 `pirotehnist` vii ȘI vot Cartel **>** vot rest. Cenzorul = 2. Paritate (ex. 2 Cartel vs Cenzor = 2/2) → se joacă huiduiala / noaptea; kill-ul nu închide singur. |
+| **cartel** | 0 `solist` / 0 `pirotehnist` vii ȘI vot Cartel **≥ rest + 2**. Cenzorul = 2. Un vot diferență (3v3, 3v2, 2v1, 3 Cartel vs Cenzor) → se joacă ziua; Rocker / Grupista mai țin noaptea. Kill-ul nu închide singur. |
 | **solist** | e singurul jucător viu |
 | **pirotehnist** | e singurul jucător viu |
 | **afon** | a fost votat afară (câștig individual; nu blochează victoria Brigăzii) |

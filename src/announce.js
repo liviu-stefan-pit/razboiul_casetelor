@@ -35,7 +35,7 @@ function causeLabel(cause) {
 }
 
 const SIMPLE_KINDS = ['accused', 'retarget', 'lynch', 'no_lynch', 'nightfall', 'final'];
-const MORNING_CAUSES = ['mafia', 'sk', 'ignite', 'none'];
+const MORNING_CAUSES = ['mafia', 'sk', 'ignite', 'none', 'saved'];
 
 let cached = null;
 
@@ -115,20 +115,50 @@ function subjectTokens(subject) {
   };
 }
 
+function publicLastAction(action) {
+  if (!action) return null;
+  if (typeof action === 'string') return { text: action };
+  const text = action.text || '';
+  if (!text && !action.targetName) return null;
+  return {
+    text,
+    targetName: action.targetName || '',
+    role: action.role || null,
+    clause: action.clause || '',
+  };
+}
+
+function isSavedSubject(subject) {
+  return !!(subject && (subject.kind === 'saved' || subject.cause === 'saved'));
+}
+
+function morningBucketKey(subject) {
+  if (isSavedSubject(subject)) return 'saved';
+  return (subject && subject.cause) || 'mafia';
+}
+
 function publicSubjects(kind, subjects) {
   const reveal = kind === 'lynch' || kind === 'morning';
   return (subjects || []).map((s) => {
+    const saved = isSavedSubject(s);
     const out = {
       id: s.id || null,
       name: s.name || '',
       cause: s.cause || null,
     };
+    if (saved) {
+      out.kind = 'saved';
+      out.saved = true;
+      return out;
+    }
     if (reveal) {
       out.killedBy = killedByList(s.causes || [s.cause]);
       if (s.role) {
         out.role = s.role;
         out.roleName = s.roleName || formatRoleLabel(s.role);
       }
+      const lastAction = publicLastAction(s.lastAction);
+      if (lastAction) out.lastAction = lastAction;
     }
     return out;
   });
@@ -160,10 +190,11 @@ function buildAnnouncement(kind, ctx = {}, rng = Math.random) {
       title = fillTokens(picked.title, tokens);
       line = fillTokens(picked.line, tokens);
     } else {
-      const firstBucket = pack.morning[first.cause] || pack.morning.mafia;
+      const firstKey = morningBucketKey(first);
+      const firstBucket = pack.morning[firstKey] || pack.morning.mafia;
       title = fillTokens(pickFrom(firstBucket, rng).title, subjectTokens(first));
       line = subjects.map((subject) => {
-        const bucket = pack.morning[subject.cause] || pack.morning.mafia;
+        const bucket = pack.morning[morningBucketKey(subject)] || pack.morning.mafia;
         return fillTokens(pickFrom(bucket, rng).line, subjectTokens(subject));
       }).join(' ');
     }

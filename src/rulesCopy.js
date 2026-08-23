@@ -70,6 +70,24 @@ function formatKilledBy(causes) {
   }).join(' · ');
 }
 
+function nightOutcomeLabel(id) {
+  const entry = rules.nightOutcomes && rules.nightOutcomes[id];
+  if (!entry) return null;
+  return {
+    id,
+    themed: entry.themed || id,
+    plain: entry.plain || '',
+    how: entry.how || entry.themed || id,
+  };
+}
+
+function formatSaved() {
+  const entry = nightOutcomeLabel('saved');
+  if (!entry) return 'Atacat, dar scos';
+  if (entry.plain) return `${entry.how} (${entry.plain})`;
+  return entry.how;
+}
+
 function themedWinLabels() {
   const out = {};
   for (const [id, entry] of Object.entries(rules.winLabels || {})) {
@@ -89,4 +107,6 @@ module.exports = {
   deathCauseLabel,
   killedByList,
   formatKilledBy,
+  nightOutcomeLabel,
+  formatSaved,
 };

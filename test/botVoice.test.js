@@ -58,6 +58,20 @@ describe('bot voice', () => {
     assert.ok(pool.every((t) => !t.r || t.r === 'ardeal'));
   });
 
+  it('deschidere is a sentence, not swear salad', () => {
+    const salad = /\b(in plm|plm|blyat|suka|muie|fuck|nahui|na hui|pizdec|wtf)\b/gi;
+    for (const tpl of pack.general.deschidere || []) {
+      const stripped = String(tpl.t)
+        .replace(/\{inj\}/g, '')
+        .replace(salad, '')
+        .replace(/[^a-zăâîșț ]/gi, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const words = stripped.split(' ').filter(Boolean);
+      assert.ok(words.length >= 4, tpl.t);
+    }
+  });
+
   it('does not keep the old cryptic riddles', () => {
     const texts = [
       ...Object.values(pack.general).flat(),

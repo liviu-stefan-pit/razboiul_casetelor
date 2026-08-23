@@ -122,6 +122,36 @@ describe('announce picker', () => {
     assert.equal(hung.subjects[0].killedBy[0].plain, 'Lynch');
   });
 
+  it('morning saved bucket, fără rol', () => {
+    const a = buildAnnouncement('morning', {
+      subjects: [{ id: 'gina', name: 'Gina Basistă', cause: 'saved', kind: 'saved' }],
+    }, lock);
+    assert.match(a.line, /Gina Basistă/);
+    assert.equal(a.subjects[0].saved, true);
+    assert.equal(a.subjects[0].role, undefined);
+    assert.equal(a.subjects[0].killedBy, undefined);
+  });
+
+  it('morning death carries lastAction', () => {
+    const a = buildAnnouncement('morning', {
+      subjects: [{
+        id: 'gina',
+        name: 'Gina Basistă',
+        role: 'grupista',
+        roleName: 'Grupista Agasantă',
+        cause: 'mafia',
+        lastAction: {
+          text: 'A murit în timp ce îl distragea pe Gigel.',
+          targetName: 'Gigel',
+          clause: 'în timp ce îl distragea pe Gigel',
+        },
+      }],
+    }, lock);
+    assert.equal(a.subjects[0].role, 'grupista');
+    assert.equal(a.subjects[0].lastAction.targetName, 'Gigel');
+    assert.match(a.subjects[0].lastAction.text, /Gigel/);
+  });
+
   it('duration 0 skips; extra deaths add time', () => {
     assert.equal(announceDurationMs('accused', { announce: ZERO_ANNOUNCE }), 0);
     assert.equal(announceDurationMs('lynch', { announce: { judgmentSec: 5 } }), 5000);

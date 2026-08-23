@@ -32,7 +32,7 @@
     "maxHumanReactsPerDay": 6,
     "maxInsultReactsPerDay": 6,
     "insultCooldownMs": 2000,
-    "mentionChance": 0.45,
+    "mentionChance": 0.72,
     "addressedCooldownMs": 2500,
     "styleChance": 0.35,
     "beliefNoise": 0.25,

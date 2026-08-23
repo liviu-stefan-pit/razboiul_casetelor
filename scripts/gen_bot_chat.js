@@ -377,6 +377,40 @@ general.haos.push(
   T('Am un nod. Ori e emoție, ori e parizerul de ieri.'),
 );
 
+general.salvare = [
+  T('{salvat} a fost atacat și totuși e în picioare. Ăla cu pletele lucrează.', ['salvat']),
+  T('Ba, {salvat} trebuia să cadă azi-noapte. N-a căzut. Gândiți.', ['salvat']),
+  T('{salvat} a prins o lovitură și a ieșit viu. Cineva l-a ținut.', ['salvat']),
+  T('Atac pe {salvat}, zero cadavre. Scutul a ținut, nu norocul.', ['salvat']),
+  T('Mă, {salvat} e viu dintr-un motiv. Ăla cu pletele n-a dormit.', ['salvat']),
+  T('{inj}, {salvat} a fost vizitat cu cuțitul și tot râde. Notați-vă.', ['salvat']),
+  T('Noaptea a vrut {salvat}. Dimineața {salvat} bea Cico. Asta e info.', ['salvat']),
+  T('Dacă {salvat} a scăpat, atacul a fost real. Cine tace știe.', ['salvat']),
+  T('{salvat} a fost pe listă azi-noapte. Lista s-a rupt. Cine o ține?', ['salvat']),
+  T('Io zic de {salvat}: atacat, scos, gata. Nu e coincidentă.', ['salvat']),
+  T('Păi {salvat} n-are zgârietură și totuși a fost vânat. Vorbiți de asta, nu de suc.', ['salvat']),
+  T('{n1} zâmbește că {salvat} e viu. Io nu zâmbesc la atacuri ratate.', ['n1', 'salvat']),
+  T('Sala, {salvat} a fost lovit. Cineva l-a scos. Cineva a ratat. Alegeți vinovatul.', ['salvat']),
+  T('Băi, {salvat} e proba zilei. Atac + viață = doctor pe undeva.', ['salvat']),
+  T('Azi nu începem cu povești. {salvat} a fost atacat și n-a murit. Asta e ședința.', ['salvat']),
+  T('{salvat} trebuia să lipsească de pe afiș. Nu lipsește. Cine a vrut golul?', ['salvat']),
+];
+
+general.ultima_actiune = [
+  T('{ultimaActiune} Asta nu e coincidență.', ['ultimaActiune']),
+  T('{mort} a murit {ultimaActiune}. Notați-vă ținta.', ['mort', 'ultimaActiune']),
+  T('Ultima treabă: {ultimaActiune} Ținta era {ultimaTinta}.', ['ultimaActiune', 'ultimaTinta']),
+  T('{mort} a picat {ultimaActiune}. {ultimaTinta} știe mai mult decât zice.', ['mort', 'ultimaActiune', 'ultimaTinta']),
+  T('Băi, {ultimaTinta} era ținut azi-noapte. Apoi a căzut ăla care-l ținea. Gândiți.', ['ultimaTinta']),
+  T('{inj}, {mort} n-a murit degeaba. {ultimaActiune}', ['mort', 'ultimaActiune']),
+  T('Io întreb: de ce {ultimaTinta} era ocupat tocmai noaptea aia?', ['ultimaTinta']),
+  T('{ultimaTinta} a fost ținut. {mort} a plătit. Nu-mi place combinația.', ['ultimaTinta', 'mort']),
+  T('Dacă {mort} a murit {ultimaActiune}, atunci {ultimaTinta} e martor ori țintă.', ['mort', 'ultimaActiune', 'ultimaTinta']),
+  T('No, {ultimaActiune} Cineva a vrut să-l oprească din treabă.', ['ultimaActiune']),
+  T('{mort} a căzut în timpul vizitei. Ținta: {ultimaTinta}. Nu e accident de cabină.', ['mort', 'ultimaTinta']),
+  T('Păi {ultimaTinta}, tu ce-ai făcut cât {mort} te ținea? Exact, zi.', ['ultimaTinta', 'mort']),
+];
+
 function roleFile(info, lie, filler, apara) {
   return { info, lie, filler, apara };
 }
@@ -1387,21 +1421,174 @@ for (const [id, groups] of Object.entries(pack3.roles || {})) {
   }
 }
 
+const CONSTRUCTIVE_CATS = new Set([
+  'deschidere', 'bocet', 'salvare', 'ultima_actiune', 'agree', 'question', 'scold',
+]);
+
+function stripInj(text) {
+  let s = String(text || '')
+    .replace(/\{inj\},?\s*/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/^[,.\s]+/, '')
+    .trim();
+  if (s && /[a-zăâîșț]/i.test(s[0]) && s[0] === s[0].toLowerCase()) {
+    s = s[0].toUpperCase() + s.slice(1);
+  }
+  return s;
+}
+
+function sanitizeText(text) {
+  let s = String(text || '');
+  const replacements = [
+    [/îmi tai pletele/gi, 'îmi tai diurna'],
+    [/Mixerul nu minte/gi, 'Urechea nu minte'],
+    [/mixerul nu minte/gi, 'urechea nu minte'],
+    [/restu['’]? e zgomot/gi, "restu' e aer"],
+    [/bandă inversă/gi, 'casetă invers'],
+    [/banda inversă/gi, 'caseta invers'],
+    [/n-are față de noapte/gi, 'n-are față de om'],
+    [/vinovatul e tăcere/gi, 'vinovatul tace'],
+    [/ratat autobuzu/gi, 'pierdut microfonu'],
+    [/din turmă/gi, 'din inerție'],
+    [/Sunetistul/g, 'Ăla de la boxe'],
+    [/sunetistu['’]?l?/gi, 'ăla de la boxe'],
+    [/Rockerul/g, 'Ăla cu pletele'],
+    [/rockeru['’]?l?/gi, 'ăla cu pletele'],
+    [/Paznicul/g, 'Ăla de la ușă'],
+    [/paznicu['’]?l?/gi, 'ăla de la ușă'],
+    [/Detectorul/g, 'Ăla cu aparatu'],
+    [/detectoru['’]?l?/gi, 'ăla cu aparatu'],
+    [/Grupista/g, 'Aia care ține oameni'],
+    [/grupista/gi, 'aia care ține oameni'],
+    [/Cenzoru['’]?l?/g, 'Ăla cu votu dublu'],
+    [/cenzoru['’]?l?/gi, 'ăla cu votu dublu'],
+    [/\bCenzor\b/g, 'Ăla cu votu dublu'],
+    [/\bcenzor\b/gi, 'ăla cu votu dublu'],
+    [/Cartelului/gi, 'ăstora de noapte'],
+    [/Cartelul/gi, 'ăștia de noapte'],
+    [/Cartelu['’]?/gi, 'ăștia de noapte'],
+    [/cartel/gi, 'mafia'],
+    [/Brigada/g, 'sala'],
+    [/brigadă/gi, 'sala'],
+    [/brigada/gi, 'sala'],
+    [/turma /gi, 'sala '],
+    [/Turma /g, 'Sala '],
+    [/un ultim cuvânt nu e dovadă de vină/gi, 'un cuvânt la bară nu e semn de vină'],
+    [/un ultim cuvânt nu e vină/gi, 'un cuvânt la bară nu e vină'],
+  ];
+  for (const [re, to] of replacements) s = s.replace(re, to);
+  return s.replace(/\s+/g, ' ').trim();
+}
+
+function sanitizeTpl(item) {
+  if (typeof item === 'string') return T(sanitizeText(item));
+  const out = { t: sanitizeText(item.t || item.text || '') };
+  if (item.need && item.need.length) out.need = item.need.slice();
+  if (item.r) out.r = item.r;
+  return out;
+}
+
+function sanitizeList(list) {
+  return (list || []).map(sanitizeTpl).filter((item) => item.t);
+}
+
+function startsWithOpener(text, openers) {
+  const lower = String(text || '').toLowerCase();
+  return openers.some((op) => lower.startsWith(op.toLowerCase()));
+}
+
+function withPrefix(text, prefix) {
+  if (!text) return text;
+  if (text.length <= 10) return text;
+  if (/^\{inj\}/i.test(text)) return text;
+  return `${prefix}${text[0].toLowerCase()}${text.slice(1)}`;
+}
+
+function regionalCopies(item) {
+  const base = sanitizeTpl(item);
+  const t = base.t;
+  const need = base.need;
+  if (base.r) return [base];
+  const variants = [
+    { r: 'moldova_ro', t: startsWithOpener(t, ['ba', 'măi', 'io ', 'păi']) ? t : withPrefix(t, 'Ba, ') },
+    { r: 'basarabia', t: startsWithOpener(t, ['ba', 'blyat', 'amu']) ? t : withPrefix(t, 'Amu, ') },
+    { r: 'ardeal', t: startsWithOpener(t, ['no,', 'no ', 'wait']) ? t : withPrefix(t, 'No, ') },
+    { r: 'sud', t: startsWithOpener(t, ['bre', 'mă,']) ? t : withPrefix(t, 'Bre, ') },
+  ];
+  return variants.map((row) => {
+    const out = { t: row.t, r: row.r };
+    if (need && need.length) out.need = need;
+    return out;
+  });
+}
+
+function expandGeneral(pack) {
+  const out = {};
+  for (const [cat, list] of Object.entries(pack)) {
+    const seen = new Set();
+    const expanded = [];
+    for (const item of list || []) {
+      const source = CONSTRUCTIVE_CATS.has(cat)
+        ? { ...sanitizeTpl(item), t: stripInj((item && item.t) || item) }
+        : item;
+      for (const copy of regionalCopies(source)) {
+        if (CONSTRUCTIVE_CATS.has(cat)) copy.t = stripInj(copy.t);
+        const key = `${copy.r}::${copy.t}`;
+        if (!copy.t || seen.has(key)) continue;
+        seen.add(key);
+        expanded.push(copy);
+      }
+    }
+    out[cat] = expanded;
+  }
+  return out;
+}
+
+function sanitizeRoles(pack) {
+  const out = {};
+  for (const [id, groups] of Object.entries(pack)) {
+    out[id] = {};
+    for (const [group, list] of Object.entries(groups)) {
+      out[id][group] = sanitizeList(list);
+    }
+  }
+  return out;
+}
+
+function sanitizeDefense(pack) {
+  return {
+    generic: sanitizeList(pack.generic),
+    self: sanitizeList(pack.self),
+    attack: sanitizeList(pack.attack),
+    roles: Object.fromEntries(
+      Object.entries(pack.roles || {}).map(([id, list]) => [id, sanitizeList(list)]),
+    ),
+  };
+}
+
+const generalOut = expandGeneral(general);
+const rolesOut = sanitizeRoles(roles);
+const defenseOut = sanitizeDefense(defense);
+
 writeJson('swears.json', swears);
-writeJson('general.json', general);
-writeJson('defense.json', defense);
-for (const [id, data] of Object.entries(roles)) {
+writeJson('general.json', generalOut);
+writeJson('defense.json', defenseOut);
+for (const [id, data] of Object.entries(rolesOut)) {
   const outId = idMap[id] || id;
   padRole(outId, data);
+  data.info = sanitizeList(data.info);
+  data.lie = sanitizeList(data.lie);
+  data.filler = sanitizeList(data.filler);
+  data.apara = sanitizeList(data.apara);
   writeJson(path.join('roles', `${outId}.json`), data);
 }
 
 const swearCount = countTemplates(swears);
-const generalCount = countTemplates(general);
-const defenseCount = countTemplates(defense);
+const generalCount = countTemplates(generalOut);
+const defenseCount = countTemplates(defenseOut);
 console.log(`swears: ${swearCount}`);
 console.log(`general: ${generalCount}`);
 console.log(`defense: ${defenseCount}`);
-for (const [id, data] of Object.entries(roles)) {
+for (const [id, data] of Object.entries(rolesOut)) {
   console.log(`role ${id}: ${countTemplates(data)}`);
 }

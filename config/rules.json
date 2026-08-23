@@ -6,7 +6,7 @@
   },
   "cumSeJoaca": [
     "Noaptea, cine are putere alege o țintă pe telefon. Cine n-are putere apasă Gata.",
-    "Dimineața, TV-ul anunță cine a căzut, de cine (Cartel / Mafia, Solist / Serial Killer, Scânteie / Arsonist) și rolul.",
+    "Dimineața, TV-ul anunță cine a căzut, de cine (Cartel / Mafia, Solist / Serial Killer, Scânteie / Arsonist) și rolul. Dacă cineva a fost atacat dar scos, se zice. Dacă un om din Brigadă a căzut în timpul vizitei, se zice pe cine ținea.",
     "Ziua, toți vorbesc în chat și votează pe cine vor huiduit de pe scenă.",
     "Cine are cele mai multe voturi urcă la bară și se apără. Votul încă se poate schimba.",
     "Dacă sala se răzgândește o dată, microfonul trece la noul acuzat. A doua oară se închide huiduiala.",
@@ -14,7 +14,7 @@
   ],
   "cumCastigi": [
     "Brigada (Town) câștigă când tot Cartelul, Solistul și Pirotehnistul sunt scoși.",
-    "Cartelul (Mafia) câștigă când rămâne majoritar la vot și nu mai e Solist sau Pirotehnist viu.",
+    "Cartelul (Mafia) câștigă când are cel puțin două voturi peste restul sălii și nu mai e Solist sau Pirotehnist viu. La 3-3 sau 3-2 se mai joacă: Brigada poate huidui un Cartel, iar Rockerul sau Grupista mai țin noaptea.",
     "Afonul (Jester) câștigă dacă e huiduit afară ziua — exact ce vrea.",
     "Solistul (Serial Killer) și Pirotehnistul (Arsonist) câștigă fiecare dacă rămân ultimii vii.",
     "Se poate câștiga împreună: Afonul + o facțiune, dacă Afonul a fost huiduit mai devreme."
@@ -50,7 +50,7 @@
     "cartel": {
       "themed": "Cartelul „Mișcă Buzele că Merge Banda”",
       "plain": "Mafia",
-      "how": "Rămâne majoritar la vot, fără Solist sau Pirotehnist viu."
+      "how": "Rămâne cu două voturi peste sală, fără Solist sau Pirotehnist viu."
     },
     "solist": {
       "themed": "Solistul Rebutat la Preselecție",
@@ -75,14 +75,14 @@
   },
   "motive": {
     "town_cleared": "Toți din Cartel, plus Solistul și Pirotehnistul, au fost scoși din festival.",
-    "cartel_majority": "Cartelul a rămas majoritar la vot. Nu mai putea fi huiduit afară.",
+    "cartel_majority": "Cartelul a rămas cu două voturi peste sală. Huiduiala nu-i mai putea întoarce.",
     "last_alive": "A rămas un singur artist viu.",
     "duo_solo": "Afonul a rămas față-n față cu un Debusolat care închide masa.",
     "afon_lynched": "Afonul a fost huiduit afară — exact ce voia.",
     "stalemate": "Nimeni nu mai poate ucide noaptea și huiduiala e blocată.",
     "max_days": "Festivalul a ținut prea mult. S-a tăiat curentul de tot.",
     "no_survivors": "Nu a mai rămas nimeni în picioare.",
-    "abandoned": "Nu a mai rămas niciun om viu. Boții au închis sala."
+    "abandoned": "Nu a mai rămas niciun om viu. Boții au jucat restul festivalului între ei."
   },
   "deathCauses": {
     "mafia": {
@@ -104,6 +104,13 @@
       "themed": "Huiduială",
       "plain": "Lynch",
       "how": "Huiduit de sală"
+    }
+  },
+  "nightOutcomes": {
+    "saved": {
+      "themed": "Atacat, dar scos",
+      "plain": "Healed",
+      "how": "A fost atacat, dar scutul a ținut"
     }
   }
 }

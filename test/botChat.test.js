@@ -10,6 +10,7 @@ const {
   runBotChatWave,
   chatChance,
   hasRealInfo,
+  maybeBotLine,
   KNOWN_TOKENS,
   pickSwear,
 } = require('../src/botChat');
@@ -93,6 +94,9 @@ describe('botChat pack', () => {
         rezultat: 'Cinstit',
         rol: 'Sunetistul',
         lider: liveA,
+        salvat: liveA.name,
+        ultimaTinta: liveB.name,
+        ultimaActiune: `în timp ce îl distragea pe ${liveB.name}`,
         mentions: new Set(),
       };
       const rendered = renderTemplate(tpl, ctx, rng, pack);
@@ -172,6 +176,63 @@ describe('botChat memorie și șanse', () => {
     assert.ok(townRate >= 0.08 && townRate <= 0.50, `townRate=${townRate}`);
     assert.ok(infoRate >= 0.25, `infoRate=${infoRate}`);
     void KNOWN_TOKENS;
+  });
+
+  it('wave 0 comentează salvarea, nu doar înjură', () => {
+    const bot = fakePlayer(0, 'chitarist', { id: 'bot', name: 'Dan Șlagăr' });
+    const saved = fakePlayer(1, 'chitarist', { id: 'saved', name: 'Gina Basistă' });
+    const hits = [];
+    for (let i = 0; i < 24; i++) {
+      const state = {
+        dayNumber: 1,
+        phase: 'day',
+        players: [bot, saved],
+        votes: {},
+        lastNightDeaths: [],
+        lastNightSaves: [{ name: 'Gina Basistă', playerId: 'saved', targetId: 'saved' }],
+        chat: { public: [], mafia: [], dead: [] },
+        botMemory: {
+          daySeen: 1, mentions: {}, accusations: {}, claims: [],
+          wave: 0, recentTemplates: [], recentSwears: [],
+        },
+      };
+      const msg = maybeBotLine(state, bot, rngFrom(100 + i), { botChat: { townChance: 1 } }, 0, { force: true });
+      if (msg && msg.text) hits.push(msg.text);
+    }
+    assert.ok(hits.length >= 8, `lines=${hits.length}`);
+    assert.ok(hits.some((t) => /Gina/i.test(t)), hits.slice(0, 5).join(' | '));
+  });
+
+  it('wave 0 leagă moartea grupistei de ținta ei', () => {
+    const bot = fakePlayer(0, 'chitarist', { id: 'bot', name: 'Dan Șlagăr' });
+    const hits = [];
+    for (let i = 0; i < 24; i++) {
+      const state = {
+        dayNumber: 2,
+        phase: 'day',
+        players: [bot, fakePlayer(1, 'chitarist', { id: 'vali', name: 'Vali Playback' })],
+        votes: {},
+        lastNightDeaths: [{
+          name: 'Rodica Refren',
+          playerId: 'dead',
+          role: 'grupista',
+          lastAction: {
+            targetName: 'Vali Playback',
+            clause: 'în timp ce îl distragea pe Vali Playback',
+            text: 'A murit în timp ce îl distragea pe Vali Playback.',
+          },
+        }],
+        lastNightSaves: [],
+        chat: { public: [], mafia: [], dead: [] },
+        botMemory: {
+          daySeen: 2, mentions: {}, accusations: {}, claims: [],
+          wave: 0, recentTemplates: [], recentSwears: [],
+        },
+      };
+      const msg = maybeBotLine(state, bot, rngFrom(300 + i), { botChat: { townChance: 1 } }, 0, { force: true });
+      if (msg && msg.text) hits.push(msg.text);
+    }
+    assert.ok(hits.some((t) => /Vali|Rodica|distragea/i.test(t)), hits.slice(0, 6).join(' | '));
   });
 
   it('pickSwear with the recent ring cycles unused swears', () => {

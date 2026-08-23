@@ -175,6 +175,28 @@
         "Noapte lungă, zero victime. Sala se umple din nou.",
         "Nimeni jos. Reflectoarele găsesc aceleași fețe."
       ]
+    },
+    "saved": {
+      "titles": [
+        "Atacat, dar scos",
+        "Scutul a ținut",
+        "A scăpat",
+        "Noapte cu rană, fără mort",
+        "Cabina a rezistat",
+        "Lovitură ratată",
+        "A rămas în picioare",
+        "Atacul s-a spart"
+      ],
+      "lines": [
+        "{name} a fost atacat azi-noapte, dar scutul a ținut. A scăpat.",
+        "Au dat în {name} și n-au nimerit. E tot în picioare.",
+        "{name} a prins o lovitură de noapte și a ieșit viu.",
+        "Cabina lui {name} a fost lovită. {name} n-a căzut.",
+        "Atac pe {name}. Scutul a ținut. Nicio victimă.",
+        "{name} trebuia să lipsească de pe afiș. Nu lipsește.",
+        "Noaptea a vrut {name}. Dimineața {name} e tot aici.",
+        "Lovitură pe {name}, apoi tăcere. A scăpat."
+      ]
     }
   },
   "nightfall": {

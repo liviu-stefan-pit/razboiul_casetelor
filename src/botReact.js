@@ -138,7 +138,7 @@ function pickTrigger(bot, classified, msg, state) {
     }
   }
 
-  if (classified.hasSwear && !me) {
+  if ((intent === 'swear' || intent === 'swear_at') && !me) {
     if (persona.aggression > 0.6) {
       return { kind: 'join_swear', score: persona.aggression * 0.35, speakerId: msg.fromId };
     }

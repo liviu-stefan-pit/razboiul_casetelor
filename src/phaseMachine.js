@@ -12,7 +12,7 @@ const {
 } = require('./gameState');
 const { resolveNight } = require('./nightResolver');
 const { resolveVotes, peekLynchTarget, buildVoteTally } = require('./dayResolver');
-const { checkWin, abandonWinners } = require('./winConditions');
+const { checkWin } = require('./winConditions');
 const { applyBotNightActions, applyBotDayChat, applyBotVotes, applyDefenseChat, followGodfatherTarget } = require('./bots');
 const { maybeBotLine } = require('./botChat');
 const { ingestNightKnowledge, noteChat } = require('./botMemory');
@@ -20,7 +20,7 @@ const { applyLynchBelief, decayHeats } = require('./botBelief');
 const { resetDayReacts, collectReactions, produceReaction } = require('./botReact');
 const { resetDefenseSwings, planDefenseVoteSwings, applyVoteSwing } = require('./defenseVotes');
 const { getRole, formatRoleLabel } = require('./roles');
-const { formatWin, formatNightFall } = require('./events');
+const { formatWin, formatNightFall, formatBotsContinue } = require('./events');
 const { reasonText, winLabelsMap } = require('./rulesCopy');
 const { randomFn, shuffle } = require('./roleAssignment');
 const {
@@ -96,10 +96,12 @@ function resolveNightPhase(state, extra = {}) {
   ingestNightKnowledge(state, result.privateResults, actionsSnapshot);
   state.nightActions = {};
   state.lastNightDeaths = result.deaths || [];
-  state.lastNightBulletin = (result.publicEvents || []).map((event) => ({
-    type: event.type,
-    text: event.text,
-  }));
+  state.lastNightSaves = result.saves || [];
+  state.lastNightBulletin = (result.publicEvents || []).map((event) => {
+    const row = { type: event.type, text: event.text };
+    if (event.name) row.name = event.name;
+    return row;
+  });
   state.privateInbox = {};
   for (const pr of result.privateResults) {
     if (!state.privateInbox[pr.playerId]) state.privateInbox[pr.playerId] = [];
@@ -190,6 +192,75 @@ function validateVote(state, player, targetId) {
   return null;
 }
 
+function heatDecayOf(config, extra) {
+  if (extra && extra.heatDecay != null) return extra.heatDecay;
+  return config && config.botChat && config.botChat.heatDecay;
+}
+
+/**
+ * Play unresolved night/day phases with bots until checkWin.
+ * Does not call enterGameOver — the caller decides how to close.
+ */
+function playUntilOver(state, config, extra = {}) {
+  const rng = extra.rng || Math.random;
+  const deathsByRole = extra.deathsByRole || {};
+  const heatDecay = heatDecayOf(config, extra);
+  let steps = 0;
+  const cap = extra.cap || ((state.maxDays || 20) * 6 + 10);
+
+  while (state.phase !== 'gameover') {
+    if (++steps > cap) {
+      const seed = extra.seed != null ? `seed=${extra.seed}, ` : '';
+      throw new Error(`Meciul nu s-a terminat (${seed}zi=${state.dayNumber}, faza=${state.phase})`);
+    }
+    if (state.phase === 'night') {
+      appendEvents(state, [{ type: 'night', text: formatNightFall() }]);
+      applyBotNightActions(state, rng, config);
+      resolveNightPhase(state, { deathsByRole, heatDecay });
+      const win = checkWin(state);
+      if (win.over) return win;
+      enterDay(state);
+    } else if (state.phase === 'day' || state.phase === 'defense') {
+      if (state.phase === 'defense') state.phase = 'day';
+      applyBotDayChat(state, rng, config, 0);
+      applyBotDayChat(state, rng, config, 1);
+      applyBotDayChat(state, rng, config, 2);
+      applyBotVotes(state, rng);
+      applyDefenseChat(state, rng, config);
+      resolveDayPhase(state, { deathsByRole, heatDecay });
+      const win = checkWin(state);
+      if (win.over) return win;
+      state.dayNumber += 1;
+      enterNight(state);
+    } else {
+      throw new Error(`Fază neașteptată: ${state.phase}`);
+    }
+  }
+
+  return {
+    winners: (state.winners || []).slice(),
+    over: true,
+    reason: state.winReason || null,
+  };
+}
+
+/**
+ * After the last human dies, fast-forward the remaining days among bots.
+ * Current phase is assumed already resolved (same hook as finishIfOverOrAbandoned).
+ */
+function continueAbandonedBots(state, config, extra = {}) {
+  const already = checkWin(state);
+  if (already.over) return already;
+  appendEvents(state, [{ type: 'system', text: formatBotsContinue() }]);
+  if (state.phase === 'night') {
+    enterDay(state);
+  } else if (state.phase === 'day' || state.phase === 'defense' || state.phase === 'announce') {
+    state.dayNumber += 1;
+    enterNight(state);
+  }
+  return playUntilOver(state, config, extra);
+}
+
 function runHeadlessGame(config, seed) {
   const state = createGameState(config);
   const rng = randomFn(seed);
@@ -197,42 +268,8 @@ function runHeadlessGame(config, seed) {
   const started = startGame(state, { rng });
   if (!started.ok) throw new Error(started.message);
 
-  let steps = 0;
-  const cap = (state.maxDays || 20) * 6 + 10;
-
-  while (state.phase !== 'gameover') {
-    if (++steps > cap) {
-      throw new Error(`Meciul nu s-a terminat (seed=${seed}, zi=${state.dayNumber}, faza=${state.phase})`);
-    }
-    if (state.phase === 'night') {
-      applyBotNightActions(state, rng, config);
-      resolveNightPhase(state, {
-        deathsByRole,
-        heatDecay: config.botChat && config.botChat.heatDecay,
-      });
-      const win = checkWin(state);
-      if (win.over) enterGameOver(state, win.winners, win.reason);
-      else enterDay(state);
-    } else if (state.phase === 'day') {
-      applyBotDayChat(state, rng, config, 0);
-      applyBotDayChat(state, rng, config, 1);
-      applyBotDayChat(state, rng, config, 2);
-      applyBotVotes(state, rng);
-      applyDefenseChat(state, rng, config);
-      resolveDayPhase(state, {
-        deathsByRole,
-        heatDecay: config.botChat && config.botChat.heatDecay,
-      });
-      const win = checkWin(state);
-      if (win.over) enterGameOver(state, win.winners, win.reason);
-      else {
-        state.dayNumber += 1;
-        enterNight(state);
-      }
-    } else {
-      throw new Error(`Fază neașteptată: ${state.phase}`);
-    }
-  }
+  const win = playUntilOver(state, config, { rng, deathsByRole, seed });
+  enterGameOver(state, win.winners, win.reason);
 
   return {
     winners: state.winners.slice(),
@@ -308,15 +345,23 @@ function createPhaseRuntime(state, config, hooks = {}) {
     };
   }
 
-  function morningSubjects(deaths) {
-    return (deaths || []).map((d) => ({
+  function morningSubjects(deaths, saves) {
+    const deathSubs = (deaths || []).map((d) => ({
       id: d.playerId,
       name: d.name,
       role: d.role,
       roleName: formatRoleLabel(d.role),
       cause: d.cause,
       causes: d.causes || [d.cause],
+      lastAction: d.lastAction || null,
     }));
+    const saveSubs = (saves || []).map((s) => ({
+      id: s.playerId || s.targetId,
+      name: s.name,
+      cause: 'saved',
+      kind: 'saved',
+    }));
+    return deathSubs.concat(saveSubs);
   }
 
   function broadcast() {
@@ -365,7 +410,14 @@ function createPhaseRuntime(state, config, hooks = {}) {
       return true;
     }
     if (shouldAbandonNoHumans(state)) {
-      finishAsGameOver(abandonWinners(state), 'abandoned');
+      const before = state.events.length;
+      const played = continueAbandonedBots(state, config, {
+        rng,
+        deathsByRole,
+        heatDecay: config.botChat && config.botChat.heatDecay,
+      });
+      emitEvents(state.events.slice(before));
+      finishAsGameOver(played.winners, played.reason);
       return true;
     }
     return false;
@@ -627,7 +679,7 @@ function createPhaseRuntime(state, config, hooks = {}) {
     if (finishIfOverOrAbandoned()) return;
     const deaths = result.deaths || [];
     const announcement = buildAnnouncement('morning', {
-      subjects: morningSubjects(deaths),
+      subjects: morningSubjects(deaths, result.saves),
     }, rng);
     enterAnnounceLive(announcement, () => enterDayLive());
   }
@@ -755,6 +807,8 @@ function createPhaseRuntime(state, config, hooks = {}) {
 module.exports = {
   createPhaseRuntime,
   runHeadlessGame,
+  playUntilOver,
+  continueAbandonedBots,
   gameOverPayload,
   enterNight,
   enterDay,

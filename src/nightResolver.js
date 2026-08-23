@@ -8,7 +8,10 @@ const {
   formatDetect,
   formatLookout,
   formatProtectSuccess,
+  formatAttackSaved,
   formatVoteCancelled,
+  formatLastAction,
+  TOWN_VISIT_ROLES,
 } = require('./events');
 
 const RESULT_INNOCENT = 'Cinstit';
@@ -56,6 +59,16 @@ function recordVisit(state, actorId, targetId) {
   }
 }
 
+function lastVisitTarget(state, actorId) {
+  if (!actorId) return null;
+  for (const [targetId, actors] of Object.entries(state.visits || {})) {
+    if (Array.isArray(actors) && actors.includes(actorId)) {
+      return byId(state, targetId);
+    }
+  }
+  return null;
+}
+
 function validTarget(actor, target) {
   if (!actor || !isAlive(target)) return false;
   const meta = getRole(actor.role);
@@ -88,11 +101,12 @@ function resetNightFlags(state) {
 
 /**
  * Pure night resolution. Order matches SPEC.md §6.
- * @returns {{ deaths: object[], privateResults: object[], publicEvents: object[], newState: object }}
+ * @returns {{ deaths: object[], saves: object[], privateResults: object[], publicEvents: object[], newState: object }}
  */
 function resolveNight(state, actions = {}) {
   const newState = cloneState(state);
   const deaths = [];
+  const saves = [];
   const privateResults = [];
   const publicEvents = [];
 
@@ -247,6 +261,21 @@ function resolveNight(state, actions = {}) {
         text: formatProtectSuccess(saved[0].name),
         data: { targetId: saved[0].targetId, saved: true },
       });
+      for (const row of saved) {
+        saves.push({
+          playerId: row.targetId,
+          targetId: row.targetId,
+          name: row.name,
+          cause: row.cause,
+        });
+        publicEvents.push({
+          type: 'saved',
+          text: formatAttackSaved(row.name),
+          playerId: row.targetId,
+          name: row.name,
+          cause: row.cause,
+        });
+      }
     }
   }
 
@@ -324,20 +353,28 @@ function resolveNight(state, actions = {}) {
     player.revealedRole = player.role;
     player.deathCause = death.cause;
     player.deathCauses = death.causes.slice();
+    let lastAction = null;
+    if (TOWN_VISIT_ROLES.has(player.role)) {
+      const visited = lastVisitTarget(newState, player.id);
+      lastAction = formatLastAction(player.role, visited && visited.name);
+    }
+    player.lastAction = lastAction;
+    death.lastAction = lastAction;
     deaths.push(death);
     publicEvents.push({
       type: 'death',
-      text: formatDeath(player, death.cause, death.causes),
+      text: formatDeath(player, death.cause, death.causes, lastAction),
       playerId: player.id,
       role: player.role,
       cause: death.cause,
+      lastAction,
     });
   }
-  if (deaths.length === 0) {
+  if (deaths.length === 0 && saves.length === 0) {
     publicEvents.push({ type: 'morning', text: formatNoDeaths() });
   }
 
-  return { deaths, privateResults, publicEvents, newState };
+  return { deaths, saves, privateResults, publicEvents, newState };
 }
 
 module.exports = {

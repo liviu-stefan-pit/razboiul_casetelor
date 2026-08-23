@@ -107,17 +107,30 @@
           span.className = 'announce-name';
           span.textContent = subject.name || '';
           wrap.appendChild(span);
-          if (showCause && subject.killedBy && subject.killedBy.length && global.RulesPanel) {
+          if (subject.saved) {
+            const saved = document.createElement('div');
+            saved.className = 'announce-saved';
+            saved.textContent = global.RulesPanel && global.RulesPanel.formatSaved
+              ? global.RulesPanel.formatSaved()
+              : 'Atacat, dar scos';
+            wrap.appendChild(saved);
+          } else if (showCause && subject.killedBy && subject.killedBy.length && global.RulesPanel) {
             const cause = document.createElement('div');
             cause.className = 'announce-killed';
             global.RulesPanel.appendKilledBy(cause, subject.killedBy);
             wrap.appendChild(cause);
           }
-          if (showCause && (subject.roleName || subject.role)) {
+          if (showCause && !subject.saved && (subject.roleName || subject.role)) {
             const role = document.createElement('div');
             role.className = 'announce-role';
             role.textContent = subject.roleName || subject.role;
             wrap.appendChild(role);
+          }
+          if (showCause && subject.lastAction && subject.lastAction.text) {
+            const last = document.createElement('div');
+            last.className = 'announce-last-action';
+            last.textContent = subject.lastAction.text;
+            wrap.appendChild(last);
           }
           names.appendChild(wrap);
         }

@@ -69,4 +69,15 @@ describe('chatIntent', () => {
     assert.equal(classified.intent, 'swear_at');
     assert.deepEqual(classified.targets, ['vali']);
   });
+
+  it('a long line with a curse does not pin the last speaker', () => {
+    const hit = classifyIntent(
+      'Blyat, io m-am trezit și deja îmi vine să dau cu microfonu-n perete.',
+      [],
+      { lastSpeakerId: 'vali' },
+    );
+    assert.equal(hit.hasSwear, true);
+    assert.notEqual(hit.intent, 'swear_at');
+    assert.deepEqual(hit.targets, []);
+  });
 });

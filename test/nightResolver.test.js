@@ -30,6 +30,13 @@ describe('nightResolver', () => {
     assert.equal(priv.kind, 'protect_success');
     assert.equal(priv.data.saved, true);
     assert.equal(priv.data.targetId, 'victim');
+    const saved = result.publicEvents.find((e) => e.type === 'saved');
+    assert.ok(saved);
+    assert.match(saved.text, /Gigel/);
+    assert.match(saved.text, /scăpat|ținut|atacat/i);
+    assert.equal(result.saves.length, 1);
+    assert.equal(result.saves[0].name, 'Gigel');
+    assert.equal(result.publicEvents.some((e) => e.type === 'morning'), false);
   });
 
   it('Rockerul salvează de la atacul de bază al Solistului', () => {
@@ -308,6 +315,45 @@ describe('nightResolver', () => {
     const snapshot = structuredClone(state);
     resolveNight(state, actionsFrom(state, { bisnitar: { targetId: victim.id } }));
     assert.deepEqual(state, snapshot);
+  });
+
+  it('noapte lină fără salvare rămâne fără victime', () => {
+    const state = makeState(['chitarist', 'rocker']);
+    const result = resolveNight(state, {});
+    assert.equal(result.deaths.length, 0);
+    assert.equal(result.saves.length, 0);
+    assert.match(result.publicEvents[0].text, /fără victime|picioare/i);
+  });
+
+  it('Grupista moartă primește ultima țintă, fără leak de rol viu', () => {
+    const escort = makePlayer('grupista', { id: 'esc', name: 'Gina Basistă' });
+    const mark = makePlayer('chitarist', { id: 'mark', name: 'Gigel' });
+    const state = makeState([escort, mark, 'solist']);
+    const result = resolveNight(state, actionsFrom(state, {
+      grupista: { targetId: mark.id },
+      solist: { targetId: escort.id },
+    }));
+    const death = result.deaths.find((d) => d.playerId === 'esc');
+    assert.ok(death.lastAction);
+    assert.equal(death.lastAction.targetName, 'Gigel');
+    assert.match(death.lastAction.text, /distragea/);
+    const ev = result.publicEvents.find((e) => e.type === 'death' && e.playerId === 'esc');
+    assert.match(ev.text, /Gigel/);
+    assert.equal(player(result.newState, 'chitarist').alive, true);
+  });
+
+  it('Cartel mort nu scurge ținta atacului', () => {
+    const gf = makePlayer('bisnitar', { id: 'gf', name: 'Șefu' });
+    const victim = makePlayer('chitarist', { id: 'victim', name: 'Gigel' });
+    const state = makeState([gf, victim, 'solist']);
+    const result = resolveNight(state, actionsFrom(state, {
+      bisnitar: { targetId: victim.id },
+      solist: { targetId: gf.id },
+    }));
+    const gfDeath = result.deaths.find((d) => d.playerId === 'gf');
+    assert.equal(gfDeath.lastAction, null);
+    const ev = result.publicEvents.find((e) => e.playerId === 'gf');
+    assert.equal(/Gigel/.test(ev.text), false);
   });
 
   it('Samsarul înregistrează anularea votului pentru ziua următoare', () => {

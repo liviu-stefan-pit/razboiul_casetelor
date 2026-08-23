@@ -48,8 +48,20 @@ function outcome(winners, over, reason) {
   return { winners, over, reason: reason || null };
 }
 
-function cartelCanClose(alive, cartelAlive, rest) {
-  return votePower(cartelAlive) > votePower(rest);
+function cartelVoteLead(cartelAlive, rest) {
+  return votePower(cartelAlive) - votePower(rest);
+}
+
+/**
+ * Cartelul închide doar când sala nu mai are nici vot, nici o întoarcere
+ * realistă. Un singur vot diferență (3v3, 3v2, 2v1, Cenzor 2 vs 2 Cartel)
+ * se joacă: Brigada mai poate huidui un Cartel, Rockerul / Grupista mai țin
+ * noaptea. Anularea de vot a Samsarului e pe o zi, nu închide festivalul.
+ */
+function cartelCanClose(cartelAlive, rest) {
+  if (!cartelAlive.length) return false;
+  if (!rest.length) return true;
+  return cartelVoteLead(cartelAlive, rest) >= 2;
 }
 
 /**
@@ -90,7 +102,7 @@ function checkWin(state) {
   }
 
   const rest = alive.filter((p) => p.faction !== 'cartel');
-  if (noSk && noPyro && cartelCanClose(alive, cartelAlive, rest)) {
+  if (noSk && noPyro && cartelCanClose(cartelAlive, rest)) {
     winners.push('cartel');
     return outcome(winners, true, 'cartel_majority');
   }
@@ -118,6 +130,11 @@ function checkWin(state) {
   return outcome(winners, over, winners.includes('afon') ? 'afon_lynched' : null);
 }
 
+/**
+ * Snapshot guess if the room closed without playing further.
+ * Live path no longer uses this: bots fast-forward the remaining days
+ * and winners come from checkWin.
+ */
 function abandonWinners(state) {
   const current = checkWin(state);
   if (current.over) return current.winners.slice();
@@ -144,4 +161,6 @@ module.exports = {
   abandonWinners,
   lynchPossible,
   hasLethalNight,
+  cartelVoteLead,
+  cartelCanClose,
 };

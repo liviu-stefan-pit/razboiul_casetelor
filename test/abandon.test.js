@@ -3,8 +3,17 @@
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 const configJson = require('../config/game_config.json');
-const { createGameState, joinPlayer } = require('../src/gameState');
-const { createPhaseRuntime, runHeadlessGame } = require('../src/phaseMachine');
+const { createGameState, joinPlayer, startGame } = require('../src/gameState');
+const {
+  createPhaseRuntime,
+  runHeadlessGame,
+  continueAbandonedBots,
+  resolveNightPhase,
+} = require('../src/phaseMachine');
+const { applyBotNightActions } = require('../src/bots');
+const { checkWin } = require('../src/winConditions');
+const { formatBotsContinue } = require('../src/events');
+const { randomFn } = require('../src/roleAssignment');
 const { ZERO_ANNOUNCE } = require('../src/announce');
 
 function shortConfig() {
@@ -18,8 +27,14 @@ function shortConfig() {
   };
 }
 
+function remainderEvents(events) {
+  const mark = formatBotsContinue();
+  const idx = events.findIndex((e) => e.text === mark);
+  return idx === -1 ? [] : events.slice(idx + 1);
+}
+
 describe('abandon when last human dies', () => {
-  it('live: ultimul om mort închide jocul, boții nu continuă', async () => {
+  it('live: ultimul om mort închide jocul, dar boții joacă restul în jurnal', async () => {
     const config = shortConfig();
     const state = createGameState(config);
     const joined = joinPlayer(state, {
@@ -41,7 +56,7 @@ describe('abandon when last human dies', () => {
     while (state.phase !== 'gameover') {
       if (Date.now() > deadline) {
         runtime.destroy();
-        throw new Error(`nu s-a abandonat (fază=${state.phase}, zi=${state.dayNumber})`);
+        throw new Error(`nu s-a închis (fază=${state.phase}, zi=${state.dayNumber})`);
       }
       await new Promise((r) => setTimeout(r, 25));
     }
@@ -50,6 +65,51 @@ describe('abandon when last human dies', () => {
     assert.equal(state.phase, 'gameover');
     assert.ok(state.winners.length > 0);
     assert.equal(state.players.some((p) => p.alive && !p.isBot), false);
+    assert.notEqual(state.winReason, 'abandoned');
+    assert.ok(state.events.some((e) => e.text === formatBotsContinue()));
+    const after = remainderEvents(state.events);
+    assert.ok(after.some((e) => (
+      e.type === 'death' || e.type === 'lynch' || e.type === 'morning'
+      || e.type === 'no_lynch' || e.type === 'night' || e.type === 'win'
+    )));
+    const final = checkWin(state);
+    assert.equal(final.over, true);
+    assert.deepEqual(state.winners.slice().sort(), final.winners.slice().sort());
+    assert.equal(state.winReason, final.reason);
+  });
+
+  it('headless: după noaptea în care dispare omul, boții joacă restul', () => {
+    const state = createGameState(configJson);
+    const joined = joinPlayer(state, {
+      name: 'Gigel Sinteză',
+      socketId: 'human-remainder',
+    });
+    assert.equal(joined.ok, true);
+    const rng = randomFn(19800823);
+    const started = startGame(state, { rng });
+    assert.equal(started.ok, true);
+
+    const human = state.players.find((p) => p.id === joined.player.id);
+    human.alive = false;
+
+    applyBotNightActions(state, rng, configJson);
+    resolveNightPhase(state);
+    assert.equal(checkWin(state).over, false);
+
+    const before = state.events.length;
+    const played = continueAbandonedBots(state, configJson, { rng, seed: 19800823 });
+    assert.equal(played.over, true);
+    assert.notEqual(played.reason, 'abandoned');
+    assert.ok(played.winners.length > 0);
+    assert.ok(state.events.length > before);
+    assert.equal(state.events[before].text, formatBotsContinue());
+    const after = remainderEvents(state.events);
+    assert.ok(after.some((e) => (
+      e.type === 'death' || e.type === 'lynch' || e.type === 'morning'
+      || e.type === 'no_lynch' || e.type === 'night'
+    )));
+    assert.equal(checkWin(state).over, true);
+    assert.deepEqual(played.winners, checkWin(state).winners);
   });
 
   it('headless all-bot nu se abandonează; meciul se termină normal', () => {
@@ -58,6 +118,7 @@ describe('abandon when last human dies', () => {
     assert.ok(result.winners.length > 0);
     assert.ok(result.dayNumber >= 1);
     assert.equal(result.state.players.some((p) => !p.isBot), false);
+    assert.equal(result.state.events.some((e) => e.text === formatBotsContinue()), false);
   });
 });
 
