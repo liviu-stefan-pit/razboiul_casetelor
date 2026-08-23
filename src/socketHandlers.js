@@ -16,6 +16,14 @@ const {
 const ROLE_INFO = Object.fromEntries(rolesJson.map((r) => [r.id, r]));
 const MAX_CHAT = 200;
 
+function roleDisplayName(roleId) {
+  if (!roleId) return null;
+  const meta = getRole(roleId);
+  if (meta) return meta.name;
+  const info = ROLE_INFO[roleId];
+  return (info && info.name) || roleId;
+}
+
 function publicPlayer(p, viewer, state) {
   const base = {
     id: p.id,
@@ -23,7 +31,8 @@ function publicPlayer(p, viewer, state) {
     alive: p.alive,
     connected: p.connected,
     isBot: p.isBot,
-    revealedRole: p.revealedRole,
+    revealedRole: p.revealedRole || null,
+    revealedRoleName: p.revealedRole ? roleDisplayName(p.revealedRole) : null,
   };
   const showSecrets =
     state.phase === 'gameover' ||
@@ -32,6 +41,7 @@ function publicPlayer(p, viewer, state) {
   if (showSecrets) {
     base.role = p.role;
     base.faction = p.faction;
+    base.roleName = roleDisplayName(p.role);
   }
   return base;
 }
@@ -69,6 +79,9 @@ function buildPlayerView(state, playerId) {
       roleName: meta ? meta.name : me.role,
       description: info.description || '',
       nightAction: meta ? meta.nightAction : null,
+      needsTarget: !!(meta && meta.needsTarget),
+      canTargetSelf: !!(meta && meta.canTargetSelf),
+      selfProtectedLastNight: !!me.selfProtectedLastNight,
       pendingNightAction: state.nightActions[me.id] || null,
       vote: state.votes[me.id] || null,
     },
@@ -78,12 +91,24 @@ function buildPlayerView(state, playerId) {
     allowedChat: allowedChatChannels(state, me),
     privateResults: (state.privateInbox && state.privateInbox[me.id]) || [],
     events: state.events.slice(-30),
+    lastNightDeaths: (state.lastNightDeaths || []).map((d) => ({
+      name: d.name,
+      role: d.role,
+      roleName: roleDisplayName(d.role),
+      cause: d.cause,
+    })),
     winners: state.winners || [],
   };
   if (me.faction === 'cartel') {
     view.you.teammates = state.players
       .filter((p) => p.faction === 'cartel' && p.id !== me.id)
-      .map((p) => ({ id: p.id, name: p.name, role: p.role, alive: p.alive }));
+      .map((p) => ({
+        id: p.id,
+        name: p.name,
+        role: p.role,
+        roleName: roleDisplayName(p.role),
+        alive: p.alive,
+      }));
   }
   return view;
 }

@@ -14,10 +14,10 @@ Implementare pe **6 faze**. Fiecare fază = un chat nou. Copiază promptul fazei
 
 | Câmp | Valoare |
 |------|---------|
-| **Fază următoare** | Faza 4 |
-| **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3 |
-| **Ce merge deja** | Lobby + roluri + bucla de joc (noapte/zi/rezolvare) + boți + protocol socket Faza 3. Simulator 200 meciuri. `npm test` trece. |
-| **Cum se pornește** | `npm install && node server.js` — TV: `http://localhost:3000/tv.html`; teste: `npm test` |
+| **Fază următoare** | Faza 5 |
+| **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3, Faza 4 |
+| **Ce merge deja** | Lobby + roluri + bucla de joc + boți + protocol socket + **UI telefon complet** (rol, noapte, vot, spectator, final) + TV funcțional (fază, cronometru, vii/morți, jurnal). Simulator 200 meciuri. `npm test` trece. |
+| **Cum se pornește** | `npm install && node server.js` — TV: `http://localhost:3000/tv.html`; telefon: QR sau `http://<IP>:3000/mobile.html`; teste: `npm test` |
 | **Proiect complet** | Nu |
 
 ---
@@ -92,6 +92,17 @@ Durată medie: **7.43 zile**. Morți pe rol (200 meciuri): chitarist 1089, detec
 Deviere de la SPEC:
 - Faza `resolve` e scurtă (~2.5s) pe serverul live ca TV-ul să poată arăta bilanțul; în simulator e instantanee.
 - `test/simulate.js` nu pornește singur sub `node --test` (`npm test`), ca să nu ruleze 200 de meciuri în suita unitară.
+
+### Faza 4 (2026-08-23)
+- UI telefon complet: fișă de rol, ținte nocturne (inclusiv Stropește/Scânteia), confirmare + schimbare până la finalul fazei, chat Cartel, buletin de dimineață cu rezultate private, vot cu tally live + retragere, spectator (banner + tabel 20 roluri + chat morți), ecran final.
+- Resync: totul se desenează din `stateUpdate`; la `connect` / `visibilitychange` / `focus` se retrimite `join` cu `playerId`. Wake Lock când e disponibil. `window.__view` pentru inspecție în DevTools.
+- TV funcțional (fără estetica Fazei 5): fază, cronometru din `endsAt`, vii/morți (rol dezvăluit la moarte), jurnal, chat public, ecran de victorie.
+- Teste: `test/views.test.js` (fără scurgeri de roluri vii; spectatorul vede tot), `test/playthrough.test.js` (meci 1 om + 19 boți până la `gameover`), `test/socketClient.test.js` (payload pe fir + reconnect). 54+ teste, `npm test` trece.
+
+Deviere de la SPEC:
+- `enterNight` golește `privateInbox` ca rezultatele de dimineață să nu rămână în payload-ul nopții următoare.
+- View-ul jucătorului include `needsTarget`, `canTargetSelf`, `selfProtectedLastNight`, `lastNightDeaths` (public, roluri deja dezvăluite) și `roleName` când secretele sunt permise — necesare UI, nu schimbă regulile.
+- Extra față de structura SPEC: `test/views.test.js`, `test/playthrough.test.js`, `test/socketClient.test.js`.
 
 ---
 
@@ -200,14 +211,14 @@ La final: actualizează MASTER_PLAN.md și notează în jurnal distribuția exac
 
 ## Faza 4 — Interfața de telefon completă (jocul devine jucabil)
 
-**Status:** PENDING
+**Status:** DONE
 
 **Scop:** UI mobil complet + TV minimal funcțional. După asta testezi meci real pe telefon.
 
 **Criterii de acceptare:**
-- [ ] Meci întreg 1 om + 19 boți pe telefon, până la victorie, fără restart server
-- [ ] DevTools: view-ul unui jucător viu **nu** conține rolurile secrete ale celorlalți vii
-- [ ] Spectator vede toate rolurile; reconnect resync OK
+- [x] Meci întreg 1 om + 19 boți pe telefon, până la victorie, fără restart server
+- [x] DevTools: view-ul unui jucător viu **nu** conține rolurile secrete ale celorlalți vii
+- [x] Spectator vede toate rolurile; reconnect resync OK
 
 ### Prompt de copiat (Faza 4)
 

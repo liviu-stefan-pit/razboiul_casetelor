@@ -6,23 +6,111 @@
   <title>Telefon — Războiul Casetelor</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-  <h1>Intră pe scenă</h1>
-  <p class="sub">Controller mobil</p>
+<body class="mobile">
+  <div id="disconnect-banner" hidden>Deconectat. Reîncercăm…</div>
 
-  <p>
-    <label for="name">Nume de scenă (opțional):</label><br>
-    <input id="name" type="text" maxlength="24" placeholder="lasă gol pentru atribuire automată" autocomplete="off">
-  </p>
-  <p>
-    <button type="button" id="join-btn">Intră în lobby</button>
-  </p>
+  <header id="hud" hidden>
+    <div>
+      <strong id="hud-name"></strong>
+      <div id="hud-role" class="muted"></div>
+    </div>
+    <div class="hud-right">
+      <div id="hud-phase"></div>
+      <div id="timer" class="timer">—</div>
+    </div>
+  </header>
 
   <p id="status">Se conectează…</p>
-  <p id="you"></p>
-  <p id="phase"></p>
-  <p id="count"></p>
-  <ul id="player-list"></ul>
+
+  <section id="screen-lobby">
+    <h1>Intră pe scenă</h1>
+    <p class="sub">Controller mobil</p>
+    <p>
+      <label for="name">Nume de scenă (opțional):</label><br>
+      <input id="name" type="text" maxlength="24" placeholder="lasă gol pentru atribuire automată" autocomplete="off">
+    </p>
+    <p>
+      <button type="button" id="join-btn">Intră în lobby</button>
+    </p>
+    <p id="you-lobby"></p>
+    <p id="lobby-count"></p>
+    <ul id="lobby-list"></ul>
+  </section>
+
+  <section id="screen-game" hidden>
+    <article id="role-card" class="card"></article>
+
+    <div id="spectator-banner" class="banner banner-dead" hidden>
+      Ai fost scos din concert! Ești spectator backstage.
+    </div>
+
+    <div id="morning-panel" class="card" hidden>
+      <h2>Dimineața</h2>
+      <div id="morning-body"></div>
+    </div>
+
+    <div id="night-panel" hidden>
+      <h2 id="night-title">Noapte</h2>
+      <p id="night-prompt" class="prompt"></p>
+      <div id="pyro-actions" class="row" hidden>
+        <button type="button" id="pyro-douse" class="pyro-btn">Stropește</button>
+        <button type="button" id="pyro-ignite" class="pyro-btn">Scânteia</button>
+      </div>
+      <div id="night-idle" class="idle-msg" hidden></div>
+      <div id="night-confirm" class="confirm" hidden></div>
+      <div id="targets" class="targets"></div>
+    </div>
+
+    <div id="day-panel" hidden>
+      <h2>Huiduiala zilei</h2>
+      <p id="day-prompt" class="prompt">Votează un artist. Poți schimba sau retrage votul până la final.</p>
+      <div id="vote-list" class="vote-list"></div>
+      <p>
+        <button type="button" id="retract-vote" hidden>Retrage votul</button>
+      </p>
+    </div>
+
+    <div id="resolve-panel" class="card" hidden>
+      <h2>Bilanț</h2>
+      <p>Se numără huiduielile la Casa de Cultură…</p>
+      <div id="resolve-body"></div>
+    </div>
+
+    <div id="roster-panel" hidden>
+      <h2>Tabelul artiștilor</h2>
+      <div class="table-wrap">
+        <table id="roster-table">
+          <thead>
+            <tr><th>Nume</th><th>Stare</th><th>Rol</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="chat-panel" hidden>
+      <h2 id="chat-title">Chat</h2>
+      <div id="chat-log" class="chat-log"></div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" type="text" maxlength="200" placeholder="Mesaj…" autocomplete="off">
+        <button type="submit">Trimite</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="screen-gameover" hidden>
+    <h1>Final de festival</h1>
+    <div id="winners" class="card"></div>
+    <h2>Toate rolurile</h2>
+    <div class="table-wrap">
+      <table id="final-table">
+        <thead>
+          <tr><th>Nume</th><th>Stare</th><th>Rol</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="/js/mobile_app.js"></script>

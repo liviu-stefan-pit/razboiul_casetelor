@@ -1,50 +1,150 @@
 'use strict';
 
 const socket = io();
-const qrEl = document.getElementById('qr');
-const joinUrlEl = document.getElementById('join-url');
-const countEl = document.getElementById('count');
-const listEl = document.getElementById('player-list');
-const startBtn = document.getElementById('start-btn');
-const statusEl = document.getElementById('status');
-const lobbyEl = document.getElementById('lobby');
-const ingameEl = document.getElementById('ingame');
-const phaseLabel = document.getElementById('phase-label');
-const ingameCount = document.getElementById('ingame-count');
-const ingameList = document.getElementById('ingame-list');
 
-function renderList(target, players) {
+const PHASE_LABELS = {
+  lobby: 'Lobby',
+  night: 'Noapte',
+  day: 'Zi',
+  resolve: 'Bilanț',
+  gameover: 'Final',
+};
+
+const WIN_LABELS = {
+  brigada: 'Brigada „Cântăm pe O Ciorbă și Trei Aplauze”',
+  cartel: 'Cartelul „Mișcă Buzele că Merge Banda”',
+  solist: 'Solistul Rebutat la Preselecție',
+  pirotehnist: 'Pirotehnistul Beat Criță',
+  afon: 'Cântărețul Afon cu Pile',
+  draw: 'Remiză — s-a tăiat curentul de tot',
+};
+
+let view = null;
+
+function formatRemain(endsAt) {
+  if (!endsAt) return '—';
+  const s = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+  const m = Math.floor(s / 60);
+  return `${m}:${String(s % 60).padStart(2, '0')}`;
+}
+
+function playerLine(p) {
+  const bits = [p.name];
+  if (p.isBot) bits.push('(bot)');
+  if (!p.connected && !p.isBot) bits.push('(deconectat)');
+  if (!p.alive && (p.revealedRoleName || p.revealedRole)) {
+    bits.push(`— ${p.revealedRoleName || p.revealedRole}`);
+  }
+  return bits.join(' ');
+}
+
+function renderList(target, players, dead) {
   target.innerHTML = '';
   for (const p of players) {
     const li = document.createElement('li');
-    const bits = [p.name];
-    if (p.isBot) bits.push('(bot)');
-    if (!p.connected && !p.isBot) bits.push('(deconectat)');
-    li.textContent = bits.join(' ');
-    if (!p.connected && !p.isBot) li.className = 'disconnected';
-    if (p.isBot) li.className = (li.className + ' bot').trim();
+    li.textContent = playerLine(p);
+    if (!p.connected && !p.isBot) li.classList.add('disconnected');
+    if (p.isBot) li.classList.add('bot');
+    if (dead) li.classList.add('dead-name');
     target.appendChild(li);
   }
 }
 
-function render(view) {
+function renderJournal(target, events) {
+  target.innerHTML = '';
+  for (const ev of events || []) {
+    const li = document.createElement('li');
+    li.textContent = ev.text || '';
+    target.appendChild(li);
+  }
+  target.scrollTop = target.scrollHeight;
+}
+
+function renderChat(target, messages) {
+  target.innerHTML = '';
+  for (const msg of messages || []) {
+    const div = document.createElement('div');
+    div.className = 'chat-msg';
+    const from = document.createElement('span');
+    from.className = 'from';
+    from.textContent = `${msg.from}: `;
+    div.append(from, document.createTextNode(msg.text || ''));
+    target.appendChild(div);
+  }
+  target.scrollTop = target.scrollHeight;
+}
+
+function fillTable(tbody, players) {
+  tbody.innerHTML = '';
+  for (const p of players) {
+    const tr = document.createElement('tr');
+    const nameTd = document.createElement('td');
+    nameTd.textContent = p.isBot ? `${p.name} (bot)` : p.name;
+    if (!p.alive) nameTd.className = 'dead-name';
+    const stTd = document.createElement('td');
+    stTd.textContent = p.alive ? 'viu' : 'eliminat';
+    const roleTd = document.createElement('td');
+    roleTd.textContent = p.roleName || p.revealedRoleName || p.role || p.revealedRole || '???';
+    tr.append(nameTd, stTd, roleTd);
+    tbody.appendChild(tr);
+  }
+}
+
+function tickTimer() {
+  const node = document.getElementById('tv-timer');
+  if (!node || !view) return;
+  if (view.phase === 'lobby' || view.phase === 'gameover') {
+    node.textContent = '—';
+    return;
+  }
+  node.textContent = formatRemain(view.endsAt);
+}
+
+function render(next) {
+  view = next;
   const n = view.players.length;
   const total = view.playerCount;
-  if (view.qrDataUrl) qrEl.src = view.qrDataUrl;
-  if (view.joinUrl) joinUrlEl.textContent = view.joinUrl;
+  if (view.qrDataUrl) document.getElementById('qr').src = view.qrDataUrl;
+  if (view.joinUrl) document.getElementById('join-url').textContent = view.joinUrl;
 
-  countEl.textContent = `Jucători: ${n}/${total}`;
-  renderList(listEl, view.players);
+  document.getElementById('count').textContent = `Jucători: ${n}/${total}`;
+  renderList(document.getElementById('player-list'), view.players, false);
 
   const inLobby = view.phase === 'lobby';
-  lobbyEl.hidden = !inLobby;
-  ingameEl.hidden = inLobby;
-  startBtn.disabled = !inLobby;
+  const over = view.phase === 'gameover';
+  document.getElementById('lobby').hidden = !inLobby;
+  document.getElementById('ingame').hidden = inLobby || over;
+  document.getElementById('gameover').hidden = !over;
+  document.getElementById('tv-hud').hidden = inLobby;
+  document.getElementById('start-btn').disabled = !inLobby;
 
-  if (!inLobby) {
-    phaseLabel.textContent = view.phase;
-    ingameCount.textContent = `${n}/${total}`;
-    renderList(ingameList, view.players);
+  const dayBit = view.dayNumber ? `Ziua ${view.dayNumber}` : '';
+  document.getElementById('tv-phase').textContent = PHASE_LABELS[view.phase] || view.phase;
+  document.getElementById('tv-day').textContent = dayBit;
+  tickTimer();
+
+  if (!inLobby && !over) {
+    const alive = view.players.filter((p) => p.alive);
+    const dead = view.players.filter((p) => !p.alive);
+    document.getElementById('alive-count').textContent = String(alive.length);
+    document.getElementById('dead-count').textContent = String(dead.length);
+    renderList(document.getElementById('alive-list'), alive, false);
+    renderList(document.getElementById('dead-list'), dead, true);
+    renderJournal(document.getElementById('journal'), view.events);
+    renderChat(document.getElementById('tv-chat'), view.chat);
+  }
+
+  if (over) {
+    const box = document.getElementById('tv-winners');
+    const winners = view.winners || [];
+    if (winners.length === 0) {
+      box.textContent = 'Remiză. Festivalul se închide fără bis.';
+    } else {
+      const names = winners.map((w) => WIN_LABELS[w] || w);
+      box.innerHTML = `<p>Câștigători:</p><ul>${names.map((n) => `<li>${n}</li>`).join('')}</ul>`;
+    }
+    fillTable(document.getElementById('tv-final-table').querySelector('tbody'), view.players);
+    renderJournal(document.getElementById('tv-final-journal'), view.events);
   }
 }
 
@@ -54,14 +154,16 @@ socket.on('connect', () => {
 
 socket.on('stateUpdate', render);
 
-socket.on('phaseChange', (payload) => {
-  statusEl.textContent = `Faza: ${payload.phase}`;
+socket.on('phaseChange', () => {
+  tickTimer();
 });
 
 socket.on('error', (err) => {
-  statusEl.textContent = err && err.message ? err.message : 'Eroare';
+  document.getElementById('status').textContent = err && err.message ? err.message : 'Eroare';
 });
 
-startBtn.addEventListener('click', () => {
+document.getElementById('start-btn').addEventListener('click', () => {
   socket.emit('startGame');
 });
+
+setInterval(tickTimer, 250);

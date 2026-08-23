@@ -31,6 +31,7 @@ function enterNight(state) {
   state.phase = 'night';
   state.nightActions = {};
   state.endsAt = null;
+  state.privateInbox = {};
 }
 
 function enterDay(state) {

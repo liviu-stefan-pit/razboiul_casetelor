@@ -2,54 +2,533 @@
 
 const STORAGE_KEY = 'playerId';
 const socket = io();
-const nameInput = document.getElementById('name');
-const joinBtn = document.getElementById('join-btn');
-const statusEl = document.getElementById('status');
-const youEl = document.getElementById('you');
-const phaseEl = document.getElementById('phase');
-const countEl = document.getElementById('count');
-const listEl = document.getElementById('player-list');
+
+const FACTION_LABELS = {
+  brigada: 'Brigada „Cântăm pe O Ciorbă și Trei Aplauze”',
+  cartel: 'Cartelul „Mișcă Buzele că Merge Banda”',
+  debusolati: 'Debusolații de la Barul Melody',
+};
+
+const WIN_LABELS = {
+  brigada: 'Brigada „Cântăm pe O Ciorbă și Trei Aplauze”',
+  cartel: 'Cartelul „Mișcă Buzele că Merge Banda”',
+  solist: 'Solistul Rebutat la Preselecție',
+  pirotehnist: 'Pirotehnistul Beat Criță',
+  afon: 'Cântărețul Afon cu Pile',
+  draw: 'Remiză — s-a tăiat curentul de tot',
+};
+
+const PHASE_LABELS = {
+  lobby: 'Lobby',
+  night: 'Noapte',
+  day: 'Zi',
+  resolve: 'Bilanț',
+  gameover: 'Final',
+};
+
+const ACTION_PROMPTS = {
+  investigate: 'Pe cine verifici la mixer?',
+  protect: 'Pe cine protejezi noaptea?',
+  roleblock: 'Pe cine distragi (roleblock)?',
+  lookout: 'A cui cabină pândești?',
+  detect_neutral: 'Pe cine verifici dacă e Debusolat?',
+  mafia_kill: 'Cine e ținta Cartelului?',
+  frame: 'Cui îi încurci casetele?',
+  cancel_vote: 'Cui îi anulezi votul de mâine?',
+  douse: 'Pe cine stropești?',
+  sk_kill: 'Pe cine scoți din recital?',
+};
+
+const IDLE_NIGHT = {
+  chitarist: 'Noaptea nu ai solo. Acordează chitara și așteaptă lumina.',
+  cenzor: 'Cenzura doarme. Mâine, votul tău va cântări dublu.',
+  afon: 'Tu n-ai treabă noaptea. Dacă te huiduie ziua, ți-ai făcut numărul.',
+  trombonist: 'Trombonul fals tace. Lasă Cartelul să lucreze în întuneric.',
+};
+
+const els = {};
+for (const node of document.querySelectorAll('[id]')) {
+  els[node.id] = node;
+}
+
+/** Latest server view. Replaced wholesale on every stateUpdate — nothing else is source of truth. */
+let view = null;
+let pyroPick = null;
+let wakeLock = null;
+let timerId = null;
+
+function $(id) {
+  return els[id] || document.getElementById(id);
+}
+
+function show(node, yes) {
+  if (!node) return;
+  node.hidden = !yes;
+}
+
+function formatRemain(endsAt) {
+  if (!endsAt) return '—';
+  const s = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+  const m = Math.floor(s / 60);
+  return `${m}:${String(s % 60).padStart(2, '0')}`;
+}
+
+function playerName(id) {
+  if (!view || !view.players) return id;
+  const p = view.players.find((x) => x.id === id);
+  return p ? p.name : id;
+}
+
+function roleLabel(p) {
+  if (!p) return '—';
+  return p.roleName || p.revealedRoleName || p.role || p.revealedRole || '???';
+}
+
+function nightTargets() {
+  const you = view.you;
+  if (!you) return [];
+  const selfOk = !!you.canTargetSelf && !(you.role === 'rocker' && you.selfProtectedLastNight);
+  return view.players.filter((p) => p.alive && (p.id !== you.id || selfOk));
+}
+
+function pendingAction() {
+  return (view.you && view.you.pendingNightAction) || null;
+}
 
 function emitJoin() {
   const playerId = localStorage.getItem(STORAGE_KEY) || undefined;
-  const name = nameInput.value.trim() || undefined;
+  const name = ($('name').value || '').trim() || undefined;
   socket.emit('join', { name, playerId });
 }
 
-joinBtn.addEventListener('click', emitJoin);
+async function requestWakeLock() {
+  if (!navigator.wakeLock) return;
+  try {
+    wakeLock = await navigator.wakeLock.request('screen');
+  } catch {
+    wakeLock = null;
+  }
+}
+
+function resync() {
+  emitJoin();
+  if (view) render(view);
+  tickTimer();
+}
+
+function setStatus(text) {
+  $('status').textContent = text || '';
+}
+
+function addText(parent, tag, text, className) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  node.textContent = text;
+  parent.appendChild(node);
+  return node;
+}
+
+function renderRoleCard() {
+  const you = view.you;
+  const card = $('role-card');
+  card.innerHTML = '';
+  if (!you || !you.role) return;
+
+  addText(card, 'h2', 'Fișa de scenă');
+  const nameP = addText(card, 'p', '');
+  addText(nameP, 'strong', you.name);
+  const roleP = addText(card, 'p', 'Rol: ');
+  addText(roleP, 'strong', you.roleName || you.role);
+  addText(card, 'p', `Facțiune: ${FACTION_LABELS[you.faction] || you.faction || ''}`);
+  if (you.description) addText(card, 'p', you.description);
+  if (you.teammates && you.teammates.length) {
+    addText(card, 'p', 'Colegii de Cartel:');
+    const ul = document.createElement('ul');
+    ul.className = 'teammates';
+    for (const t of you.teammates) {
+      const st = t.alive ? '' : ' (eliminat)';
+      addText(ul, 'li', `${t.name} — ${t.roleName || t.role}${st}`);
+    }
+    card.appendChild(ul);
+  }
+  if (you.role === 'cenzor') {
+    addText(card, 'p', 'Votul tău valorează 2.');
+  }
+}
+
+function fillRoster(tbody, players, { showSecrets }) {
+  tbody.innerHTML = '';
+  for (const p of players) {
+    const tr = document.createElement('tr');
+    const nameTd = document.createElement('td');
+    nameTd.textContent = p.isBot ? `${p.name} (bot)` : p.name;
+    if (!p.alive) nameTd.className = 'dead-name';
+    const stTd = document.createElement('td');
+    stTd.textContent = p.alive ? 'viu' : 'eliminat';
+    const roleTd = document.createElement('td');
+    if (showSecrets) {
+      roleTd.textContent = p.roleName || p.role || roleLabel(p);
+    } else if (!p.alive && (p.revealedRoleName || p.revealedRole)) {
+      roleTd.textContent = p.revealedRoleName || p.revealedRole;
+    } else if (p.id === view.you.id) {
+      roleTd.textContent = view.you.roleName || view.you.role;
+    } else if (view.you.teammates && p.role) {
+      roleTd.textContent = p.roleName || p.role;
+    } else {
+      roleTd.textContent = p.alive ? '???' : '—';
+    }
+    tr.append(nameTd, stTd, roleTd);
+    tbody.appendChild(tr);
+  }
+}
+
+function renderMorning() {
+  const panel = $('morning-panel');
+  const body = $('morning-body');
+  const priv = view.privateResults || [];
+  const bulletin = (view.events || []).filter((e) =>
+    e.type === 'death' || e.type === 'morning',
+  ).slice(-6);
+  const visible = view.phase === 'day' && (priv.length > 0 || bulletin.length > 0);
+  show(panel, visible);
+  if (!visible) return;
+  body.innerHTML = '';
+  for (const pr of priv) {
+    const p = addText(body, 'p', '');
+    addText(p, 'strong', 'Rezultat privat: ');
+    p.append(document.createTextNode(pr.text || ''));
+  }
+  for (const ev of bulletin) {
+    addText(body, 'p', ev.text || '');
+  }
+}
+
+function renderNight() {
+  const you = view.you;
+  const panel = $('night-panel');
+  const isNight = view.phase === 'night' && you.alive;
+  show(panel, isNight);
+  if (!isNight) {
+    if (view.phase !== 'night') pyroPick = null;
+    return;
+  }
+
+  const pending = pendingAction();
+  if (pending && pending.action === 'ignite') pyroPick = 'ignite';
+  else if (pending && (pending.action === 'douse' || pending.targetId)) pyroPick = 'douse';
+
+  const hasAction = !!you.nightAction;
+  const isPyro = you.role === 'pirotehnist';
+  show($('pyro-actions'), isPyro);
+  show($('night-idle'), !hasAction);
+  show($('targets'), hasAction && (!isPyro || pyroPick === 'douse'));
+
+  $('pyro-douse').classList.toggle('active', pyroPick === 'douse');
+  $('pyro-ignite').classList.toggle('active', pyroPick === 'ignite');
+
+  if (!hasAction) {
+    $('night-title').textContent = 'Noapte în cabină';
+    $('night-prompt').textContent = '';
+    $('night-idle').textContent = IDLE_NIGHT[you.role] || 'Noaptea n-ai acțiune. Stai în cabină și așteaptă dimineața.';
+    show($('night-confirm'), false);
+    return;
+  }
+
+  $('night-title').textContent = 'Acțiune nocturnă';
+  if (isPyro) {
+    $('night-prompt').textContent = pyroPick === 'douse'
+      ? ACTION_PROMPTS.douse
+      : 'Alege Stropește (o țintă) sau Scânteia (toți stropiții).';
+  } else {
+    $('night-prompt').textContent = ACTION_PROMPTS[you.nightAction] || 'Alege o țintă.';
+  }
+
+  const confirm = $('night-confirm');
+  if (pending && pending.action === 'ignite') {
+    show(confirm, true);
+    confirm.textContent = 'Ai aprins Scânteia. Poți schimba până la finalul nopții.';
+  } else if (pending && pending.targetId) {
+    show(confirm, true);
+    const verb = isPyro ? 'Stropit' : 'Țintă aleasă';
+    confirm.textContent = `${verb}: ${playerName(pending.targetId)}. Poți schimba până la finalul fazei.`;
+  } else {
+    show(confirm, false);
+  }
+
+  const box = $('targets');
+  box.innerHTML = '';
+  if (hasAction && (!isPyro || pyroPick === 'douse')) {
+    for (const p of nightTargets()) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'target-btn';
+      btn.dataset.id = p.id;
+      btn.textContent = p.name;
+      if (pending && pending.targetId === p.id) btn.classList.add('selected');
+      box.appendChild(btn);
+    }
+  }
+}
+
+function renderDay() {
+  const you = view.you;
+  const panel = $('day-panel');
+  const isDay = view.phase === 'day' && you.alive;
+  show(panel, isDay);
+  if (!isDay) return;
+
+  const myVote = you.vote;
+  show($('retract-vote'), !!myVote);
+  const box = $('vote-list');
+  box.innerHTML = '';
+  const counts = view.voteCounts || {};
+  const candidates = view.players.filter((p) => p.alive);
+  for (const p of candidates) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'vote-row';
+    btn.dataset.id = p.id;
+    if (myVote === p.id) btn.classList.add('selected');
+    const name = document.createElement('span');
+    name.textContent = p.id === you.id ? `${p.name} (tu)` : p.name;
+    const count = document.createElement('span');
+    count.className = 'vote-count';
+    count.textContent = String(counts[p.id] || 0);
+    btn.append(name, count);
+    box.appendChild(btn);
+  }
+}
+
+function renderResolve() {
+  const panel = $('resolve-panel');
+  const isResolve = view.phase === 'resolve';
+  show(panel, isResolve);
+  if (!isResolve) return;
+  const body = $('resolve-body');
+  body.innerHTML = '';
+  const recent = (view.events || []).slice(-4);
+  for (const ev of recent) {
+    const p = document.createElement('p');
+    p.textContent = ev.text || '';
+    body.appendChild(p);
+  }
+}
+
+function renderChat() {
+  const panel = $('chat-panel');
+  const allowed = (view.allowedChat || []);
+  const livingNightMafia = view.phase === 'night' && view.you.alive && allowed.includes('mafia');
+  const livingDay = view.phase === 'day' && view.you.alive && allowed.includes('public');
+  const dead = !view.you.alive && allowed.includes('dead');
+  const showChat = livingNightMafia || livingDay || dead;
+  show(panel, showChat);
+  if (!showChat) return;
+
+  if (dead) $('chat-title').textContent = 'Chat între morți';
+  else if (livingNightMafia) $('chat-title').textContent = 'Chat de Cartel';
+  else $('chat-title').textContent = 'Chat public';
+
+  const log = $('chat-log');
+  log.innerHTML = '';
+  for (const msg of view.chat || []) {
+    const div = document.createElement('div');
+    div.className = 'chat-msg';
+    const chan = document.createElement('span');
+    chan.className = 'chat-chan';
+    if (msg.channel === 'mafia') chan.textContent = '[Cartel] ';
+    else if (msg.channel === 'dead') chan.textContent = '[Morți] ';
+    const from = document.createElement('span');
+    from.className = 'from';
+    from.textContent = `${msg.from}: `;
+    div.append(chan, from, document.createTextNode(msg.text || ''));
+    log.appendChild(div);
+  }
+  log.scrollTop = log.scrollHeight;
+
+  const form = $('chat-form');
+  show(form, allowed.length > 0);
+}
+
+function renderHud() {
+  const you = view.you;
+  show($('hud'), !!(you && view.phase !== 'lobby'));
+  if (!you) return;
+  $('hud-name').textContent = you.name || '';
+  $('hud-role').textContent = you.roleName || you.role || '';
+  const dayBit = view.dayNumber ? ` · ziua ${view.dayNumber}` : '';
+  $('hud-phase').textContent = `${PHASE_LABELS[view.phase] || view.phase}${dayBit}`;
+  tickTimer();
+}
+
+function tickTimer() {
+  const node = $('timer');
+  if (!node) return;
+  if (!view || view.phase === 'lobby' || view.phase === 'gameover') {
+    node.textContent = '—';
+    return;
+  }
+  node.textContent = formatRemain(view.endsAt);
+}
+
+function renderGameover() {
+  const winners = view.winners || [];
+  const box = $('winners');
+  if (winners.length === 0) {
+    box.textContent = 'Remiză. Festivalul se închide fără bis.';
+  } else {
+    const names = winners.map((w) => WIN_LABELS[w] || w);
+    box.innerHTML = `<p>Câștigători:</p><ul>${names.map((n) => `<li>${n}</li>`).join('')}</ul>`;
+  }
+  fillRoster($('final-table').querySelector('tbody'), view.players, { showSecrets: true });
+}
+
+function render(next) {
+  view = next;
+  window.__view = next;
+  if (!view) return;
+
+  if (view.phase !== 'night') pyroPick = null;
+
+  const inLobby = view.phase === 'lobby';
+  const over = view.phase === 'gameover';
+  show($('screen-lobby'), inLobby);
+  show($('screen-game'), !inLobby && !over);
+  show($('screen-gameover'), over);
+  renderHud();
+
+  if (inLobby) {
+    if (view.you) $('you-lobby').textContent = `Nume de scenă: ${view.you.name}`;
+    $('lobby-count').textContent = `Jucători: ${view.players.length}/${view.playerCount}`;
+    const list = $('lobby-list');
+    list.innerHTML = '';
+    for (const p of view.players) {
+      const li = document.createElement('li');
+      li.textContent = p.isBot ? `${p.name} (bot)` : p.name;
+      list.appendChild(li);
+    }
+    setStatus(view.you ? 'Ești în lobby. Așteaptă START de pe TV.' : 'Alege un nume și intră.');
+    return;
+  }
+
+  if (over) {
+    setStatus('Festivalul s-a încheiat.');
+    renderGameover();
+    return;
+  }
+
+  const alive = !!(view.you && view.you.alive);
+  show($('spectator-banner'), !alive);
+  show($('role-card'), true);
+  renderRoleCard();
+  show($('roster-panel'), !alive);
+  if (!alive) {
+    fillRoster($('roster-table').querySelector('tbody'), view.players, { showSecrets: true });
+    setStatus('Ești spectator. Vezi toate rolurile și vorbești cu ceilalți eliminați.');
+  } else if (view.phase === 'night') {
+    setStatus('Noapte. Alege ținta sau așteaptă dimineața.');
+  } else if (view.phase === 'day') {
+    setStatus('Zi. Chat public și huiduială simultană.');
+  } else {
+    setStatus('Se rezolvă runda…');
+  }
+
+  renderMorning();
+  renderNight();
+  renderDay();
+  renderResolve();
+  renderChat();
+}
+
+$('join-btn').addEventListener('click', emitJoin);
+
+$('targets').addEventListener('click', (ev) => {
+  const btn = ev.target.closest('[data-id]');
+  if (!btn || !view || !view.you) return;
+  const targetId = btn.dataset.id;
+  if (view.you.role === 'pirotehnist') {
+    socket.emit('nightAction', { action: 'douse', targetId });
+  } else {
+    socket.emit('nightAction', { targetId });
+  }
+});
+
+$('pyro-douse').addEventListener('click', () => {
+  pyroPick = 'douse';
+  if (view) renderNight();
+});
+
+$('pyro-ignite').addEventListener('click', () => {
+  pyroPick = 'ignite';
+  socket.emit('nightAction', { action: 'ignite' });
+});
+
+$('vote-list').addEventListener('click', (ev) => {
+  const btn = ev.target.closest('[data-id]');
+  if (!btn) return;
+  socket.emit('vote', { targetId: btn.dataset.id });
+});
+
+$('retract-vote').addEventListener('click', () => {
+  socket.emit('vote', { targetId: null });
+});
+
+$('chat-form').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  if (!view) return;
+  const text = ($('chat-input').value || '').trim();
+  if (!text) return;
+  const channel = (view.allowedChat && view.allowedChat[0]) || null;
+  if (!channel) return;
+  socket.emit('chatMessage', { channel, text });
+  $('chat-input').value = '';
+});
 
 socket.on('connect', () => {
-  statusEl.textContent = 'Conectat. Intrăm în lobby…';
+  show($('disconnect-banner'), false);
+  setStatus('Conectat. Sincronizăm…');
   emitJoin();
+  requestWakeLock();
 });
 
 socket.on('joined', (payload) => {
   localStorage.setItem(STORAGE_KEY, payload.playerId);
-  youEl.textContent = `Nume de scenă: ${payload.name}`;
-  statusEl.textContent = 'Ești în lobby. Așteaptă START de pe TV.';
+  $('you-lobby').textContent = `Nume de scenă: ${payload.name}`;
 });
 
-socket.on('stateUpdate', (view) => {
-  if (view.you) {
-    youEl.textContent = `Nume de scenă: ${view.you.name}`;
-  }
-  phaseEl.textContent = `Fază: ${view.phase}`;
-  countEl.textContent = `Jucători: ${view.players.length}/${view.playerCount}`;
-  listEl.innerHTML = '';
-  for (const p of view.players) {
-    const li = document.createElement('li');
-    li.textContent = p.isBot ? `${p.name} (bot)` : p.name;
-    listEl.appendChild(li);
-  }
-  if (view.phase !== 'lobby') {
-    statusEl.textContent = 'Jocul a început. (Logica de roluri vine în fazele următoare.)';
-  }
+socket.on('stateUpdate', (next) => {
+  render(next);
+});
+
+socket.on('phaseChange', () => {
+  if (view) tickTimer();
+});
+
+socket.on('privateMessage', () => {
+  /* Rezultatele rămân în stateUpdate.privateResults; evenimentul doar atrage atenția. */
+});
+
+socket.on('gameOver', () => {
+  /* Ecranul final vine din stateUpdate (phase: gameover). */
 });
 
 socket.on('error', (err) => {
-  statusEl.textContent = err && err.message ? err.message : 'Eroare';
+  setStatus(err && err.message ? err.message : 'Eroare');
 });
 
 socket.on('disconnect', () => {
-  statusEl.textContent = 'Deconectat. Reîncercăm…';
+  show($('disconnect-banner'), true);
+  setStatus('Deconectat. Reîncercăm…');
 });
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    requestWakeLock();
+    resync();
+  }
+});
+
+window.addEventListener('focus', () => {
+  resync();
+});
+
+timerId = setInterval(tickTimer, 250);

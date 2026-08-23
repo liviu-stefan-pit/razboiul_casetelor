@@ -6,9 +6,18 @@
   <title>TV — Războiul Casetelor</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-  <h1>Cântarea României '80</h1>
-  <p class="sub">Războiul Casetelor — Tabloul Mare</p>
+<body class="tv">
+  <header class="tv-header">
+    <div>
+      <h1>Cântarea României '80</h1>
+      <p class="sub">Războiul Casetelor — Tabloul Mare</p>
+    </div>
+    <div id="tv-hud" hidden>
+      <div id="tv-phase" class="tv-phase">—</div>
+      <div id="tv-timer" class="timer timer-lg">—</div>
+      <div id="tv-day" class="muted"></div>
+    </div>
+  </header>
 
   <section id="lobby">
     <h2>Lobby</h2>
@@ -24,10 +33,35 @@
   </section>
 
   <section id="ingame" hidden>
-    <h2>Faza: <span id="phase-label">night</span></h2>
-    <p id="ingame-count">20/20</p>
-    <ul id="ingame-list"></ul>
-    <p>Rolurile se atribuie în faza următoare. Acum e doar schimbarea de stare.</p>
+    <div class="tv-grid">
+      <div>
+        <h2>Vii (<span id="alive-count">0</span>)</h2>
+        <ul id="alive-list" class="tv-list"></ul>
+        <h2>Morți (<span id="dead-count">0</span>)</h2>
+        <ul id="dead-list" class="tv-list"></ul>
+      </div>
+      <div>
+        <h2>Jurnal</h2>
+        <ol id="journal" class="journal"></ol>
+        <h2>Chat public</h2>
+        <div id="tv-chat" class="chat-log chat-log-tv"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gameover" hidden>
+    <h2>Final de festival</h2>
+    <div id="tv-winners" class="card"></div>
+    <h2>Rolurile</h2>
+    <div class="table-wrap">
+      <table id="tv-final-table">
+        <thead>
+          <tr><th>Nume</th><th>Stare</th><th>Rol</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <ol id="tv-final-journal" class="journal"></ol>
   </section>
 
   <script src="/socket.io/socket.io.js"></script>

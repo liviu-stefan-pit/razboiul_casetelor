@@ -2,32 +2,198 @@ body {
   font-family: Georgia, "Times New Roman", serif;
   max-width: 42rem;
   margin: 1.5rem auto;
-  padding: 0 1rem;
+  padding: 0 1rem 2rem;
   line-height: 1.4;
+  color: #111;
+}
+
+body.mobile {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 0 0.75rem 2.5rem;
+}
+
+body.tv {
+  max-width: 72rem;
 }
 
 h1 { margin-bottom: 0.2rem; }
+h2 { font-size: 1.15rem; margin: 0.8rem 0 0.4rem; }
 .sub { margin-top: 0; color: #444; }
+.muted { color: #555; font-size: 0.9rem; }
+.prompt { margin: 0.4rem 0 0.6rem; }
 
 button {
-  font-size: 1.1rem;
-  padding: 0.5rem 1rem;
+  font-size: 1.05rem;
+  padding: 0.55rem 1rem;
   min-height: 48px;
+  cursor: pointer;
 }
 
 input[type="text"] {
   font-size: 1rem;
-  padding: 0.4rem;
+  padding: 0.5rem;
   width: 100%;
   max-width: 24rem;
   box-sizing: border-box;
+  min-height: 44px;
 }
 
 #qr { display: block; background: #fff; }
 
-#player-list, #ingame-list {
+#player-list, #ingame-list, #lobby-list, .tv-list {
   padding-left: 1.2rem;
 }
 
 .disconnected { color: #666; }
 .bot { font-style: italic; }
+.dead-name { text-decoration: line-through; color: #555; }
+
+#hud {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: flex-start;
+  background: #fff;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #ccc;
+  margin: 0 -0.75rem 0.75rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.hud-right { text-align: right; }
+.timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+.timer-lg { font-size: 2.4rem; }
+
+.tv-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1rem;
+}
+.tv-phase { font-size: 1.4rem; font-weight: bold; text-transform: uppercase; }
+.tv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+@media (max-width: 800px) {
+  .tv-grid { grid-template-columns: 1fr; }
+}
+
+.card {
+  border: 1px solid #bbb;
+  padding: 0.75rem 0.9rem;
+  margin: 0.6rem 0;
+  background: #fafafa;
+}
+.card h2 { margin-top: 0; }
+
+.banner {
+  padding: 0.75rem 0.9rem;
+  margin: 0.6rem 0;
+  font-weight: bold;
+  border: 2px solid #333;
+}
+.banner-dead { background: #eee; }
+
+.confirm {
+  padding: 0.6rem 0.8rem;
+  margin: 0.5rem 0;
+  border: 2px solid #222;
+  background: #f3f3f3;
+  font-weight: bold;
+}
+
+.idle-msg {
+  padding: 0.8rem;
+  border: 1px dashed #888;
+  margin: 0.5rem 0 1rem;
+}
+
+.row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.4rem 0; }
+.pyro-btn { flex: 1; min-width: 8rem; }
+.pyro-btn.active, .target-btn.selected, .vote-row.selected {
+  outline: 3px solid #111;
+  font-weight: bold;
+  background: #e8e8e8;
+}
+
+.targets { display: flex; flex-direction: column; gap: 0.4rem; }
+.target-btn, .vote-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+
+.vote-list { display: flex; flex-direction: column; gap: 0.4rem; }
+.vote-count {
+  min-width: 2.2rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: bold;
+}
+
+.chat-log {
+  max-height: 14rem;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  padding: 0.5rem 0.6rem;
+  background: #fff;
+  font-size: 0.95rem;
+}
+.chat-log-tv { max-height: 18rem; }
+.chat-msg { margin: 0.2rem 0; }
+.chat-msg .from { font-weight: bold; }
+.chat-chan { color: #666; font-size: 0.8rem; }
+.chat-form {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+.chat-form input { flex: 1; max-width: none; }
+.chat-form button { flex-shrink: 0; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid #ddd; }
+th { font-size: 0.85rem; }
+
+.journal {
+  max-height: 22rem;
+  overflow-y: auto;
+  padding-left: 1.2rem;
+}
+.journal li { margin: 0.35rem 0; }
+
+.teammates { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+.faction-brigada { }
+.faction-cartel { }
+.faction-debusolati { }
+
+#disconnect-banner {
+  background: #333;
+  color: #fff;
+  text-align: center;
+  padding: 0.4rem;
+  margin: 0 -0.75rem 0.5rem;
+}
+
+[hidden] { display: none !important; }
+
+#status { margin: 0.4rem 0; }
