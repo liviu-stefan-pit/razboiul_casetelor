@@ -1,2 +1,146 @@
 'use strict';
-// Teste condiții de victorie — Faza 2
+
+const { describe, it } = require('node:test');
+const assert = require('node:assert/strict');
+const { checkWin } = require('../src/winConditions');
+const { makePlayer, makeState } = require('./fixtures');
+
+describe('winConditions', () => {
+  it('brigada câștigă când Cartelul, SK și Pirotehnistul sunt eliminați', () => {
+    const state = makeState([
+      makePlayer('chitarist'),
+      makePlayer('cenzor'),
+      makePlayer('bisnitar', { alive: false }),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, ['brigada']);
+    assert.equal(win.over, true);
+  });
+
+  it('cartel câștigă la mafia_vii >= restul_viilor, fără SK/Pirotehnist', () => {
+    const state = makeState([
+      makePlayer('bisnitar'),
+      makePlayer('bataus'),
+      makePlayer('chitarist'),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, ['cartel']);
+    assert.equal(win.over, true);
+  });
+
+  it('cartel NU câștigă cât timp SK e viu', () => {
+    const state = makeState([
+      makePlayer('bisnitar'),
+      makePlayer('bataus'),
+      makePlayer('chitarist'),
+      makePlayer('solist'),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, []);
+    assert.equal(win.over, false);
+  });
+
+  it('solist câștigă dacă e singurul viu', () => {
+    const state = makeState([
+      makePlayer('solist'),
+      makePlayer('chitarist', { alive: false }),
+      makePlayer('bisnitar', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, ['solist']);
+    assert.equal(win.over, true);
+  });
+
+  it('pirotehnist câștigă dacă e singurul viu', () => {
+    const state = makeState([
+      makePlayer('pirotehnist'),
+      makePlayer('chitarist', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, ['pirotehnist']);
+    assert.equal(win.over, true);
+  });
+
+  it('afon + brigada pot câștiga împreună', () => {
+    const state = makeState([
+      makePlayer('chitarist'),
+      makePlayer('afon', { alive: false }),
+      makePlayer('bisnitar', { alive: false }),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ], { afonWon: true });
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, ['afon', 'brigada']);
+    assert.equal(win.over, true);
+  });
+
+  it('remiză când dayNumber >= maxDays fără alt câștigător', () => {
+    const state = makeState([
+      makePlayer('chitarist'),
+      makePlayer('bisnitar'),
+      makePlayer('solist'),
+    ], { dayNumber: 20, maxDays: 20 });
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, ['draw']);
+    assert.equal(win.over, true);
+  });
+
+  it('nu e remiză pe maxDays dacă o facțiune a câștigat deja', () => {
+    const state = makeState([
+      makePlayer('chitarist'),
+      makePlayer('bisnitar', { alive: false }),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ], { dayNumber: 20, maxDays: 20 });
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, ['brigada']);
+  });
+
+  it('SK și Pirotehnist morți simultan, nimeni rămas => remiză', () => {
+    const state = makeState([
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+      makePlayer('chitarist', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.ok(win.winners.includes('draw'));
+    assert.equal(win.over, true);
+  });
+
+  it('SK și Pirotehnist morți simultan, Brigada rămâne => brigada', () => {
+    const state = makeState([
+      makePlayer('chitarist'),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+      makePlayer('bisnitar', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, ['brigada']);
+  });
+
+  it('ultimii doi SK vs Pirotehnist: jocul continuă', () => {
+    const state = makeState([
+      makePlayer('solist'),
+      makePlayer('pirotehnist'),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, []);
+    assert.equal(win.over, false);
+  });
+
+  it('afon votat nu închide jocul singur', () => {
+    const state = makeState([
+      makePlayer('chitarist'),
+      makePlayer('chitarist'),
+      makePlayer('bisnitar'),
+      makePlayer('afon', { alive: false }),
+    ], { afonWon: true });
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, ['afon']);
+    assert.equal(win.over, false);
+  });
+});

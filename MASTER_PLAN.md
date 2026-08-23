@@ -14,10 +14,10 @@ Implementare pe **6 faze**. Fiecare fază = un chat nou. Copiază promptul fazei
 
 | Câmp | Valoare |
 |------|---------|
-| **Fază următoare** | Faza 2 |
-| **Ultimele faze DONE** | Faza 1 |
-| **Ce merge deja** | Server lobby pe :3000, QR LAN, join/reconnect, START umple cu boți și trece în `night` |
-| **Cum se pornește** | `npm install && node server.js` — TV: `http://localhost:3000/tv.html` |
+| **Fază următoare** | Faza 3 |
+| **Ultimele faze DONE** | Faza 1, Faza 2 |
+| **Ce merge deja** | Lobby Faza 1 + logică pură: roluri, `resolveNight`, `resolveVotes`, `checkWin`, texte jurnal. `npm test` trece. |
+| **Cum se pornește** | `npm install && node server.js` — TV: `http://localhost:3000/tv.html`; teste: `npm test` |
 | **Proiect complet** | Nu |
 
 ---
@@ -55,6 +55,19 @@ Deviere de la SPEC / mediul local:
 - `node`/`npm` nu erau în PATH; runtime-ul folosit la verificare e Node 22 din `~/.local`.
 - `gameState.js` și `socketHandlers.js` sunt implementate acum (nu stub-uri), pentru că lobby-ul trăiește acolo.
 - Extra față de SPEC: un `join` ulterior din același socket, cât timp e lobby, poate redenumi jucătorul dacă numele e valid și liber.
+
+### Faza 2 (2026-08-23)
+- Metadata celor 20 de roluri în `src/roles.js` (id, nume, facțiune, acțiune nocturnă, țintă, auto-țintire, imunități, greutate vot).
+- `assignRoles` cu pachet fix 12/5/3 și shuffle reproductibil prin seed opțional.
+- `resolveNight` pur, ordinea exactă din SPEC §6; morți simultane la final; rol dezvăluit la moarte.
+- `resolveVotes`: Cenzor = 2, vot anulat de Samsar = 0, egalitate → nimeni eliminat; Afon votat afară e câștigător individual.
+- `checkWin` poate returna mai mulți câștigători (`afon` + facțiune); remiză la `maxDays` sau când nu mai e nimeni viu.
+- `events.js`: texte de jurnal în română (morți, investigații, paznic, victorie).
+- 47 de teste `node --test` pe regulile din SPEC §6–8 (inclusiv toate cazurile cerute în prompt). Niciun modul din fază nu importă socket.io/express.
+
+Deviere de la SPEC:
+- Helper de test `test/fixtures.js` (nu e în structura SPEC); `node --test` îl încarcă ca fișier fără aserțiuni, trece gol.
+- `checkWin` / `resolveVotes` întorc obiecte (`{ winners, over }`, `{ eliminated, voteCounts, ... }`) nu doar liste — mai ușor de compus în Faza 3.
 
 ---
 
@@ -103,14 +116,14 @@ La final: actualizează MASTER_PLAN.md — marchează Faza 1 ca DONE (bifează c
 
 ## Faza 2 — Roluri, rezoluția nopții, condiții de victorie
 
-**Status:** PENDING
+**Status:** DONE
 
 **Scop:** Logică pură + teste. Fără UI, fără socket.io în modulele noi.
 
 **Criterii de acceptare:**
-- [ ] `npm test` trece 100%
-- [ ] ≥ 20 teste pe regulile din SPEC §6–8
-- [ ] Niciun fișier din `src/roles.js`, `roleAssignment.js`, `nightResolver.js`, `dayResolver.js`, `winConditions.js`, `events.js` nu importă socket.io sau express
+- [x] `npm test` trece 100%
+- [x] ≥ 20 teste pe regulile din SPEC §6–8
+- [x] Niciun fișier din `src/roles.js`, `roleAssignment.js`, `nightResolver.js`, `dayResolver.js`, `winConditions.js`, `events.js` nu importă socket.io sau express
 
 ### Prompt de copiat (Faza 2)
 
