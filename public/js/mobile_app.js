@@ -68,6 +68,26 @@ function formatRemain(endsAt) {
   return `${m}:${String(s % 60).padStart(2, '0')}`;
 }
 
+function remainSec(endsAt) {
+  if (!endsAt) return null;
+  return Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+}
+
+const WIN_PRIORITY = ['brigada', 'cartel', 'solist', 'pirotehnist', 'afon'];
+
+function winnerSkin(winners) {
+  if (!winners || !winners.length) return 'draw';
+  for (const id of WIN_PRIORITY) {
+    if (winners.includes(id)) return id;
+  }
+  return winners[0] || 'draw';
+}
+
+function buzzPhase() {
+  if (!navigator.vibrate) return;
+  try { navigator.vibrate(30); } catch { /* ignore */ }
+}
+
 function playerName(id) {
   if (!view || !view.players) return id;
   const p = view.players.find((x) => x.id === id);
@@ -127,8 +147,12 @@ function renderRoleCard() {
   const you = view.you;
   const card = $('role-card');
   card.innerHTML = '';
-  if (!you || !you.role) return;
+  if (!you || !you.role) {
+    card.className = 'card';
+    return;
+  }
 
+  card.className = `card faction-${you.faction || ''}`;
   addText(card, 'h2', 'Fișa de scenă');
   const nameP = addText(card, 'p', '');
   addText(nameP, 'strong', you.name);
@@ -378,6 +402,7 @@ function isSelfMention(msg) {
 function appendChatLine(log, msg, opts) {
   const div = document.createElement('div');
   div.className = 'chat-msg';
+  if (opts && opts.live) div.classList.add('line-enter');
   const ping = isSelfMention(msg);
   if (ping) {
     div.classList.add('chat-msg--ping');
@@ -474,13 +499,19 @@ function tickTimer() {
   if (!node) return;
   if (!view || view.phase === 'lobby' || view.phase === 'gameover') {
     node.textContent = '—';
+    node.classList.remove('timer-pulse', 'timer-urgent');
     return;
   }
   node.textContent = formatRemain(view.endsAt);
+  const s = remainSec(view.endsAt);
+  node.classList.toggle('timer-pulse', s != null && s > 10);
+  node.classList.toggle('timer-urgent', s != null && s <= 10);
 }
 
 function renderGameover() {
   const winners = view.winners || [];
+  const screen = $('screen-gameover');
+  if (screen) screen.dataset.winner = winnerSkin(winners);
   const box = $('winners');
   box.innerHTML = '';
   if (view.you) {
@@ -512,6 +543,7 @@ function render(next) {
 
   const inLobby = view.phase === 'lobby';
   const over = view.phase === 'gameover';
+  document.body.dataset.phase = view.phase || 'lobby';
   show($('screen-lobby'), inLobby);
   show($('screen-game'), !inLobby && !over);
   show($('screen-gameover'), over);
@@ -543,6 +575,9 @@ function render(next) {
     renderGameover();
     return;
   }
+
+  const gameoverScreen = $('screen-gameover');
+  if (gameoverScreen) gameoverScreen.removeAttribute('data-winner');
 
   const alive = !!(view.you && view.you.alive);
   show($('spectator-banner'), !alive);
@@ -657,9 +692,11 @@ socket.on('phaseChange', (payload) => {
     view.endsAt = payload.endsAt;
     view.dayNumber = payload.dayNumber;
     if (payload.announcement !== undefined) view.announcement = payload.announcement;
+    document.body.dataset.phase = view.phase || 'lobby';
     renderHud();
     renderAnnounce();
   }
+  buzzPhase();
   tickTimer();
 });
 
@@ -699,5 +736,7 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('focus', () => {
   resync();
 });
+
+if (window.Theme) Theme.bindToggles('[data-theme-toggle]');
 
 timerId = setInterval(tickTimer, 250);

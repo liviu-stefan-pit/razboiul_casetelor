@@ -4,11 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TV — Războiul Casetelor</title>
+  <script>
+    (function () {
+      var t = 'dark';
+      try { if (localStorage.getItem('theme') === 'normal') t = 'normal'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body class="tv">
+<body class="tv" data-phase="lobby">
   <header class="tv-header">
-    <div>
+    <div class="tv-brand">
       <h1>Cântarea României '80</h1>
       <p class="sub">Războiul Casetelor — Tabloul Mare</p>
     </div>
@@ -33,6 +40,7 @@
           <button type="button" id="mode-festival" data-mode="festival" aria-pressed="true">Festival (20)</button>
           <button type="button" id="mode-concert-mic" data-mode="concert_mic" aria-pressed="false">Concert mic (10)</button>
           <button type="button" id="start-btn">START</button>
+          <button type="button" id="tv-theme-btn" class="theme-btn" data-theme-toggle aria-pressed="true">Temă: Întunecat</button>
         </p>
         <p id="status"></p>
       </div>
@@ -60,24 +68,12 @@
   </div>
 
   <section id="ingame" hidden>
-    <div class="tv-grid">
-      <div>
-        <h2>Vii (<span id="alive-count">0</span>)</h2>
-        <ul id="alive-list" class="tv-list"></ul>
-        <div id="tv-tally-wrap" hidden>
-          <h2>Huiduiala</h2>
-          <ol id="tv-tally" class="tv-tally"></ol>
-        </div>
-        <h2>Morți (<span id="dead-count">0</span>)</h2>
-        <ul id="dead-list" class="tv-list"></ul>
-      </div>
-      <div>
-        <h2>Jurnal</h2>
-        <ol id="journal" class="journal"></ol>
-        <h2>Chat public</h2>
-        <div id="tv-chat" class="chat-log chat-log-tv"></div>
-      </div>
+    <div id="cassette-stage" class="cassette-grid"></div>
+    <div id="tv-tally-wrap" hidden>
+      <h2>Huiduiala</h2>
+      <ol id="tv-tally" class="tv-tally"></ol>
     </div>
+    <div id="tv-ticker" class="tv-ticker" aria-live="polite"></div>
   </section>
 
   <section id="gameover" hidden>
@@ -98,6 +94,7 @@
     <ol id="tv-final-journal" class="journal"></ol>
   </section>
 
+  <script src="/js/theme.js"></script>
   <script src="/socket.io/socket.io.js"></script>
   <script src="/js/chatFormat.js"></script>
   <script src="/js/rulesPanel.js"></script>

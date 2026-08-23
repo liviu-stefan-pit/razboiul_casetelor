@@ -12,7 +12,12 @@ const PHASE_LABELS = {
   gameover: 'Final',
 };
 
+const WIN_PRIORITY = ['brigada', 'cartel', 'solist', 'pirotehnist', 'afon'];
+const TICKER_MAX = 3;
+
 let view = null;
+let lastJournalLen = 0;
+let tickerSeeded = false;
 
 function formatRemain(endsAt) {
   if (!endsAt) return '—';
@@ -21,39 +26,88 @@ function formatRemain(endsAt) {
   return `${m}:${String(s % 60).padStart(2, '0')}`;
 }
 
-function playerLine(p) {
-  const bits = [p.name];
-  if (p.connected === false) bits.push('(deconectat)');
-  if (!p.alive && (p.revealedRoleName || p.revealedRole)) {
-    bits.push(`— ${p.revealedRoleName || p.revealedRole}`);
-  }
-  return bits.join(' ');
+function remainSec(endsAt) {
+  if (!endsAt) return null;
+  return Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
 }
 
-function renderList(target, players, dead) {
+function winnerSkin(winners) {
+  if (!winners || !winners.length) return 'draw';
+  for (const id of WIN_PRIORITY) {
+    if (winners.includes(id)) return id;
+  }
+  return winners[0] || 'draw';
+}
+
+function setPhaseChrome(phase) {
+  document.body.dataset.phase = phase || 'lobby';
+}
+
+function syncTimerClass(node) {
+  if (!node) return;
+  const active = view && view.phase !== 'lobby' && view.phase !== 'gameover';
+  const s = active ? remainSec(view.endsAt) : null;
+  node.classList.toggle('timer-pulse', s != null && s > 10);
+  node.classList.toggle('timer-urgent', s != null && s <= 10);
+}
+
+function renderLobbyList(target, players) {
   target.innerHTML = '';
   for (const p of players) {
     const li = document.createElement('li');
-    li.textContent = playerLine(p);
+    const bits = [p.name];
+    if (p.connected === false) bits.push('(deconectat)');
+    li.textContent = bits.join(' ');
     if (p.connected === false) li.classList.add('disconnected');
-    if (dead) li.classList.add('dead-name');
     target.appendChild(li);
   }
 }
 
-function renderTally(view) {
+function renderCassettes(players, accusedId) {
+  const stage = document.getElementById('cassette-stage');
+  if (!stage) return;
+  stage.innerHTML = '';
+  stage.dataset.count = String((players || []).length);
+  for (const p of players || []) {
+    const tile = document.createElement('article');
+    tile.className = 'cassette';
+    if (!p.alive) tile.classList.add('dead');
+    if (p.connected === false) tile.classList.add('disconnected');
+    if (accusedId && p.id === accusedId) tile.classList.add('accused');
+    if (!p.alive) {
+      const x = document.createElement('span');
+      x.className = 'cassette-x';
+      x.setAttribute('aria-hidden', 'true');
+      x.textContent = '✕';
+      tile.appendChild(x);
+    }
+    const name = document.createElement('span');
+    name.className = 'cassette-name';
+    name.textContent = p.name;
+    tile.appendChild(name);
+    if (!p.alive && (p.revealedRoleName || p.revealedRole)) {
+      const role = document.createElement('span');
+      role.className = 'cassette-role';
+      role.textContent = p.revealedRoleName || p.revealedRole;
+      tile.appendChild(role);
+    }
+    stage.appendChild(tile);
+  }
+}
+
+function renderTally(next) {
   const wrap = document.getElementById('tv-tally-wrap');
   const list = document.getElementById('tv-tally');
   if (!wrap || !list) return;
-  const voting = view.phase === 'day' || view.phase === 'defense';
+  const voting = next.phase === 'day' || next.phase === 'defense';
   wrap.hidden = !voting;
   if (!voting) {
     list.innerHTML = '';
     return;
   }
-  const counts = view.voteCounts || {};
-  const accusedId = view.defenseTarget && view.defenseTarget.id;
-  const rows = (view.players || [])
+  const counts = next.voteCounts || {};
+  const accusedId = next.defenseTarget && next.defenseTarget.id;
+  const rows = (next.players || [])
     .filter((p) => p.alive && (counts[p.id] || 0) > 0)
     .map((p) => ({
       id: p.id,
@@ -75,32 +129,66 @@ function renderTally(view) {
   }
 }
 
+function tickerEl() {
+  return document.getElementById('tv-ticker');
+}
+
+function appendTicker(kind, text, animate) {
+  const root = tickerEl();
+  if (!root || !text) return;
+  const row = document.createElement('div');
+  row.className = 'ticker-line' + (animate ? ' ticker-enter' : '');
+  row.dataset.kind = kind;
+  row.textContent = text;
+  root.appendChild(row);
+  while (root.childElementCount > TICKER_MAX) root.removeChild(root.firstChild);
+}
+
+function resetTicker() {
+  const root = tickerEl();
+  if (root) root.innerHTML = '';
+  lastJournalLen = 0;
+  tickerSeeded = false;
+}
+
+function seedTicker(next) {
+  const events = next.events || [];
+  const chats = (next.chat || []).filter((m) => m.channel === 'public');
+  const lines = [];
+  for (const ev of events) {
+    lines.push({ kind: 'journal', text: ev.text || '' });
+  }
+  for (const msg of chats) {
+    lines.push({ kind: 'chat', text: `${msg.from}: ${msg.text || ''}` });
+  }
+  for (const row of lines.slice(-TICKER_MAX)) {
+    appendTicker(row.kind, row.text, false);
+  }
+  lastJournalLen = events.length;
+  tickerSeeded = true;
+}
+
+function syncJournalTicker(next, animateNew) {
+  const list = next.events || [];
+  if (list.length < lastJournalLen) {
+    resetTicker();
+  }
+  if (!tickerSeeded) {
+    seedTicker(next);
+    return;
+  }
+  for (let i = lastJournalLen; i < list.length; i += 1) {
+    appendTicker('journal', list[i].text || '', animateNew);
+  }
+  lastJournalLen = list.length;
+}
+
 function renderJournal(target, events) {
   target.innerHTML = '';
   for (const ev of events || []) {
     const li = document.createElement('li');
     li.textContent = ev.text || '';
     target.appendChild(li);
-  }
-  target.scrollTop = target.scrollHeight;
-}
-
-function appendChatLine(target, msg) {
-  const div = document.createElement('div');
-  div.className = 'chat-msg';
-  const from = document.createElement('span');
-  from.className = 'from';
-  from.textContent = `${msg.from}: `;
-  div.append(from);
-  const players = (view && view.players) || [];
-  ChatFormat.appendHighlightedText(div, msg.text || '', players, msg.mentions);
-  target.appendChild(div);
-}
-
-function renderChat(target, messages) {
-  target.innerHTML = '';
-  for (const msg of messages || []) {
-    appendChatLine(target, msg);
   }
   target.scrollTop = target.scrollHeight;
 }
@@ -128,9 +216,53 @@ function tickTimer() {
   if (!node || !view) return;
   if (view.phase === 'lobby' || view.phase === 'gameover') {
     node.textContent = '—';
+    node.classList.remove('timer-pulse', 'timer-urgent');
     return;
   }
   node.textContent = formatRemain(view.endsAt);
+  syncTimerClass(node);
+}
+
+function phaseLabelFor(next) {
+  let phaseLabel = PHASE_LABELS[next.phase] || next.phase;
+  if (next.phase === 'defense' && next.defenseTarget) {
+    phaseLabel = `Apărare — ${next.defenseTarget.name}`;
+  } else if (next.phase === 'announce' && next.announcement && next.announcement.title) {
+    phaseLabel = next.announcement.title;
+  }
+  return phaseLabel;
+}
+
+function renderGameover(next) {
+  const box = document.getElementById('tv-winners');
+  const screen = document.getElementById('gameover');
+  const winners = next.winners || [];
+  if (screen) screen.dataset.winner = winnerSkin(winners);
+  box.innerHTML = '';
+  if (winners.length === 0) {
+    const p = document.createElement('p');
+    p.textContent = 'Remiză. Festivalul se închide fără bis.';
+    box.appendChild(p);
+  } else {
+    const lead = document.createElement('p');
+    lead.textContent = 'Câștigători:';
+    box.appendChild(lead);
+    const ul = document.createElement('ul');
+    for (const id of winners) {
+      const li = document.createElement('li');
+      RulesPanel.appendWinner(li, id, next.winLabels);
+      ul.appendChild(li);
+    }
+    box.appendChild(ul);
+  }
+  if (next.winReasonText) {
+    const why = document.createElement('p');
+    why.className = 'win-reason';
+    why.textContent = next.winReasonText;
+    box.appendChild(why);
+  }
+  fillTable(document.getElementById('tv-final-table').querySelector('tbody'), next.players);
+  renderJournal(document.getElementById('tv-final-journal'), next.events);
 }
 
 function render(next) {
@@ -144,37 +276,30 @@ function render(next) {
   const modeLabel = document.getElementById('mode-label');
   if (modeLabel) modeLabel.textContent = view.modeLabel || '';
   syncModeButtons(view);
-  renderList(document.getElementById('player-list'), view.players, false);
+  renderLobbyList(document.getElementById('player-list'), view.players);
 
   const inLobby = view.phase === 'lobby';
   const over = view.phase === 'gameover';
+  setPhaseChrome(view.phase);
   document.getElementById('lobby').hidden = !inLobby;
   document.getElementById('ingame').hidden = inLobby || over;
   document.getElementById('gameover').hidden = !over;
   document.getElementById('tv-hud').hidden = inLobby;
   document.getElementById('start-btn').disabled = !inLobby;
 
-  const dayBit = view.dayNumber ? `Ziua ${view.dayNumber}` : '';
-  let phaseLabel = PHASE_LABELS[view.phase] || view.phase;
-  if (view.phase === 'defense' && view.defenseTarget) {
-    phaseLabel = `Apărare — ${view.defenseTarget.name}`;
-  } else if (view.phase === 'announce' && view.announcement && view.announcement.title) {
-    phaseLabel = view.announcement.title;
-  }
-  document.getElementById('tv-phase').textContent = phaseLabel;
-  document.getElementById('tv-day').textContent = dayBit;
+  document.getElementById('tv-phase').textContent = phaseLabelFor(view);
+  document.getElementById('tv-day').textContent = view.dayNumber ? `Ziua ${view.dayNumber}` : '';
   tickTimer();
 
+  if (inLobby) {
+    resetTicker();
+  }
+
   if (!inLobby && !over) {
-    const alive = view.players.filter((p) => p.alive);
-    const dead = view.players.filter((p) => !p.alive);
-    document.getElementById('alive-count').textContent = String(alive.length);
-    document.getElementById('dead-count').textContent = String(dead.length);
-    renderList(document.getElementById('alive-list'), alive, false);
-    renderList(document.getElementById('dead-list'), dead, true);
+    const accusedId = view.defenseTarget && view.defenseTarget.id;
+    renderCassettes(view.players, accusedId);
     renderTally(view);
-    renderJournal(document.getElementById('journal'), view.events);
-    renderChat(document.getElementById('tv-chat'), view.chat);
+    syncJournalTicker(view, true);
   }
   AnnounceOverlay.render(document.getElementById('announce-overlay'), view.announcement, view.phase);
 
@@ -182,33 +307,10 @@ function render(next) {
   if (inLobby && rulesCol) RulesPanel.fillColumn(rulesCol, view);
 
   if (over) {
-    const box = document.getElementById('tv-winners');
-    const winners = view.winners || [];
-    box.innerHTML = '';
-    if (winners.length === 0) {
-      const p = document.createElement('p');
-      p.textContent = 'Remiză. Festivalul se închide fără bis.';
-      box.appendChild(p);
-    } else {
-      const lead = document.createElement('p');
-      lead.textContent = 'Câștigători:';
-      box.appendChild(lead);
-      const ul = document.createElement('ul');
-      for (const id of winners) {
-        const li = document.createElement('li');
-        RulesPanel.appendWinner(li, id, view.winLabels);
-        ul.appendChild(li);
-      }
-      box.appendChild(ul);
-    }
-    if (view.winReasonText) {
-      const why = document.createElement('p');
-      why.className = 'win-reason';
-      why.textContent = view.winReasonText;
-      box.appendChild(why);
-    }
-    fillTable(document.getElementById('tv-final-table').querySelector('tbody'), view.players);
-    renderJournal(document.getElementById('tv-final-journal'), view.events);
+    renderGameover(view);
+  } else {
+    const screen = document.getElementById('gameover');
+    if (screen) screen.removeAttribute('data-winner');
   }
 }
 
@@ -224,14 +326,9 @@ socket.on('phaseChange', (payload) => {
     view.endsAt = payload.endsAt;
     view.dayNumber = payload.dayNumber;
     if (payload.announcement !== undefined) view.announcement = payload.announcement;
-    let phaseLabel = PHASE_LABELS[view.phase] || view.phase;
-    if (view.phase === 'defense' && view.defenseTarget) {
-      phaseLabel = `Apărare — ${view.defenseTarget.name}`;
-    } else if (view.phase === 'announce' && view.announcement && view.announcement.title) {
-      phaseLabel = view.announcement.title;
-    }
+    setPhaseChrome(view.phase);
     const phaseNode = document.getElementById('tv-phase');
-    if (phaseNode) phaseNode.textContent = phaseLabel;
+    if (phaseNode) phaseNode.textContent = phaseLabelFor(view);
     AnnounceOverlay.render(document.getElementById('announce-overlay'), view.announcement, view.phase);
   }
   tickTimer();
@@ -239,11 +336,9 @@ socket.on('phaseChange', (payload) => {
 
 socket.on('chatBroadcast', (msg) => {
   if (!view || view.phase === 'lobby' || !msg || msg.channel !== 'public') return;
-  const log = document.getElementById('tv-chat');
   const ingame = document.getElementById('ingame');
-  if (!log || (ingame && ingame.hidden)) return;
-  appendChatLine(log, msg);
-  log.scrollTop = log.scrollHeight;
+  if (ingame && ingame.hidden) return;
+  appendTicker('chat', `${msg.from}: ${msg.text || ''}`, true);
 });
 
 socket.on('error', (err) => {
@@ -273,5 +368,7 @@ document.getElementById('mode-row').addEventListener('click', (ev) => {
 document.getElementById('rematch-btn').addEventListener('click', () => {
   socket.emit('rematch');
 });
+
+if (window.Theme) Theme.bindToggles('[data-theme-toggle]');
 
 setInterval(tickTimer, 250);

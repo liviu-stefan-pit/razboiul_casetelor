@@ -2,8 +2,15 @@
 <html lang="ro">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Telefon — Războiul Casetelor</title>
+  <script>
+    (function () {
+      var t = 'dark';
+      try { if (localStorage.getItem('theme') === 'normal') t = 'normal'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="mobile">
@@ -16,7 +23,10 @@
       <div id="hud-deck" class="muted"></div>
     </div>
     <div class="hud-right">
-      <button type="button" id="hud-rules-btn" class="rules-btn">Reguli</button>
+      <div class="hud-actions">
+        <button type="button" id="hud-theme-btn" class="theme-btn" data-theme-toggle aria-pressed="true">Temă: Întunecat</button>
+        <button type="button" id="hud-rules-btn" class="rules-btn">Reguli</button>
+      </div>
       <div id="hud-phase"></div>
       <div id="timer" class="timer">—</div>
     </div>
@@ -54,8 +64,9 @@
     </p>
     <p id="you-lobby"></p>
     <p id="lobby-count"></p>
-    <p>
+    <p class="row">
       <button type="button" id="lobby-rules-btn">Reguli &amp; Roluri</button>
+      <button type="button" id="lobby-theme-btn" class="theme-btn" data-theme-toggle aria-pressed="true">Temă: Întunecat</button>
     </p>
     <div id="lobby-deck" class="card" hidden></div>
     <ul id="lobby-list"></ul>
@@ -143,6 +154,7 @@
     </div>
   </section>
 
+  <script src="/js/theme.js"></script>
   <script src="/socket.io/socket.io.js"></script>
   <script src="/js/chatFormat.js"></script>
   <script src="/js/rulesPanel.js"></script>

@@ -16,9 +16,9 @@ Implementare pe **fazele 1–7** (plus inserțiile 4.5, 4.6, 4.7, 4.8 și 4.9). 
 
 | Câmp | Valoare |
 |------|---------|
-| **Fază următoare** | Faza 5 |
-| **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3, Faza 4, Faza 4.5, Faza 4.6, Faza 4.7, Faza 4.8, Faza 4.9 |
-| **Ce merge deja** | Lobby + roles + game loop + bots + socket protocol + **full phone UI** + working TV + **template chat** + **game modes Festival (20) / Concert mic (10)** + **announce cards** (accused / retarget / lynch / nightfall / morning / **final**) + **one defense stand swap** + **rules/roles overlay** + **public deck counts** + **plain-language ending**. 500-game simulator (both modes). `npm test` passes. |
+| **Fază următoare** | Faza 6 |
+| **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3, Faza 4, Faza 4.5, Faza 4.6, Faza 4.7, Faza 4.8, Faza 4.9, Faza 5 |
+| **Ce merge deja** | Lobby + roles + game loop + bots + socket protocol + **full phone UI** + working TV + **template chat** + **game modes Festival (20) / Concert mic (10)** + **announce cards** + **one defense stand swap** + **rules/roles overlay** + **public deck counts** + **plain-language ending** + **dark/normal theme** + **1080p cassette TV** + **ToS-style announce motion**. 500-game simulator (both modes). `npm test` passes. |
 | **Cum se pornește** | `npm install && node server.js` — TV: `http://localhost:3000/tv.html`; telefon: QR sau `http://<IP>:3000/mobile.html`; teste: `npm test` |
 | **Proiect complet** | Nu |
 
@@ -244,6 +244,18 @@ Known gaps left for later: no reaction to role claims or being voted; no bot rep
 Deviation from the plan:
 - `abandonWinners` still returns a winners array (existing tests). The `abandoned` reason is attached in `finishAsGameOver`.
 - Concert-mic night/vote knobs were retuned because the first 4.9 chat-reactivity run put brigada at 57.0%.
+
+### Phase 5 (2026-08-23)
+- CSS/UI only. `public/js/theme.js` persists `dark` (default) / `normal` in `localStorage` (`theme`). Toggle **Temă: Întunecat / Luminos** on the TV lobby and the mobile HUD (also in the phone lobby). Inline boot script on TV / mobile / index avoids a white first frame.
+- Tokens: `--bg`, `--ink`, `--accent`, `--danger`, `--dead`, `--cartel`, `--brigada`, `--font-display`, `--font-body`. Dark: neon amber / blood / magenta on near-black, Courier/Liberation Mono display, CSS scanlines. Normal: cream paper, ink, Georgia + system-ui, no scanlines. No extra libraries, no font CDN.
+- TV: 1080p `100vh` / no page scroll; 5-column cassette stage (Festival 20 / Concert mic 10); dead greyscale + red X + revealed role; night dim / day restore; timer pulse; bottom ticker (journal + public chat, incremental). Victory skins via `data-winner`.
+- Announce overlay: same payload/text; `is-playing` replay + `--i` stagger. Accused/lynch/final slam; retarget dims the old name; morning staggered; nightfall power-cut. Linger still from server `endsAt`.
+- Mobile: `maximum-scale=1, user-scalable=no`; tap targets ≥ 48px; `navigator.vibrate` on `phaseChange`; chat line-enter on live appends only.
+- Tests: `test/theme.test.js` (normalize / default / toggle). `npm test` 194/194. No `src/` game-logic edits.
+
+Deviation from the plan:
+- Phone lobby also has a theme toggle (HUD still has the required one) so the palette can be set before START.
+- Display face is a local mono/serif stack, not a bundled pixel woff2 (LAN / offline).
 
 ### Announcements (2026-08-23)
 - Live linger is a payload-driven `announce` phase (accused, retarget, lynch / no_lynch, nightfall, morning). `resolve` is no longer on the live path. Copy in `config/announce_lines.json`, picker in `src/announce.js`. Durations in `game_config.announce`.
@@ -596,16 +608,16 @@ At the end: update MASTER_PLAN.md — Phase 4.9 DONE, English journal with both 
 
 ## Phase 5 — Full look: animations, type, colors, dark + normal theme
 
-**Status:** PENDING
+**Status:** DONE
 
 **Goal:** CSS/UI only. Do not change game rules, announce timings, or the defense retarget rule. Skin the existing `announcement` payload and the rest of the surface.
 
 **Acceptance criteria:**
-- [ ] Dark and normal themes, persisted in `localStorage`, toggle on TV lobby and mobile HUD
-- [ ] TV readable at 1080p from a distance, one screen, no scroll
-- [ ] Phone usable one-handed (targets ≥ 48px)
-- [ ] Existing announce cards get ToS-style motion without changing server linger
-- [ ] Game still works (`npm test` + a smoke play)
+- [x] Dark and normal themes, persisted in `localStorage`, toggle on TV lobby and mobile HUD
+- [x] TV readable at 1080p from a distance, one screen, no scroll
+- [x] Phone usable one-handed (targets ≥ 48px)
+- [x] Existing announce cards get ToS-style motion without changing server linger
+- [x] Game still works (`npm test` + a smoke play)
 
 ### Copy-paste prompt (Phase 5)
 

@@ -11,10 +11,33 @@
     final: 'Final de festival',
   };
 
+  let lastSig = '';
+
   function text(node, value) {
     if (!node) return;
     node.textContent = value || '';
     node.hidden = !value;
+  }
+
+  function signature(announcement, phase) {
+    if (phase !== 'announce' || !announcement) return '';
+    const names = (announcement.subjects || []).map((s) => s.name || '').join('|');
+    const winners = (announcement.winners || []).join(',');
+    return [
+      announcement.kind,
+      announcement.title,
+      announcement.line,
+      announcement.prevName,
+      announcement.reasonText,
+      names,
+      winners,
+    ].join('~');
+  }
+
+  function replay(root) {
+    root.classList.remove('is-playing');
+    void root.offsetWidth;
+    root.classList.add('is-playing');
   }
 
   function render(root, announcement, phase) {
@@ -23,6 +46,8 @@
     root.hidden = !show;
     if (!show) {
       root.removeAttribute('data-kind');
+      root.classList.remove('is-playing');
+      lastSig = '';
       return;
     }
     const kind = announcement.kind || '';
@@ -40,9 +65,12 @@
     if (names) {
       names.innerHTML = '';
       if (kind === 'final') {
+        let i = 0;
         for (const id of announcement.winners || []) {
           const wrap = document.createElement('div');
           wrap.className = 'announce-winner';
+          wrap.style.setProperty('--i', String(i));
+          i += 1;
           const themed = document.createElement('span');
           themed.className = 'announce-name';
           const label = (announcement.winLabels && announcement.winLabels[id]) || {};
@@ -69,9 +97,12 @@
         names.append(prev, next);
       } else {
         const showCause = kind === 'morning' || kind === 'lynch';
+        let i = 0;
         for (const subject of announcement.subjects || []) {
           const wrap = document.createElement('div');
           wrap.className = 'announce-subject';
+          wrap.style.setProperty('--i', String(i));
+          i += 1;
           const span = document.createElement('span');
           span.className = 'announce-name';
           span.textContent = subject.name || '';
@@ -121,6 +152,12 @@
         tally.appendChild(li);
       }
       tally.hidden = !rows.length;
+    }
+
+    const sig = signature(announcement, phase);
+    if (sig !== lastSig) {
+      lastSig = sig;
+      replay(root);
     }
   }
 
