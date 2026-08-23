@@ -2,15 +2,17 @@
 
 const crypto = require('crypto');
 const names = require('../config/names.json');
+const { assignRoles, randomFn } = require('./roleAssignment');
+const { getRole } = require('./roles');
 
 function usedNameSet(players) {
   return new Set(players.map((p) => p.name.toLowerCase()));
 }
 
-function shuffle(list) {
+function shuffle(list, rng = Math.random) {
   const copy = list.slice();
   for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rng() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
@@ -27,6 +29,11 @@ function createPlayer({ name, isBot = false, id = null }) {
     role: null,
     faction: null,
     revealedRole: null,
+    blocked: false,
+    framed: false,
+    protected: false,
+    doused: false,
+    selfProtectedLastNight: false,
   };
 }
 
@@ -36,9 +43,19 @@ function createGameState(config) {
     dayNumber: 0,
     endsAt: null,
     playerCount: config.playerCount,
+    maxDays: config.maxDays != null ? config.maxDays : 20,
     players: [],
     events: [],
     tvSockets: new Set(),
+    nightActions: {},
+    votes: {},
+    chat: { public: [], mafia: [], dead: [] },
+    privateInbox: {},
+    winners: [],
+    lastNightDeaths: [],
+    cancelledVoteIds: [],
+    visits: {},
+    afonWon: false,
   };
 }
 
@@ -79,6 +96,20 @@ function allocateName(state, proposed) {
 
 function humanCount(state) {
   return state.players.filter((p) => !p.isBot).length;
+}
+
+function alivePlayers(state) {
+  return state.players.filter((p) => p.alive);
+}
+
+function hasNightAction(player) {
+  if (!player || !player.alive) return false;
+  const meta = getRole(player.role);
+  return !!(meta && meta.nightAction);
+}
+
+function eligibleNightActors(state) {
+  return state.players.filter(hasNightAction);
 }
 
 /**
@@ -134,11 +165,11 @@ function markDisconnected(state, socketId) {
   return null;
 }
 
-function fillBots(state) {
+function fillBots(state, rng = Math.random) {
   const needed = state.playerCount - state.players.length;
   if (needed <= 0) return 0;
   const used = usedNameSet(state.players);
-  const available = shuffle(names.filter((n) => !used.has(n.toLowerCase())));
+  const available = shuffle(names.filter((n) => !used.has(n.toLowerCase())), rng);
   for (let i = 0; i < needed; i++) {
     const botName = available[i] || `Bot ${i + 1}`;
     const bot = createPlayer({ name: botName, isBot: true });
@@ -148,19 +179,69 @@ function fillBots(state) {
   return needed;
 }
 
-function startGame(state) {
+function resetLoopFields(state) {
+  state.nightActions = {};
+  state.votes = {};
+  state.chat = { public: [], mafia: [], dead: [] };
+  state.privateInbox = {};
+  state.winners = [];
+  state.lastNightDeaths = [];
+  state.cancelledVoteIds = [];
+  state.visits = {};
+  state.afonWon = false;
+  state.events = [];
+}
+
+function startGame(state, opts = {}) {
   if (state.phase !== 'lobby') {
     return { ok: false, message: 'Jocul a început deja.' };
   }
-  fillBots(state);
+  const rng = randomFn(opts.rng || opts.seed);
+  fillBots(state, rng);
+  state.players = assignRoles(state.players, rng);
+  for (const player of state.players) {
+    player.alive = true;
+    player.blocked = false;
+    player.framed = false;
+    player.protected = false;
+    player.doused = false;
+    player.selfProtectedLastNight = false;
+    player.revealedRole = null;
+  }
+  resetLoopFields(state);
   state.phase = 'night';
   state.dayNumber = 1;
   state.endsAt = null;
   return { ok: true };
 }
 
+function adoptResolvedState(state, newState) {
+  state.players = newState.players;
+  state.cancelledVoteIds = newState.cancelledVoteIds || [];
+  state.visits = newState.visits || {};
+  state.afonWon = !!newState.afonWon;
+}
+
+function pushChat(state, msg) {
+  if (!state.chat) state.chat = { public: [], mafia: [], dead: [] };
+  const channel = msg.channel;
+  if (!state.chat[channel]) state.chat[channel] = [];
+  state.chat[channel].push(msg);
+  if (state.chat[channel].length > 80) state.chat[channel].shift();
+}
+
+function allowedChatChannels(state, player) {
+  if (!player) return [];
+  if (!player.alive) return ['dead'];
+  const channels = [];
+  if (state.phase === 'day') channels.push('public');
+  if (state.phase === 'night' && player.faction === 'cartel') channels.push('mafia');
+  return channels;
+}
+
 module.exports = {
   createGameState,
+  createPlayer,
   getPlayerById,
   getPlayerBySocketId,
   joinPlayer,
@@ -169,4 +250,11 @@ module.exports = {
   startGame,
   allocateName,
   humanCount,
+  alivePlayers,
+  hasNightAction,
+  eligibleNightActors,
+  adoptResolvedState,
+  pushChat,
+  allowedChatChannels,
+  resetLoopFields,
 };

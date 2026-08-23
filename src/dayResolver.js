@@ -12,16 +12,10 @@ function cloneState(state) {
   return cloned;
 }
 
-/**
- * Pure vote resolution.
- * Cenzor voteWeight = 2; Samsar-cancelled vote = 0; tie at max → nobody eliminated.
- * @returns {{ eliminated: object|null, voteCounts: object, tied: boolean, publicEvents: object[], newState: object }}
- */
-function resolveVotes(state, votes = {}) {
-  const newState = cloneState(state);
+function tallyVotes(state, votes = {}) {
   const voteCounts = {};
-  const cancelled = new Set(newState.cancelledVoteIds || []);
-  const alive = newState.players.filter((p) => p.alive);
+  const cancelled = new Set(state.cancelledVoteIds || []);
+  const alive = state.players.filter((p) => p.alive);
 
   for (const voter of alive) {
     const targetId = votes[voter.id];
@@ -34,6 +28,17 @@ function resolveVotes(state, votes = {}) {
     if (weight === 0) continue;
     voteCounts[targetId] = (voteCounts[targetId] || 0) + weight;
   }
+  return voteCounts;
+}
+
+/**
+ * Pure vote resolution.
+ * Cenzor voteWeight = 2; Samsar-cancelled vote = 0; tie at max → nobody eliminated.
+ * @returns {{ eliminated: object|null, voteCounts: object, tied: boolean, publicEvents: object[], newState: object }}
+ */
+function resolveVotes(state, votes = {}) {
+  const newState = cloneState(state);
+  const voteCounts = tallyVotes(newState, votes);
 
   let max = 0;
   const leaders = [];
@@ -80,4 +85,5 @@ function resolveVotes(state, votes = {}) {
 
 module.exports = {
   resolveVotes,
+  tallyVotes,
 };

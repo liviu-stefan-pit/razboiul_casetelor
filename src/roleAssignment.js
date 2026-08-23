@@ -27,6 +27,7 @@ function mulberry32(seed) {
 }
 
 function randomFn(seed) {
+  if (typeof seed === 'function') return seed;
   if (seed === undefined || seed === null) {
     return Math.random;
   }
@@ -66,4 +67,7 @@ function assignRoles(players, seed) {
 module.exports = {
   assignRoles,
   shuffle,
+  randomFn,
+  mulberry32,
+  toSeed,
 };

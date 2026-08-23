@@ -14,9 +14,9 @@ Implementare pe **6 faze**. Fiecare fază = un chat nou. Copiază promptul fazei
 
 | Câmp | Valoare |
 |------|---------|
-| **Fază următoare** | Faza 3 |
-| **Ultimele faze DONE** | Faza 1, Faza 2 |
-| **Ce merge deja** | Lobby Faza 1 + logică pură: roluri, `resolveNight`, `resolveVotes`, `checkWin`, texte jurnal. `npm test` trece. |
+| **Fază următoare** | Faza 4 |
+| **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3 |
+| **Ce merge deja** | Lobby + roluri + bucla de joc (noapte/zi/rezolvare) + boți + protocol socket Faza 3. Simulator 200 meciuri. `npm test` trece. |
 | **Cum se pornește** | `npm install && node server.js` — TV: `http://localhost:3000/tv.html`; teste: `npm test` |
 | **Proiect complet** | Nu |
 
@@ -68,6 +68,30 @@ Deviere de la SPEC / mediul local:
 Deviere de la SPEC:
 - Helper de test `test/fixtures.js` (nu e în structura SPEC); `node --test` îl încarcă ca fișier fără aserțiuni, trece gol.
 - `checkWin` / `resolveVotes` întorc obiecte (`{ winners, over }`, `{ eliminated, voteCounts, ... }`) nu doar liste — mai ușor de compus în Faza 3.
+
+### Faza 3 (2026-08-23)
+- Mașină de stări `lobby → night → day → resolve → (night | gameover)` în `src/phaseMachine.js`: timere pe server (`endsAt`), avans la expirare și imediat când toți eligibilii au acționat/votat.
+- La START: `fillBots` + `assignRoles` (seed/RNG opțional); boții joacă noaptea și ziua fără socket-uri.
+- `src/bots.js`: țintă validă aleatorie; Cartelul urmează Bișnițarul; chat 30% (categoria D după morți); vot 60/30/10 în fereastra din config.
+- Protocol socket complet: `nightAction`, `vote`, `chatMessage` (`public` / `mafia` / `dead`), `stateUpdate`, `phaseChange`, `privateMessage`, `gameEvent`, `gameOver`. View-urile nu scurg rolurile vii.
+- Simulator `node test/simulate.js 200` (seed de bază `19800823`): 200/200 terminate, fără excepții.
+
+Distribuție câștiguri (referință balans Faza 6; un meci poate avea mai mulți câștigători, ex. afon + facțiune):
+
+| Câștigător | Meciuri | Rată |
+|------------|---------|------|
+| brigada | 23 | 11.5% |
+| cartel | 95 | 47.5% |
+| solist | 65 | 32.5% |
+| pirotehnist | 15 | 7.5% |
+| afon | 58 | 29.0% |
+| draw | 2 | 1.0% |
+
+Durată medie: **7.43 zile**. Morți pe rol (200 meciuri): chitarist 1089, detector 186, grupista 185, pirotehnist 185, afon 184, paznic 179, rocker 179, sunetist 178, cenzor 175, impostor 162, bataus 151, trombonist 151, samsar 150, bisnitar 143, solist 135.
+
+Deviere de la SPEC:
+- Faza `resolve` e scurtă (~2.5s) pe serverul live ca TV-ul să poată arăta bilanțul; în simulator e instantanee.
+- `test/simulate.js` nu pornește singur sub `node --test` (`npm test`), ca să nu ruleze 200 de meciuri în suita unitară.
 
 ---
 
@@ -147,15 +171,15 @@ La final: actualizează MASTER_PLAN.md (Faza 2 DONE, jurnal, stare curentă → 
 
 ## Faza 3 — Bucla de joc, boți, simulator headless
 
-**Status:** PENDING
+**Status:** DONE
 
 **Scop:** Mașină de stări, boți, protocol socket, simulator 200 meciuri.
 
 **Criterii de acceptare:**
-- [ ] `node test/simulate.js 200` termină fără erori
-- [ ] Fiecare facțiune principală (brigada / cartel / cel puțin un tip de solo) câștigă cel puțin o dată
-- [ ] `npm test` încă trece
-- [ ] Distribuția de câștiguri e notată în Jurnal
+- [x] `node test/simulate.js 200` termină fără erori
+- [x] Fiecare facțiune principală (brigada / cartel / cel puțin un tip de solo) câștigă cel puțin o dată
+- [x] `npm test` încă trece
+- [x] Distribuția de câștiguri e notată în Jurnal
 
 ### Prompt de copiat (Faza 3)
 

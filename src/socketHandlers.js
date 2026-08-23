@@ -1,15 +1,23 @@
 'use strict';
 
+const rolesJson = require('../config/roles.json');
+const { getRole } = require('./roles');
+const { tallyVotes } = require('./dayResolver');
+const { createPhaseRuntime, gameOverPayload } = require('./phaseMachine');
 const {
   joinPlayer,
-  startGame,
   markDisconnected,
   getPlayerById,
   getPlayerBySocketId,
+  pushChat,
+  allowedChatChannels,
 } = require('./gameState');
 
-function publicPlayer(p) {
-  return {
+const ROLE_INFO = Object.fromEntries(rolesJson.map((r) => [r.id, r]));
+const MAX_CHAT = 200;
+
+function publicPlayer(p, viewer, state) {
+  const base = {
     id: p.id,
     name: p.name,
     alive: p.alive,
@@ -17,12 +25,35 @@ function publicPlayer(p) {
     isBot: p.isBot,
     revealedRole: p.revealedRole,
   };
+  const showSecrets =
+    state.phase === 'gameover' ||
+    (viewer && !viewer.alive) ||
+    (viewer && viewer.alive && viewer.faction === 'cartel' && p.faction === 'cartel');
+  if (showSecrets) {
+    base.role = p.role;
+    base.faction = p.faction;
+  }
+  return base;
+}
+
+function visibleChat(state, player) {
+  if (!player) return (state.chat.public || []).slice(-40);
+  const channels = new Set(allowedChatChannels(state, player));
+  if (!player.alive) channels.add('public');
+  const out = [];
+  for (const ch of channels) {
+    for (const msg of state.chat[ch] || []) out.push(msg);
+  }
+  out.sort((a, b) => (a.at || 0) - (b.at || 0));
+  return out.slice(-50);
 }
 
 function buildPlayerView(state, playerId) {
   const me = getPlayerById(state, playerId);
   if (!me) return null;
-  return {
+  const meta = getRole(me.role);
+  const info = ROLE_INFO[me.role] || {};
+  const view = {
     phase: state.phase,
     dayNumber: state.dayNumber,
     endsAt: state.endsAt,
@@ -35,9 +66,26 @@ function buildPlayerView(state, playerId) {
       isBot: me.isBot,
       role: me.role,
       faction: me.faction,
+      roleName: meta ? meta.name : me.role,
+      description: info.description || '',
+      nightAction: meta ? meta.nightAction : null,
+      pendingNightAction: state.nightActions[me.id] || null,
+      vote: state.votes[me.id] || null,
     },
-    players: state.players.map(publicPlayer),
+    players: state.players.map((p) => publicPlayer(p, me, state)),
+    voteCounts: state.phase === 'day' ? tallyVotes(state, state.votes) : {},
+    chat: visibleChat(state, me),
+    allowedChat: allowedChatChannels(state, me),
+    privateResults: (state.privateInbox && state.privateInbox[me.id]) || [],
+    events: state.events.slice(-30),
+    winners: state.winners || [],
   };
+  if (me.faction === 'cartel') {
+    view.you.teammates = state.players
+      .filter((p) => p.faction === 'cartel' && p.id !== me.id)
+      .map((p) => ({ id: p.id, name: p.name, role: p.role, alive: p.alive }));
+  }
+  return view;
 }
 
 function buildTvView(state, meta) {
@@ -46,12 +94,15 @@ function buildTvView(state, meta) {
     dayNumber: state.dayNumber,
     endsAt: state.endsAt,
     playerCount: state.playerCount,
-    players: state.players.map(publicPlayer),
+    players: state.players.map((p) => publicPlayer(p, null, state)),
     joinUrl: meta.joinUrl,
     qrDataUrl: meta.qrDataUrl,
     ip: meta.ip,
     port: meta.port,
     events: state.events.slice(),
+    chat: (state.chat.public || []).slice(-40),
+    voteCounts: state.phase === 'day' ? tallyVotes(state, state.votes) : {},
+    winners: state.winners || [],
   };
 }
 
@@ -72,7 +123,54 @@ function broadcastViews(io, state, meta) {
   }
 }
 
+function emitChatBroadcast(io, state, msg) {
+  for (const socket of io.sockets.sockets.values()) {
+    if (state.tvSockets.has(socket.id)) {
+      if (msg.channel === 'public') socket.emit('chatBroadcast', msg);
+      continue;
+    }
+    const player = getPlayerBySocketId(state, socket.id);
+    if (!player) continue;
+    if (msg.channel === 'public') {
+      socket.emit('chatBroadcast', msg);
+    } else if (msg.channel === 'mafia' && player.faction === 'cartel' && player.alive) {
+      socket.emit('chatBroadcast', msg);
+    } else if (msg.channel === 'dead' && !player.alive) {
+      socket.emit('chatBroadcast', msg);
+    }
+  }
+}
+
+function emitToPlayer(io, state, playerId, event, payload) {
+  const player = getPlayerById(state, playerId);
+  if (!player || !player.socketId) return;
+  const sock = io.sockets.sockets.get(player.socketId);
+  if (sock) sock.emit(event, payload);
+}
+
 function attachSocketHandlers(io, state, meta) {
+  const config = meta.config;
+  const runtime = createPhaseRuntime(state, config, {
+    onBroadcast() {
+      broadcastViews(io, state, meta);
+    },
+    onPhaseChange(payload) {
+      io.emit('phaseChange', payload);
+    },
+    onPrivateMessage(playerId, msg) {
+      emitToPlayer(io, state, playerId, 'privateMessage', msg);
+    },
+    onGameEvent(event) {
+      io.emit('gameEvent', { text: event.text, type: event.type });
+    },
+    onGameOver(payload) {
+      io.emit('gameOver', payload);
+    },
+    onChat(msg) {
+      emitChatBroadcast(io, state, msg);
+    },
+  });
+
   io.on('connection', (socket) => {
     socket.on('tvRegister', () => {
       state.tvSockets.add(socket.id);
@@ -101,16 +199,57 @@ function attachSocketHandlers(io, state, meta) {
         socket.emit('error', { message: 'Doar TV-ul poate porni jocul.' });
         return;
       }
-      const result = startGame(state);
+      const result = runtime.begin();
       if (!result.ok) {
         socket.emit('error', { message: result.message });
+      }
+    });
+
+    socket.on('nightAction', (payload = {}) => {
+      const player = getPlayerBySocketId(state, socket.id);
+      if (!player) {
+        socket.emit('error', { message: 'Nu ești în joc.' });
         return;
       }
-      io.emit('phaseChange', {
-        phase: state.phase,
-        endsAt: state.endsAt,
-        dayNumber: state.dayNumber,
-      });
+      const data = payload && typeof payload === 'object' ? payload : {};
+      const error = runtime.submitNightAction(player.id, data);
+      if (error) socket.emit('error', { message: error });
+    });
+
+    socket.on('vote', (payload = {}) => {
+      const player = getPlayerBySocketId(state, socket.id);
+      if (!player) {
+        socket.emit('error', { message: 'Nu ești în joc.' });
+        return;
+      }
+      const targetId = payload && typeof payload === 'object' ? payload.targetId : undefined;
+      const error = runtime.submitVote(player.id, targetId === undefined ? null : targetId);
+      if (error) socket.emit('error', { message: error });
+    });
+
+    socket.on('chatMessage', (payload = {}) => {
+      const player = getPlayerBySocketId(state, socket.id);
+      if (!player) {
+        socket.emit('error', { message: 'Nu ești în joc.' });
+        return;
+      }
+      const channel = payload && payload.channel;
+      const text = String((payload && payload.text) || '').trim().slice(0, MAX_CHAT);
+      if (!text) return;
+      const allowed = allowedChatChannels(state, player);
+      if (!allowed.includes(channel)) {
+        socket.emit('error', { message: 'Canal de chat nepermis acum.' });
+        return;
+      }
+      const msg = {
+        channel,
+        from: player.name,
+        fromId: player.id,
+        text,
+        at: Date.now(),
+      };
+      pushChat(state, msg);
+      emitChatBroadcast(io, state, msg);
       broadcastViews(io, state, meta);
     });
 
@@ -119,6 +258,8 @@ function attachSocketHandlers(io, state, meta) {
       broadcastViews(io, state, meta);
     });
   });
+
+  return runtime;
 }
 
 module.exports = {
@@ -126,4 +267,5 @@ module.exports = {
   buildPlayerView,
   buildTvView,
   broadcastViews,
+  gameOverPayload,
 };
