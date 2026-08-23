@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telefon — Războiul Casetelor</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <h1>Intră pe scenă</h1>
+  <p class="sub">Controller mobil</p>
+
+  <p>
+    <label for="name">Nume de scenă (opțional):</label><br>
+    <input id="name" type="text" maxlength="24" placeholder="lasă gol pentru atribuire automată" autocomplete="off">
+  </p>
+  <p>
+    <button type="button" id="join-btn">Intră în lobby</button>
+  </p>
+
+  <p id="status">Se conectează…</p>
+  <p id="you"></p>
+  <p id="phase"></p>
+  <p id="count"></p>
+  <ul id="player-list"></ul>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/mobile_app.js"></script>
+</body>
+</html>

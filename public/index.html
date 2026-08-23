@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Războiul Casetelor</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script>
+    (function () {
+      var mobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      if (mobile) location.replace('/mobile.html');
+      else location.replace('/tv.html');
+    })();
+  </script>
+</head>
+<body>
+  <h1>Cântarea României '80: Războiul Casetelor</h1>
+  <p>Alege ecranul (dacă nu ai fost redirecționat automat):</p>
+  <p>
+    <a href="/tv.html">TV — Tabloul Mare</a>
+    &nbsp;|&nbsp;
+    <a href="/mobile.html">Telefon — Controller</a>
+  </p>
+</body>
+</html>

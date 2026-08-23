@@ -1,0 +1,15 @@
+{
+  "port": 3000,
+  "playerCount": 20,
+  "nightDurationSec": 60,
+  "dayDurationSec": 120,
+  "botVoteWindowSec": 10,
+  "botChatChance": 0.3,
+  "afkTimeoutSec": 45,
+  "maxDays": 20,
+  "devMode": false,
+  "fastMode": {
+    "nightDurationSec": 15,
+    "dayDurationSec": 30
+  }
+}

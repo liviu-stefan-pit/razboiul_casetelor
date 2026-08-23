@@ -1,0 +1,33 @@
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  max-width: 42rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  line-height: 1.4;
+}
+
+h1 { margin-bottom: 0.2rem; }
+.sub { margin-top: 0; color: #444; }
+
+button {
+  font-size: 1.1rem;
+  padding: 0.5rem 1rem;
+  min-height: 48px;
+}
+
+input[type="text"] {
+  font-size: 1rem;
+  padding: 0.4rem;
+  width: 100%;
+  max-width: 24rem;
+  box-sizing: border-box;
+}
+
+#qr { display: block; background: #fff; }
+
+#player-list, #ingame-list {
+  padding-left: 1.2rem;
+}
+
+.disconnected { color: #666; }
+.bot { font-style: italic; }

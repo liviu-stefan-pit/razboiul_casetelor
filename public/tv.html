@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TV — Războiul Casetelor</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <h1>Cântarea României '80</h1>
+  <p class="sub">Războiul Casetelor — Tabloul Mare</p>
+
+  <section id="lobby">
+    <h2>Lobby</h2>
+    <p>Scanează QR-ul de pe telefon (aceeași rețea Wi-Fi):</p>
+    <img id="qr" alt="Cod QR pentru join" width="240" height="240">
+    <p id="join-url">—</p>
+    <p id="count">Jucători: 0/20</p>
+    <ul id="player-list"></ul>
+    <p>
+      <button type="button" id="start-btn">START</button>
+    </p>
+    <p id="status"></p>
+  </section>
+
+  <section id="ingame" hidden>
+    <h2>Faza: <span id="phase-label">night</span></h2>
+    <p id="ingame-count">20/20</p>
+    <ul id="ingame-list"></ul>
+    <p>Rolurile se atribuie în faza următoare. Acum e doar schimbarea de stare.</p>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/tv_app.js"></script>
+</body>
+</html>

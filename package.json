@@ -1,0 +1,18 @@
+{
+  "name": "razboiul-casetelor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cântarea României '80: Războiul Casetelor — joc de deducție self-hosted",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  }
+}
