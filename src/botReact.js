@@ -19,6 +19,13 @@ function reactionDelayMs(persona, rng) {
 function canReact(state, bot, now, config, opts = {}) {
   const mem = ensurePlayerMemory(bot);
   const cfg = (config && config.botChat) || {};
+  if (opts.insulted) {
+    const maxInsult = cfg.maxInsultReactsPerDay != null ? cfg.maxInsultReactsPerDay : 6;
+    if ((mem.insultReactsToday || 0) >= maxInsult) return false;
+    const cooldown = cfg.insultCooldownMs != null ? cfg.insultCooldownMs : 2000;
+    if (mem.lastInsultReactAt && now - mem.lastInsultReactAt < cooldown) return false;
+    return true;
+  }
   const maxPerDay = cfg.maxReactPerDay != null ? cfg.maxReactPerDay : 2;
   if ((mem.reactsToday || 0) >= maxPerDay) return false;
   const cooldown = opts.addressed
@@ -28,17 +35,31 @@ function canReact(state, bot, now, config, opts = {}) {
   return true;
 }
 
-function markReacted(bot, at) {
+function markReacted(bot, at, opts = {}) {
   const mem = ensurePlayerMemory(bot);
-  mem.reactsToday = (mem.reactsToday || 0) + 1;
   mem.lastReactAt = at != null ? at : nowMs();
+  if (opts.insulted) {
+    mem.insultReactsToday = (mem.insultReactsToday || 0) + 1;
+    mem.lastInsultReactAt = mem.lastReactAt;
+    return;
+  }
+  mem.reactsToday = (mem.reactsToday || 0) + 1;
 }
 
 function resetDayReacts(state) {
   for (const player of state.players || []) {
     const mem = player.memory;
-    if (mem) mem.reactsToday = 0;
+    if (mem) {
+      mem.reactsToday = 0;
+      mem.insultReactsToday = 0;
+    }
   }
+}
+
+function isAggressiveSwearBack(persona) {
+  const archetype = persona && persona.archetype;
+  if (archetype === 'hothead' || archetype === 'paranoid' || archetype === 'clown') return true;
+  return !!(persona && persona.aggression >= 0.45);
 }
 
 function lastIntentAbout(state, botId) {
@@ -58,7 +79,12 @@ function pickTrigger(bot, classified, msg, state) {
   const intent = classified.intent;
 
   if (me && classified.hasSwear) {
-    return { kind: 'insulted', score: persona.aggression * 0.7, speakerId: msg.fromId };
+    return {
+      kind: 'insulted',
+      score: 1,
+      speakerId: msg.fromId,
+      forceSwear: isAggressiveSwearBack(persona),
+    };
   }
   if (me && (intent === 'accuse' || intent === 'vote_pressure')) {
     return { kind: 'accused', score: 0.55, speakerId: msg.fromId };
@@ -119,7 +145,7 @@ function pickTrigger(bot, classified, msg, state) {
 function collectReactions(state, msg, rng, config, opts = {}) {
   if (!msg || (msg.channel && msg.channel !== 'public')) return [];
   if (state.phase && state.phase !== 'day' && state.phase !== 'defense') return [];
-  const classified = msg.classified || classifyMessage(msg, state.players);
+  const classified = msg.classified || classifyMessage(msg, state.players, { state });
   const chain = !!opts.chain;
   const onlyCounter = !!opts.onlyCounterSwear;
   const now = opts.now != null ? opts.now : nowMs();
@@ -134,8 +160,12 @@ function collectReactions(state, msg, rng, config, opts = {}) {
     if (!trigger) continue;
     if (chain && trigger.kind !== 'insulted') continue;
     if (onlyCounter && trigger.kind !== 'insulted') continue;
-    if (!canReact(state, bot, now, config, { addressed: trigger.kind === 'addressed' })) continue;
-    if (rng() >= trigger.score * reactChance) continue;
+    const insulted = trigger.kind === 'insulted';
+    if (!canReact(state, bot, now, config, {
+      addressed: trigger.kind === 'addressed',
+      insulted,
+    })) continue;
+    if (!insulted && rng() >= trigger.score * reactChance) continue;
     scored.push({
       botId: bot.id,
       trigger,
@@ -153,7 +183,7 @@ function produceReaction(state, bot, trigger, rng, config) {
   const msg = maybeBotLine(state, bot, rng, config, 1, { force: true, trigger });
   if (!msg) return null;
   msg.reactive = true;
-  markReacted(bot);
+  markReacted(bot, undefined, { insulted: trigger.kind === 'insulted' });
   return msg;
 }
 
@@ -197,4 +227,5 @@ module.exports = {
   collectReactions,
   produceReaction,
   runReactionsSync,
+  isAggressiveSwearBack,
 };

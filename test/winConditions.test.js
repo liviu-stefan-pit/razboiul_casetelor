@@ -19,7 +19,7 @@ describe('winConditions', () => {
     assert.equal(win.over, true);
   });
 
-  it('cartel câștigă la mafia_vii >= restul_viilor, fără SK/Pirotehnist', () => {
+  it('cartel câștigă la greutate de vot >= restul, fără SK/Pirotehnist', () => {
     const state = makeState([
       makePlayer('bisnitar'),
       makePlayer('bataus'),
@@ -30,6 +30,22 @@ describe('winConditions', () => {
     const win = checkWin(state);
     assert.deepEqual(win.winners, ['cartel']);
     assert.equal(win.over, true);
+  });
+
+  it('cartel NU câștigă la 3v3 capete dacă Cenzorul și Afonul încă țin votul', () => {
+    const state = makeState([
+      makePlayer('bisnitar'),
+      makePlayer('bataus'),
+      makePlayer('impostor'),
+      makePlayer('cenzor'),
+      makePlayer('sunetist'),
+      makePlayer('afon'),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, []);
+    assert.equal(win.over, false);
   });
 
   it('cartel NU câștigă cât timp SK e viu', () => {
@@ -184,7 +200,7 @@ describe('winConditions', () => {
     assert.equal(win.over, true);
   });
 
-  it('afon vs trombonist: cartel (majoritate), niciodată afon', () => {
+  it('afon vs trombonist: remiză (egal la vot, fără kill de noapte)', () => {
     const state = makeState([
       makePlayer('afon'),
       makePlayer('trombonist'),
@@ -192,9 +208,118 @@ describe('winConditions', () => {
       makePlayer('pirotehnist', { alive: false }),
     ]);
     const win = checkWin(state);
-    assert.deepEqual(win.winners, ['cartel']);
-    assert.ok(!win.winners.includes('afon'));
+    assert.deepEqual(win.winners, ['draw']);
     assert.equal(win.over, true);
+  });
+
+  it('doar Afonul rămas, fără să fi fost votat: remiză, nu Brigada', () => {
+    const state = makeState([
+      makePlayer('afon'),
+      makePlayer('chitarist', { alive: false }),
+      makePlayer('bisnitar', { alive: false }),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, ['draw']);
+    assert.equal(win.over, true);
+  });
+
+  it('1 Cartel cu kill vs 1 town: Cartelul închide', () => {
+    const state = makeState([
+      makePlayer('bisnitar'),
+      makePlayer('chitarist'),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, ['cartel']);
+  });
+
+  it('1 Cartel cu kill vs Cenzor: jocul continuă (vot 1 < 2)', () => {
+    const state = makeState([
+      makePlayer('bisnitar'),
+      makePlayer('cenzor'),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, []);
+    assert.equal(win.over, false);
+  });
+
+  it('2 Cartel cu kill vs Cenzor: Cartelul închide (2 = 2 + kill)', () => {
+    const state = makeState([
+      makePlayer('bisnitar'),
+      makePlayer('bataus'),
+      makePlayer('cenzor'),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, ['cartel']);
+  });
+
+  it('3 Cartel vs Cenzor + town: Cartelul închide (3 = 3 + kill)', () => {
+    const state = makeState([
+      makePlayer('bisnitar'),
+      makePlayer('bataus'),
+      makePlayer('impostor'),
+      makePlayer('cenzor'),
+      makePlayer('sunetist'),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, ['cartel']);
+  });
+
+  it('Cartel fără kill vs town 1v1: remiză, nu victorie pe capete', () => {
+    const state = makeState([
+      makePlayer('impostor'),
+      makePlayer('chitarist'),
+      makePlayer('solist', { alive: false }),
+      makePlayer('pirotehnist', { alive: false }),
+    ]);
+    const win = checkWin(state);
+    assert.deepEqual(win.winners, ['draw']);
+    assert.equal(win.over, true);
+  });
+
+  it('Cartel + SK vs town: jocul continuă (SK blochează Cartelul)', () => {
+    const state = makeState([
+      makePlayer('bisnitar'),
+      makePlayer('bataus'),
+      makePlayer('chitarist'),
+      makePlayer('solist'),
+    ]);
+    const win = checkWin(state);
+    assert.equal(win.over, false);
+  });
+
+  it('SK vs 1 town: continuă (kill de noapte)', () => {
+    const state = makeState([
+      makePlayer('solist'),
+      makePlayer('chitarist'),
+    ]);
+    assert.equal(checkWin(state).over, false);
+  });
+
+  it('Pirotehnist vs 1 town: continuă', () => {
+    const state = makeState([
+      makePlayer('pirotehnist'),
+      makePlayer('chitarist'),
+    ]);
+    assert.equal(checkWin(state).over, false);
+  });
+
+  it('SK vs Pirotehnist vs 1 town: continuă', () => {
+    const state = makeState([
+      makePlayer('solist'),
+      makePlayer('pirotehnist'),
+      makePlayer('chitarist'),
+    ]);
+    assert.equal(checkWin(state).over, false);
   });
 
   it('abandon: solist 1v1 cu town → solist', () => {

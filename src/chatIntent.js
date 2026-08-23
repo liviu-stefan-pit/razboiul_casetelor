@@ -1,6 +1,7 @@
 'use strict';
 
 const { fold, resolveMentions } = require('./nameResolver');
+const { detectSwear, hasSwear, isSecondPerson } = require('./swearLexicon');
 
 const ACCUSE_RE =
   /\b(suspect|votez|voteaza|votam|e mafia|e cartel|e din cartel|playbackist|vinovat|ala e|aia e|el e|ea e|cartelul|mafia|bisnitar|ucigas|afara cu|huiduim|jos cu|e vinovat|e vinovata|e fals|e playback)\b/;
@@ -37,15 +38,29 @@ function intensityFrom(folded, flags) {
   return Math.max(0, Math.min(1, n));
 }
 
-function classifyIntent(text, mentions) {
+function lastPublicSpeakerId(state, exceptId) {
+  if (!state) return null;
+  const list = (state.chat && state.chat.public) || [];
+  for (let i = list.length - 1; i >= 0; i--) {
+    const item = list[i];
+    if (!item || !item.fromId || item.fromId === exceptId) continue;
+    return item.fromId;
+  }
+  return null;
+}
+
+function classifyIntent(text, mentions, opts = {}) {
   const raw = String(text || '');
   const folded = fold(raw).replace(/[-']/g, ' ');
-  const mentionIds = uniqueIds(
+  let mentionIds = uniqueIds(
     (mentions || [])
       .map((m) => (m && typeof m === 'object' ? m.id : m))
       .filter(Boolean),
   );
-  const hasSwear = SWEAR_RE.test(folded);
+  const swore = detectSwear(folded) || SWEAR_RE.test(folded);
+  if (swore && !mentionIds.length && isSecondPerson(folded) && opts.lastSpeakerId) {
+    mentionIds = [opts.lastSpeakerId];
+  }
   const accuse = ACCUSE_RE.test(folded);
   const defend = DEFEND_RE.test(folded);
   const self = SELF_RE.test(folded);
@@ -58,8 +73,8 @@ function classifyIntent(text, mentions) {
   const goof = GOOF_RE.test(folded);
 
   let intent = 'neutral';
-  if (hasSwear && mentionIds.length) intent = 'swear_at';
-  else if (self && (defend || accuse || hasSwear)) intent = 'self_defense';
+  if (swore && mentionIds.length) intent = 'swear_at';
+  else if (self && (defend || accuse || swore)) intent = 'self_defense';
   else if (accuse && !defend) intent = vote ? 'vote_pressure' : 'accuse';
   else if (defend && !accuse) intent = 'defend';
   else if (accuse && defend) intent = folded.includes('votez') ? 'accuse' : 'defend';
@@ -70,17 +85,17 @@ function classifyIntent(text, mentions) {
   else if (grief) intent = 'grief';
   else if (goof) intent = 'goof';
   else if (question) intent = 'question';
-  else if (hasSwear) intent = 'swear';
+  else if (swore) intent = 'swear';
 
   return {
     intent,
     targets: mentionIds,
-    hasSwear,
-    intensity: intensityFrom(folded, { hasSwear }),
+    hasSwear: swore,
+    intensity: intensityFrom(folded, { hasSwear: swore }),
   };
 }
 
-function classifyMessage(msg, players) {
+function classifyMessage(msg, players, opts = {}) {
   if (!msg) return classifyIntent('');
   let mentions = [];
   if (msg.fromBot && Array.isArray(msg.mentions)) {
@@ -88,7 +103,9 @@ function classifyMessage(msg, players) {
   } else if (players) {
     mentions = resolveMentions(msg.text || '', players, { onlyAlive: false });
   }
-  const classified = classifyIntent(msg.text || '', mentions);
+  const lastSpeakerId = opts.lastSpeakerId
+    || lastPublicSpeakerId(opts.state, msg.fromId);
+  const classified = classifyIntent(msg.text || '', mentions, { lastSpeakerId });
   return {
     ...classified,
     fromId: msg.fromId || null,
@@ -106,6 +123,8 @@ module.exports = {
   classifyIntent,
   classifyMessage,
   polarityFromIntent,
+  hasSwear,
+  lastPublicSpeakerId,
   ACCUSE_RE,
   DEFEND_RE,
   SWEAR_RE,

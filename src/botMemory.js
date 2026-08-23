@@ -4,12 +4,26 @@ const { resolveMentions } = require('./nameResolver');
 const { getRole } = require('./roles');
 
 function emptyPlayerMemory() {
-  return { lastNight: null, knowledge: {}, beliefs: {}, reactsToday: 0, lastReactAt: 0, stance: null };
+  return {
+    lastNight: null,
+    knowledge: {},
+    beliefs: {},
+    reactsToday: 0,
+    lastReactAt: 0,
+    insultReactsToday: 0,
+    lastInsultReactAt: 0,
+    stance: null,
+    defenseSwings: 0,
+    postSwapSwings: 0,
+    leftTargets: [],
+  };
 }
 
 function ensurePlayerMemory(player) {
   if (!player.memory) player.memory = emptyPlayerMemory();
   if (!player.memory.knowledge) player.memory.knowledge = {};
+  if (player.memory.insultReactsToday == null) player.memory.insultReactsToday = 0;
+  if (player.memory.lastInsultReactAt == null) player.memory.lastInsultReactAt = 0;
   return player.memory;
 }
 
@@ -22,11 +36,15 @@ function ensureBotMemory(state) {
       defenses: {},
       claims: [],
       recentIntents: [],
+      recentSwears: [],
+      recentTemplates: [],
       wave: 0,
       topic: null,
     };
   }
   if (!state.botMemory.claims) state.botMemory.claims = [];
+  if (!state.botMemory.recentSwears) state.botMemory.recentSwears = [];
+  if (!state.botMemory.recentTemplates) state.botMemory.recentTemplates = [];
   if (!state.botMemory.mentions) state.botMemory.mentions = {};
   if (!state.botMemory.accusations) state.botMemory.accusations = {};
   if (!state.botMemory.defenses) state.botMemory.defenses = {};
@@ -51,6 +69,8 @@ function resetBotMemory(state) {
     defenses: {},
     claims: [],
     recentIntents: [],
+    recentSwears: [],
+    recentTemplates: [],
     wave: 0,
     topic: null,
   };
@@ -66,7 +86,7 @@ function noteChat(state, msg) {
   if (msg.channel && msg.channel !== 'public') return [];
   const mem = ensureBotMemory(state);
   const { classifyMessage, polarityFromIntent } = require('./chatIntent');
-  const classified = classifyMessage(msg, state.players);
+  const classified = classifyMessage(msg, state.players, { state });
   msg.classified = classified;
   mem.recentIntents.push({
     fromId: msg.fromId,

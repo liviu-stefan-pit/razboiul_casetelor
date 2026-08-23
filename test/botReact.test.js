@@ -8,9 +8,11 @@ const {
   canReact,
   runReactionsSync,
   markReacted,
+  produceReaction,
 } = require('../src/botReact');
 const { initBeliefs } = require('../src/botBelief');
 const { ensurePlayerMemory } = require('../src/botMemory');
+const { hasSwear } = require('../src/chatIntent');
 
 function rngFrom(seed) {
   let a = seed >>> 0;
@@ -52,6 +54,15 @@ const lurker = {
   aggression: 0.1,
   loyalty: 0.3,
   sloppiness: 0.2,
+  contrarian: 0.1,
+};
+const sheep = {
+  archetype: 'sheep',
+  talkativeness: 0.45,
+  delayBias: 0.45,
+  aggression: 0.2,
+  loyalty: 0.75,
+  sloppiness: 0.3,
   contrarian: 0.1,
 };
 
@@ -159,6 +170,66 @@ describe('botReact', () => {
     assert.equal(normal, false);
     const named = canReact({ dayNumber: 1 }, bot, 14_500, { botChat: { maxReactPerDay: 3, addressedCooldownMs: 4000 } }, { addressed: true });
     assert.equal(named, true);
+  });
+
+  it('lets an insulted sheep reply even when the score roll would fail', () => {
+    const human = P('h', 'Gina Basistă', { isBot: false });
+    const bot = P('b', 'Vali Playback', { persona: sheep });
+    const state = { phase: 'day', dayNumber: 1, players: [human, bot], chat: { public: [] } };
+    initBeliefs(bot, state);
+    const picked = collectReactions(state, {
+      channel: 'public',
+      fromId: 'h',
+      fromBot: false,
+      text: 'suka blyat Vali, pizdec',
+      mentions: ['b'],
+    }, () => 0.99, { botChat: { reactChance: 1, maxReactPerDay: 2 } });
+    assert.equal(picked.length, 1);
+    assert.equal(picked[0].trigger.kind, 'insulted');
+    assert.equal(picked[0].trigger.forceSwear, false);
+  });
+
+  it('hothead swear-back uses a pack swear', () => {
+    const human = P('h', 'Gina Basistă', { isBot: false });
+    const bot = P('b', 'Vali Playback', { persona: hothead });
+    const state = {
+      phase: 'day',
+      dayNumber: 1,
+      players: [human, bot],
+      chat: { public: [] },
+      botMemory: { mentions: {}, accusations: {}, defenses: {}, claims: [], recentIntents: [], daySeen: 1 },
+    };
+    initBeliefs(bot, state);
+    const reply = produceReaction(state, bot, {
+      kind: 'insulted',
+      score: 1,
+      speakerId: 'h',
+      forceSwear: true,
+    }, rngFrom(21), { botChat: { styleChance: 0 } });
+    assert.ok(reply);
+    assert.ok(hasSwear(reply.text), `expected swear in: ${reply.text}`);
+  });
+
+  it('insult budget is independent of maxReactPerDay', () => {
+    const human = P('h', 'Gina Basistă', { isBot: false });
+    const bot = P('b', 'Vali Playback', { persona: sheep });
+    ensurePlayerMemory(bot).reactsToday = 2;
+    const state = { phase: 'day', dayNumber: 1, players: [human, bot], chat: { public: [] } };
+    initBeliefs(bot, state);
+    const picked = collectReactions(state, {
+      channel: 'public',
+      fromId: 'h',
+      fromBot: false,
+      text: 'muie Vali',
+      mentions: ['b'],
+    }, () => 0.99, { botChat: { reactChance: 1, maxReactPerDay: 2 } });
+    assert.equal(picked.length, 1);
+    assert.equal(picked[0].trigger.kind, 'insulted');
+
+    const spent = canReact({ dayNumber: 1 }, bot, 50_000, { botChat: { maxReactPerDay: 2 } });
+    assert.equal(spent, false);
+    const insultOk = canReact({ dayNumber: 1 }, bot, 50_000, { botChat: { maxInsultReactsPerDay: 6 } }, { insulted: true });
+    assert.equal(insultOk, true);
   });
 
   it('assignPersona sticks an archetype', () => {

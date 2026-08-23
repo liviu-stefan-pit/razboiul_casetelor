@@ -6,11 +6,19 @@ function livingPlayers(state) {
   return (state.players || []).filter((p) => p.alive);
 }
 
+function voteWeight(player) {
+  const meta = getRole(player && player.role);
+  return meta && meta.voteWeight != null ? meta.voteWeight : 1;
+}
+
 function effectiveVoteWeight(player, cancelled) {
-  const meta = getRole(player.role);
-  let weight = meta && meta.voteWeight != null ? meta.voteWeight : 1;
+  let weight = voteWeight(player);
   if (cancelled.has(player.id)) weight = 0;
   return weight;
+}
+
+function votePower(players) {
+  return (players || []).reduce((n, p) => n + voteWeight(p), 0);
 }
 
 function lynchPossible(alive, cancelledVoteIds) {
@@ -30,30 +38,17 @@ function hasLethalNight(alive) {
   return hasMafiaKill && !onlyOtherIsSk;
 }
 
-function sideOf(player) {
-  if (!player) return null;
-  if (player.role === 'solist') return 'solist';
-  if (player.role === 'pirotehnist') return 'pirotehnist';
-  if (player.role === 'afon') return null;
-  if (player.faction === 'cartel') return 'cartel';
-  if (player.faction === 'brigada') return 'brigada';
-  return null;
+function stalemateWinners(prior) {
+  const winners = prior.slice();
+  if (!winners.includes('draw')) winners.push('draw');
+  return winners;
 }
 
-function stalemateWinners(alive, prior) {
-  const winners = prior.slice();
-  const others = alive.filter((p) => p.role !== 'afon');
-  if (others.length === 1) {
-    winners.push(sideOf(others[0]) || 'cartel');
-    return winners;
-  }
-  const sides = [...new Set(others.map(sideOf).filter(Boolean))];
-  if (sides.length === 1) {
-    winners.push(sides[0]);
-    return winners;
-  }
-  winners.push('cartel');
-  return winners;
+function cartelCanClose(alive, cartelAlive, rest) {
+  const cartelVotes = votePower(cartelAlive);
+  const restVotes = votePower(rest);
+  if (cartelVotes > restVotes) return true;
+  return cartelVotes >= restVotes && hasLethalNight(alive);
 }
 
 /**
@@ -87,13 +82,14 @@ function checkWin(state) {
   const noSk = solistAlive.length === 0;
   const noPyro = pyroAlive.length === 0;
 
+  const townAlive = alive.filter((p) => p.faction === 'brigada');
   if (cartelAlive.length === 0 && noSk && noPyro) {
-    winners.push('brigada');
+    winners.push(townAlive.length ? 'brigada' : 'draw');
     return { winners, over: true };
   }
 
-  const rest = alive.length - cartelAlive.length;
-  if (cartelAlive.length >= rest && noSk && noPyro) {
+  const rest = alive.filter((p) => p.faction !== 'cartel');
+  if (noSk && noPyro && cartelCanClose(alive, cartelAlive, rest)) {
     winners.push('cartel');
     return { winners, over: true };
   }
@@ -106,7 +102,7 @@ function checkWin(state) {
       return { winners, over: true };
     }
     if (!lynchPossible(alive, state.cancelledVoteIds) && !hasLethalNight(alive)) {
-      return { winners: stalemateWinners(alive, winners), over: true };
+      return { winners: stalemateWinners(winners), over: true };
     }
   }
 

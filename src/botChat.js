@@ -18,6 +18,9 @@ const { pushChat } = require('./gameState');
 const { getPersona } = require('./botPersona');
 const { getBelief } = require('./botBelief');
 const { applyStyle } = require('./botStyle');
+const { hasSwear } = require('./swearLexicon');
+
+const RECENT_RING = 16;
 
 const ROOT = path.join(__dirname, '..', 'config', 'bot_chat');
 const TOKEN_RE = /\{([a-z0-9_]+)\}/gi;
@@ -146,6 +149,41 @@ function pick(list, rng) {
   return list[Math.floor(rng() * list.length)];
 }
 
+function rememberRecent(mem, key, value) {
+  if (!mem || value == null || value === '') return;
+  if (!mem[key]) mem[key] = [];
+  mem[key].push(value);
+  while (mem[key].length > RECENT_RING) mem[key].shift();
+}
+
+function pickFresh(list, rng, recent, keyFn) {
+  if (!list || !list.length) return null;
+  const used = new Set(recent || []);
+  const idOf = keyFn || ((item) => item);
+  const fresh = used.size ? list.filter((item) => !used.has(idOf(item))) : list;
+  return pick(fresh.length ? fresh : list, rng);
+}
+
+function pickSwear(pack, rng, state, opts = {}) {
+  let all = Object.values(pack.swears || {}).flat().filter(Boolean);
+  if (!all.length) return '';
+  if (opts.hard) {
+    const hard = all.filter((s) => hasSwear(s));
+    if (hard.length) all = hard;
+  }
+  const mem = state ? ensureBotMemory(state) : null;
+  const chosen = pickFresh(all, rng, mem && mem.recentSwears);
+  if (mem && chosen) rememberRecent(mem, 'recentSwears', chosen);
+  return chosen || '';
+}
+
+function pickUnusedTemplate(list, rng, state) {
+  const mem = state ? ensureBotMemory(state) : null;
+  const chosen = pickFresh(list, rng, mem && mem.recentTemplates, (tpl) => tpl && tpl.t);
+  if (mem && chosen && chosen.t) rememberRecent(mem, 'recentTemplates', chosen.t);
+  return chosen;
+}
+
 function hasRealInfo(bot) {
   const last = bot.memory && bot.memory.lastNight;
   if (!last) return false;
@@ -203,12 +241,6 @@ function lastNightDeaths(state) {
   });
 }
 
-function pickSwear(pack, rng) {
-  const cats = Object.keys(pack.swears);
-  const cat = pick(cats, rng);
-  return pick(pack.swears[cat], rng) || '';
-}
-
 function pickClaimRole(state, rng) {
   const claimed = new Set((ensureBotMemory(state).claims || []).map((c) => c.role));
   const pool = CLAIMABLE.filter((id) => !claimed.has(id));
@@ -240,7 +272,7 @@ function displayName(player, rng, mentions) {
   return shortenName(player.name, rng);
 }
 
-function renderTemplate(tpl, ctx, rng, pack) {
+function renderTemplate(tpl, ctx, rng, pack, state) {
   const mentions = ctx.mentions || new Set();
   const text = tpl.t.replace(TOKEN_RE, (_, tok) => {
     switch (tok) {
@@ -258,7 +290,7 @@ function renderTemplate(tpl, ctx, rng, pack) {
       case 'lider': return ctx.lider ? displayName(ctx.lider, rng, mentions) : '';
       case 'vorbitor': return ctx.vorbitor ? displayName(ctx.vorbitor, rng, mentions) : '';
       case 'aliat': return ctx.aliat ? displayName(ctx.aliat, rng, mentions) : '';
-      case 'inj': return pickSwear(pack, rng);
+      case 'inj': return pickSwear(pack, rng, state, { hard: !!(ctx && ctx.forceSwear) });
       default: return '';
     }
   }).replace(/\s+/g, ' ').trim();
@@ -392,6 +424,7 @@ function buildContext(state, bot, rng, trigger, opts = {}) {
     aliat: aliat && aliat.id !== bot.id ? aliat : null,
     claimId,
     mentions: new Set(),
+    forceSwear: !!(trigger && trigger.forceSwear),
   };
 }
 
@@ -525,7 +558,11 @@ function collectReactionCandidates(pack, trigger, ctx) {
   const list = [];
   const kind = trigger && trigger.kind;
   if (kind === 'insulted') {
-    list.push(...(g.swear_back || []), ...(g.apara || []));
+    if (trigger.forceSwear) {
+      list.push(...(g.swear_back || []));
+    } else {
+      list.push(...(g.scold || []), ...(g.swear_back || []));
+    }
   } else if (kind === 'accused') {
     list.push(...(g.apara || []), ...(g.swear_back || []));
   } else if (kind === 'ally_accused' || kind === 'disagree') {
@@ -557,9 +594,15 @@ function maybeBotLine(state, bot, rng, config, wave, opts = {}) {
   const lieChance = cfg.lieChance != null ? cfg.lieChance : 0.28;
   const lying = hasRealInfo(bot) && rng() < lieChance;
   const ctx = buildContext(state, bot, rng, opts.trigger, opts);
+  const trigger = opts.trigger;
+  const insulted = trigger && trigger.kind === 'insulted';
   let candidates;
-  if (opts.trigger) {
-    candidates = collectReactionCandidates(pack, opts.trigger, ctx);
+  if (trigger) {
+    candidates = collectReactionCandidates(pack, trigger, ctx);
+    if (insulted && trigger.forceSwear) {
+      const withInj = candidates.filter((tpl) => tokensIn(tpl.t).includes('inj'));
+      if (withInj.length) candidates = withInj;
+    }
   } else if (opts.mode === 'defense' || wave === 'defense') {
     candidates = collectDefenseCandidates(pack, bot, ctx, state);
   } else {
@@ -568,12 +611,19 @@ function maybeBotLine(state, bot, rng, config, wave, opts = {}) {
   if (!candidates.length) {
     candidates = (pack.general.haos || []).filter((tpl) => canFill(tpl, ctx));
   }
-  if (getPersona(bot).sloppiness > 0.5 && pack.general.short) {
+  if (!insulted && getPersona(bot).sloppiness > 0.5 && pack.general.short) {
     candidates = candidates.concat(pack.general.short.filter((tpl) => canFill(tpl, ctx)));
   }
-  const tpl = pick(candidates, rng);
+  const tpl = insulted
+    ? pickUnusedTemplate(candidates, rng, state)
+    : pick(candidates, rng);
   if (!tpl) return null;
-  const rendered = renderTemplate(tpl, ctx, rng, pack);
+  const rendered = renderTemplate(tpl, ctx, rng, pack, state);
+  if (insulted && trigger.forceSwear && rendered.text && !hasSwear(rendered.text)
+    && !tokensIn(tpl.t).includes('inj')) {
+    const inj = pickSwear(pack, rng, state, { hard: true });
+    if (inj) rendered.text = `${inj} ${rendered.text}`.trim();
+  }
   if (!rendered.text || /\{[a-z0-9_]+\}/i.test(rendered.text)) return null;
   const protect = [];
   for (const id of rendered.mentions) {
@@ -658,6 +708,7 @@ module.exports = {
   buildContext,
   pickFocusPlayer,
   pickTalkBucket,
+  pickSwear,
   KNOWN_TOKENS,
   unknownTokensInPack,
   CLAIMABLE,

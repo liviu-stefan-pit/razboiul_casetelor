@@ -26,6 +26,8 @@
     "accusedBoost": 0.28,
     "reactChance": 0.85,
     "maxReactPerDay": 2,
+    "maxInsultReactsPerDay": 6,
+    "insultCooldownMs": 2000,
     "mentionChance": 0.45,
     "addressedCooldownMs": 4000,
     "styleChance": 0.35,
@@ -38,5 +40,13 @@
   "fastMode": {
     "nightDurationSec": 15,
     "dayDurationSec": 30
+  },
+  "announce": {
+    "accusedSec": 4,
+    "retargetSec": 4,
+    "judgmentSec": 5,
+    "morningSec": 5,
+    "nightfallSec": 3,
+    "extraDeathSec": 1.5
   }
 }
