@@ -8,6 +8,7 @@ const {
   enterDay,
   allLivingHumansVoted,
 } = require('../src/phaseMachine');
+const { ZERO_ANNOUNCE } = require('../src/announce');
 
 describe('day votes when humans are done', () => {
   it('allLivingHumansVoted is true only after every living human voted', () => {
@@ -32,6 +33,7 @@ describe('day votes when humans are done', () => {
       dayDurationSec: 120,
       defenseDurationSec: 30,
       botVoteWindowSec: 10,
+      announce: ZERO_ANNOUNCE,
     }, { rng: () => 0.02 });
     const err = runtime.submitVote('h', 'b1');
     assert.equal(err, null);

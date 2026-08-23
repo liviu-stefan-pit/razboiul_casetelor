@@ -122,6 +122,9 @@ function createGameState(config) {
     lastNightDeaths: [],
     lastNightBulletin: [],
     defenseTargetId: null,
+    defenseRetargets: 0,
+    defenseHistory: [],
+    announcement: null,
     cancelledVoteIds: [],
     visits: {},
     afonWon: false,
@@ -271,6 +274,9 @@ function resetLoopFields(state) {
   state.lastNightDeaths = [];
   state.lastNightBulletin = [];
   state.defenseTargetId = null;
+  state.defenseRetargets = 0;
+  state.defenseHistory = [];
+  state.announcement = null;
   state.cancelledVoteIds = [];
   state.visits = {};
   state.afonWon = false;

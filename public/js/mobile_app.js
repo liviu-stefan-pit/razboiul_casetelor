@@ -24,6 +24,7 @@ const PHASE_LABELS = {
   day: 'Zi',
   defense: 'Apărare',
   resolve: 'Bilanț',
+  announce: 'Anunț',
   gameover: 'Final',
 };
 
@@ -188,7 +189,10 @@ function renderMorning() {
   const body = $('morning-body');
   const priv = view.privateResults || [];
   const bulletin = view.lastNightBulletin || [];
-  const visible = view.phase === 'day' && (priv.length > 0 || bulletin.length > 0);
+  const morningAnnounce = view.phase === 'announce'
+    && view.announcement && view.announcement.kind === 'morning';
+  const visible = (view.phase === 'day' || morningAnnounce)
+    && (priv.length > 0 || bulletin.length > 0);
   show(panel, visible);
   if (!visible) return;
   body.innerHTML = '';
@@ -318,19 +322,8 @@ function renderDay() {
   }
 }
 
-function renderResolve() {
-  const panel = $('resolve-panel');
-  const isResolve = view.phase === 'resolve';
-  show(panel, isResolve);
-  if (!isResolve) return;
-  const body = $('resolve-body');
-  body.innerHTML = '';
-  const recent = (view.events || []).slice(-4);
-  for (const ev of recent) {
-    const p = document.createElement('p');
-    p.textContent = ev.text || '';
-    body.appendChild(p);
-  }
+function renderAnnounce() {
+  AnnounceOverlay.render($('announce-overlay'), view.announcement, view.phase);
 }
 
 const CHAT_PIN_SLACK = 48;
@@ -412,7 +405,7 @@ function canSeeChatMessage(msg) {
   if (!view || !view.you || !msg) return false;
   if (msg.channel === 'public') {
     return !view.you.alive || view.phase === 'day' || view.phase === 'defense'
-      || view.phase === 'resolve' || view.phase === 'gameover';
+      || view.phase === 'announce' || view.phase === 'resolve' || view.phase === 'gameover';
   }
   if (msg.channel === 'mafia') return view.you.alive && view.you.faction === 'cartel';
   if (msg.channel === 'dead') return !view.you.alive;
@@ -505,14 +498,16 @@ function render(next) {
     setStatus(accused && accused.id === view.you.id
       ? 'Te aperi. Vorbește — voturile încă se pot schimba.'
       : `Apărare: ${accused ? accused.name : 'cineva'} vorbește. Mai poți schimba votul.`);
+  } else if (view.phase === 'announce') {
+    setStatus((view.announcement && view.announcement.title) || 'Anunț…');
   } else {
     setStatus('Se rezolvă runda…');
   }
 
+  renderAnnounce();
   renderMorning();
   renderNight();
   renderDay();
-  renderResolve();
   renderChat();
 }
 
@@ -589,6 +584,9 @@ socket.on('phaseChange', (payload) => {
     view.phase = payload.phase;
     view.endsAt = payload.endsAt;
     view.dayNumber = payload.dayNumber;
+    if (payload.announcement !== undefined) view.announcement = payload.announcement;
+    renderHud();
+    renderAnnounce();
   }
   tickTimer();
 });

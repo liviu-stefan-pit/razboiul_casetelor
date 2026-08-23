@@ -10,15 +10,29 @@ function resetDefenseSwings(state) {
   for (const player of state.players || []) {
     const mem = ensurePlayerMemory(player);
     mem.defenseSwings = 0;
+    mem.postSwapSwings = 0;
+    mem.leftTargets = [];
   }
+}
+
+function satDownIds(state, accusedId) {
+  const out = new Set();
+  for (const id of state.defenseHistory || []) {
+    if (id && id !== accusedId) out.add(id);
+  }
+  return out;
 }
 
 function secondVoteChoice(state, bot, avoidId) {
   const counts = tallyVotes(state, state.votes || {});
+  const blocked = satDownIds(state, avoidId);
+  const mem = ensurePlayerMemory(bot);
+  const left = new Set(mem.leftTargets || []);
   let best = null;
   let max = 0;
   for (const [id, count] of Object.entries(counts)) {
     if (id === avoidId || id === bot.id) continue;
+    if (blocked.has(id) || left.has(id)) continue;
     const player = state.players.find((p) => p.id === id && p.alive);
     if (!player) continue;
     if (count > max) {
@@ -32,7 +46,12 @@ function secondVoteChoice(state, bot, avoidId) {
 function pickAlternativeTarget(state, bot, avoidId, rng) {
   const runnerUp = secondVoteChoice(state, bot, avoidId);
   if (runnerUp && rng() < 0.55) return runnerUp;
-  const others = (state.players || []).filter((p) => p.alive && p.id !== bot.id && p.id !== avoidId);
+  const blocked = satDownIds(state, avoidId);
+  const mem = ensurePlayerMemory(bot);
+  const left = new Set(mem.leftTargets || []);
+  const others = (state.players || []).filter((p) => (
+    p.alive && p.id !== bot.id && p.id !== avoidId && !blocked.has(p.id) && !left.has(p.id)
+  ));
   if (!others.length) return null;
   if (bot.faction === 'cartel') {
     const nonCartel = others.filter((p) => p.faction !== 'cartel');
@@ -54,7 +73,7 @@ function pickAlternativeTarget(state, bot, avoidId, rng) {
 }
 
 function readSpeech(state, msg) {
-  const classified = classifyMessage(msg, state.players);
+  const classified = classifyMessage(msg, state.players, { state });
   const accusedId = state.defenseTargetId;
   const speakerId = msg && msg.fromId;
   const intent = classified.intent;
@@ -106,15 +125,24 @@ function planDefenseVoteSwings(state, msg, rng, config) {
   if (!speech) return [];
   const accusedId = state.defenseTargetId;
   const speakerId = msg.fromId;
+  const swapped = (state.defenseRetargets || 0) >= 1;
+  if (swapped && speech.kind !== 'spare_accused') return [];
+
   const maxSwings = (config && config.botChat && config.botChat.maxDefenseSwings) || 2;
+  const blocked = satDownIds(state, accusedId);
   const swings = [];
 
   for (const bot of state.players || []) {
     if (!bot.isBot || !bot.alive || bot.id === speakerId) continue;
     const mem = ensurePlayerMemory(bot);
-    if ((mem.defenseSwings || 0) >= maxSwings) continue;
+    if (swapped) {
+      if ((mem.postSwapSwings || 0) >= 1) continue;
+    } else if ((mem.defenseSwings || 0) >= maxSwings) {
+      continue;
+    }
 
     const current = state.votes[bot.id];
+    const left = mem.leftTargets || [];
     let nextId = null;
     if (speech.kind === 'spare_accused') {
       if (current !== accusedId) continue;
@@ -126,15 +154,21 @@ function planDefenseVoteSwings(state, msg, rng, config) {
       if (!speech.huntId || bot.id === speech.huntId || current === speech.huntId) continue;
       nextId = speech.huntId;
     }
-    if (nextId === bot.id) continue;
+    if (!nextId || nextId === bot.id) continue;
+    if (left.includes(nextId)) continue;
+    if (blocked.has(nextId)) continue;
 
-    if (bot.faction === 'cartel' && nextId) {
+    if (bot.faction === 'cartel') {
       const target = state.players.find((p) => p.id === nextId);
       if (target && target.faction === 'cartel' && rng() > 0.12) continue;
     }
 
     if (rng() >= swingChance(speech.kind, bot, speech.intensity)) continue;
-    mem.defenseSwings = (mem.defenseSwings || 0) + 1;
+    if (current && current !== nextId) {
+      mem.leftTargets = left.concat(current);
+    }
+    if (swapped) mem.postSwapSwings = (mem.postSwapSwings || 0) + 1;
+    else mem.defenseSwings = (mem.defenseSwings || 0) + 1;
     swings.push({
       botId: bot.id,
       targetId: nextId,

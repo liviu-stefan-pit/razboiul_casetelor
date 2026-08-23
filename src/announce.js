@@ -1,0 +1,214 @@
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const { formatRoleLabel } = require('./roles');
+
+const PACK_PATH = path.join(__dirname, '..', 'config', 'announce_lines.json');
+const TOKEN_RE = /\{(name|prev|role|cause)\}/g;
+const KNOWN_TOKENS = new Set(['name', 'prev', 'role', 'cause']);
+
+const ZERO_ANNOUNCE = Object.freeze({
+  accusedSec: 0,
+  retargetSec: 0,
+  judgmentSec: 0,
+  morningSec: 0,
+  nightfallSec: 0,
+  extraDeathSec: 0,
+});
+
+const DEFAULT_SECS = Object.freeze({
+  accused: 4,
+  retarget: 4,
+  lynch: 5,
+  no_lynch: 5,
+  morning: 5,
+  nightfall: 3,
+});
+
+const CAUSE_LABELS = Object.freeze({
+  mafia: 'playback',
+  sk: 'solist rebutat',
+  ignite: 'scânteie',
+  lynch: 'huiduială',
+});
+
+const SIMPLE_KINDS = ['accused', 'retarget', 'lynch', 'no_lynch', 'nightfall'];
+const MORNING_CAUSES = ['mafia', 'sk', 'ignite', 'none'];
+
+let cached = null;
+
+function tokensIn(text) {
+  return [...String(text || '').matchAll(TOKEN_RE)].map((m) => m[1]);
+}
+
+function requireBucket(bucket, where) {
+  if (!bucket || !Array.isArray(bucket.titles) || bucket.titles.length === 0) {
+    throw new Error(`announce_lines: empty titles in ${where}`);
+  }
+  if (!Array.isArray(bucket.lines) || bucket.lines.length === 0) {
+    throw new Error(`announce_lines: empty lines in ${where}`);
+  }
+  const unknown = [];
+  for (const text of bucket.titles.concat(bucket.lines)) {
+    for (const tok of tokensIn(text)) {
+      if (!KNOWN_TOKENS.has(tok)) unknown.push(`${where}: {${tok}}`);
+    }
+  }
+  if (unknown.length) {
+    throw new Error(`announce_lines: unknown tokens: ${unknown.join(', ')}`);
+  }
+  return bucket;
+}
+
+function validatePack(pack) {
+  if (!pack || typeof pack !== 'object') {
+    throw new Error('announce_lines: pack missing');
+  }
+  for (const kind of SIMPLE_KINDS) {
+    requireBucket(pack[kind], kind);
+  }
+  if (!pack.morning || typeof pack.morning !== 'object') {
+    throw new Error('announce_lines: morning missing');
+  }
+  for (const cause of MORNING_CAUSES) {
+    requireBucket(pack.morning[cause], `morning.${cause}`);
+  }
+  return pack;
+}
+
+function loadPack() {
+  if (cached) return cached;
+  const raw = JSON.parse(fs.readFileSync(PACK_PATH, 'utf8'));
+  cached = validatePack(raw);
+  return cached;
+}
+
+function pick(list, rng) {
+  if (!list || !list.length) return '';
+  const fn = typeof rng === 'function' ? rng : Math.random;
+  return list[Math.floor(fn() * list.length) % list.length];
+}
+
+function fillTokens(text, tokens) {
+  return String(text || '').replace(TOKEN_RE, (_, key) => {
+    const value = tokens[key];
+    return value == null ? '' : String(value);
+  });
+}
+
+function causeLabel(cause) {
+  return CAUSE_LABELS[cause] || cause || '';
+}
+
+function pickFrom(bucket, rng) {
+  return {
+    title: pick(bucket.titles, rng),
+    line: pick(bucket.lines, rng),
+  };
+}
+
+function subjectTokens(subject) {
+  const roleName = subject.roleName || (subject.role ? formatRoleLabel(subject.role) : '');
+  return {
+    name: subject.name || '',
+    prev: '',
+    role: roleName,
+    cause: causeLabel(subject.cause),
+  };
+}
+
+function publicSubjects(kind, subjects) {
+  const reveal = kind === 'lynch' || kind === 'morning';
+  return (subjects || []).map((s) => {
+    const out = {
+      id: s.id || null,
+      name: s.name || '',
+      cause: s.cause || null,
+    };
+    if (reveal && s.role) {
+      out.role = s.role;
+      out.roleName = s.roleName || formatRoleLabel(s.role);
+    }
+    return out;
+  });
+}
+
+/**
+ * Build a synced announcement payload. Roles only appear on lynch / morning.
+ * @param {string} kind
+ * @param {{ name?: string, prev?: string, role?: string, cause?: string, subjects?: object[] }} ctx
+ * @param {function} [rng]
+ */
+function buildAnnouncement(kind, ctx = {}, rng = Math.random) {
+  const pack = loadPack();
+  const subjects = ctx.subjects || [];
+  const first = subjects[0] || {};
+  const tokens = {
+    name: ctx.name || first.name || '',
+    prev: ctx.prev || '',
+    role: ctx.role || first.roleName || (first.role ? formatRoleLabel(first.role) : ''),
+    cause: causeLabel(ctx.cause || first.cause),
+  };
+
+  let title = '';
+  let line = '';
+
+  if (kind === 'morning') {
+    if (subjects.length === 0) {
+      const picked = pickFrom(pack.morning.none, rng);
+      title = fillTokens(picked.title, tokens);
+      line = fillTokens(picked.line, tokens);
+    } else {
+      const firstBucket = pack.morning[first.cause] || pack.morning.mafia;
+      title = fillTokens(pickFrom(firstBucket, rng).title, subjectTokens(first));
+      line = subjects.map((subject) => {
+        const bucket = pack.morning[subject.cause] || pack.morning.mafia;
+        return fillTokens(pickFrom(bucket, rng).line, subjectTokens(subject));
+      }).join(' ');
+    }
+  } else {
+    const bucket = pack[kind];
+    if (!bucket) throw new Error(`announce: unknown kind ${kind}`);
+    const picked = pickFrom(bucket, rng);
+    title = fillTokens(picked.title, tokens);
+    line = fillTokens(picked.line, tokens);
+  }
+
+  return {
+    kind,
+    title,
+    line,
+    prevName: ctx.prev || null,
+    subjects: publicSubjects(kind, subjects),
+  };
+}
+
+function announceDurationMs(kind, config, extraDeaths = 0) {
+  const block = (config && config.announce) || {};
+  const key = kind === 'lynch' || kind === 'no_lynch' ? 'judgmentSec' : `${kind}Sec`;
+  let sec = block[key];
+  if (sec == null) sec = DEFAULT_SECS[kind] != null ? DEFAULT_SECS[kind] : 4;
+  const n = Number(sec);
+  let ms = (Number.isFinite(n) ? Math.max(0, n) : 0) * 1000;
+  if (kind === 'morning' && extraDeaths > 0) {
+    const extra = block.extraDeathSec != null ? Number(block.extraDeathSec) : 1.5;
+    ms += (Number.isFinite(extra) ? Math.max(0, extra) : 0) * extraDeaths * 1000;
+  }
+  return ms;
+}
+
+function extraMorningDeaths(subjects) {
+  return Math.max(0, (subjects || []).length - 1);
+}
+
+module.exports = {
+  ZERO_ANNOUNCE,
+  loadPack,
+  validatePack,
+  buildAnnouncement,
+  announceDurationMs,
+  extraMorningDeaths,
+  fillTokens,
+  causeLabel,
+};

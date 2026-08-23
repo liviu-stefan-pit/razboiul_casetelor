@@ -74,7 +74,7 @@ Concert mic — 10 jucători
 
 ### Facțiunea 2 — Cartel (5)
 
-*Obiectiv: `mafia_vii >= restul_viilor` și niciun SK/Pirotehnist viu. Membrii își cunosc identitățile de la start.*
+*Obiectiv: greutatea de vot a Cartelului > restul, sau ≥ restul dacă mai există kill de noapte; și niciun SK/Pirotehnist viu. Membrii își cunosc identitățile de la start.*
 
 | # | id | Nume | Tip acțiune nocturnă |
 |---|-----|------|----------------------|
@@ -195,8 +195,13 @@ La join, serverul alocă un nume liber din `config/names.json` (fără duplicate
 ```
 LOBBY (QR, join, START → umple boți → atribuie roluri)
   → NIGHT (60s default)
+  → ANNOUNCE morning
   → DAY (120s: chat + vot simultan)
-  → RESOLVE (vot → eliminare → win check)
+  → ANNOUNCE accused (dacă există lider unic)
+  → DEFENSE (25s)
+  → [dacă liderul s-a schimbat, o singură dată] ANNOUNCE retarget → DEFENSE (25s)
+  → ANNOUNCE lynch / no_lynch
+  → ANNOUNCE nightfall
   → NIGHT | GAMEOVER
 ```
 
@@ -204,9 +209,14 @@ LOBBY (QR, join, START → umple boți → atribuie roluri)
 |------|----------------|------|
 | `lobby` | — | START de pe TV |
 | `night` | 60s | Acțiuni pe telefon; boții acționează |
+| `announce` | 3–5s (config `announce`) | Pauză cu card de text (acuzat / retarget / bilanț / noapte / dimineață). Fără chat public, fără vot, fără acțiuni de noapte. |
 | `day` | 120s | Chat public + vot; boții votează în ultimele 10s |
-| `resolve` | scurt | Serverul aplică rezultatul; apoi win check |
+| `defense` | 25s | Acuzatul vorbește; votul rămâne schimbabil |
 | `gameover` | — | Ecran final; Rematch (Faza 6) |
+
+**Apărare, o singură mutare:** la finalul primei apărări, dacă `peekLynchTarget` e alt jucător viu, acuzatul coboară și noul lider primește un stand complet (25s) + card `retarget`. O a doua schimbare de lider **nu** deschide un al treilea stand: se merge la bilanț, apoi noapte. Boții după retarget pot doar să părăsească noul acuzat (spare-only, un swing), nu să se întoarcă sau să îngrămădească.
+
+`resolve` nu mai e fază live; linger-ul e `announce`.
 
 Timerele sunt **autoritative pe server**. Clienții primesc `endsAt` (timestamp ms) și doar afișează. Avans automat la expirare **și** avans imediat când toți jucătorii vii eligibili și-au trimis acțiunea/votul.
 
@@ -270,8 +280,8 @@ Verificate după fiecare rezolvare de noapte și după fiecare eliminare de zi.
 
 | Câștigător | Condiție |
 |------------|----------|
-| **brigada** | 0 cartel vii, 0 `solist` vii, 0 `pirotehnist` vii |
-| **cartel** | `mafia_vii >= (total_vii - mafia_vii)` ȘI 0 `solist` / 0 `pirotehnist` vii |
+| **brigada** | 0 cartel / 0 `solist` / 0 `pirotehnist` vii ȘI cel puțin un membru Brigadă viu |
+| **cartel** | 0 `solist` / 0 `pirotehnist` vii ȘI (vot Cartel > vot rest SAU vot Cartel ≥ vot rest cu kill de noapte rămas). Cenzorul = 2. Paritate fără kill ≠ victorie. |
 | **solist** | e singurul jucător viu |
 | **pirotehnist** | e singurul jucător viu |
 | **afon** | a fost votat afară (câștig individual; nu blochează victoria Brigăzii) |
@@ -373,9 +383,11 @@ razboiul_casetelor/
 │   ├── names.json
 │   ├── roles.json
 │   ├── bot_lines.json
+│   ├── announce_lines.json
 │   └── game_config.json
 ├── src/
 │   ├── gameState.js
+│   ├── announce.js
 │   ├── phaseMachine.js
 │   ├── roles.js
 │   ├── roleAssignment.js
@@ -397,6 +409,7 @@ razboiul_casetelor/
     ├── css/
     │   └── style.css
     └── js/
+        ├── announceOverlay.js
         ├── tv_app.js
         └── mobile_app.js
 ```
@@ -415,6 +428,7 @@ razboiul_casetelor/
 | `winConditions.js` | `checkWin(state)` |
 | `bots.js` | Decizii boți |
 | `events.js` | Texte narative RO pentru jurnal |
+| `announce.js` | Carduri de anunț (picker + durate); pachet `config/announce_lines.json` |
 | `socketHandlers.js` | Bind evenimente + validare + view builders |
 
 ---
@@ -425,6 +439,7 @@ razboiul_casetelor/
 - Lobby: QR + IP + listă jucători X/N (N = `playerCount` al modului) + Festival (20) / Concert mic (10) + START
 - In-game: banner fază + cronometru; N „casete” cu nume; morți alb-negru + X + rol dezvăluit; ticker chat + jurnal
 - Noapte: ecran „se stinge curentul”; Zi: bilanț dimineață apoi dezbatere
+- Anunțuri: card simplu (kicker + nume + linie) pe TV și telefon în faza `announce` — animațiile vin la Faza 5
 - Game over: tematic per facțiune
 
 ### Mobile
@@ -436,7 +451,14 @@ razboiul_casetelor/
 - Reconnect: resync complet din `stateUpdate`
 
 ### Estetică (Faza 5)
-Neon chihlimbar / roșu sângeriu / magenta pe fundal închis; font pixel/mono; scanline subtil; 1080p TV fără scroll; touch targets ≥ 48px; `navigator.vibrate` la schimbare fază; viewport fără zoom accidental.
+Două teme (`dark` default pe TV, `normal` luminos), persistate în `localStorage`, toggle pe lobby TV și HUD mobil. Variabile CSS pentru paletă (fundal, cerneală, accent, danger, dead, cartel, brigada). Fără biblioteci extra.
+
+- **Dark:** neon chihlimbar / roșu sângeriu / magenta pe aproape-negru; font display pixel/mono cu fallback local; scanline / bandă subtilă
+- **Normal:** hârtie/crem, cerneală, contrast bun într-o cameră luminată; același layout, fără scanline
+- **Type:** față display pentru fază / timer / nume de anunț; față de corp pentru chat/jurnal; cifre tabulare pe timer
+- **Animații pe toată suprafața:** carduri announce (slam nume, reveal întârziat, retarget, morți de dimineață eșalonate, blackout nightfall); pulse timer; noapte se stinge / zi se aprinde; casete jucători (Festival 20 / Concert mic 10), morți greyscale + X roșu + rol; chat/jurnal enter; ticker jos pe TV; ecran de victorie per facțiune
+- 1080p TV lizibil de la ~3 m, un ecran, fără scroll; mobil: ținte ≥ 48px, `navigator.vibrate` la schimbare fază, viewport fără zoom accidental
+- Toggle-ul de temă nu schimbă payload-ul `announcement` — același obiect, alt CSS
 
 ---
 

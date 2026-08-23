@@ -35,6 +35,15 @@
     <p id="status"></p>
   </section>
 
+  <div id="announce-overlay" hidden>
+    <div class="announce-card card">
+      <p class="announce-kicker" data-announce="kicker"></p>
+      <div class="announce-names" data-announce="names"></div>
+      <p class="announce-line" data-announce="line"></p>
+      <p class="announce-reveal" data-announce="reveal"></p>
+    </div>
+  </div>
+
   <section id="ingame" hidden>
     <div class="tv-grid">
       <div>
@@ -72,6 +81,7 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="/js/chatFormat.js"></script>
+  <script src="/js/announceOverlay.js"></script>
   <script src="/js/tv_app.js"></script>
 </body>
 </html>

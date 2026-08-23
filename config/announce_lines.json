@@ -1,0 +1,202 @@
+{
+  "accused": {
+    "titles": [
+      "La bară",
+      "Huiduiala a ales",
+      "Pe scenă, acuzatul",
+      "Microfonul acuzării",
+      "Sala fluieră",
+      "Un scaun la lumină",
+      "Cenzura cere explicații",
+      "Ieși în față"
+    ],
+    "lines": [
+      "{name} urcă la microfon. Are câteva secunde să se apere.",
+      "Sala fluieră. {name} rămâne în lumina reflectoarelor.",
+      "Huiduiala s-a oprit pe {name}. Vorbărie, apoi verdict.",
+      "{name} e chemat la rampă. Nimeni nu-i ține locul.",
+      "Casa de Cultură a ales: {name} se apără acum.",
+      "Fluierături pentru {name}. Microfonul e al lui, deocamdată.",
+      "{name} stă în fața sălii. Votul încă se poate schimba.",
+      "Reflectoarele pe {name}. Să audă toată sala apărarea."
+    ]
+  },
+  "retarget": {
+    "titles": [
+      "Schimb de bară",
+      "Altul la microfon",
+      "Huiduiala s-a mutat",
+      "Coboară, urcă",
+      "Sala s-a răzgândit",
+      "Alt vinovat la rampă",
+      "Microfonul trece",
+      "Noua țintă"
+    ],
+    "lines": [
+      "{prev} coboară de la microfon. {name} urcă la bară.",
+      "Sala s-a răzgândit: {prev} iese, {name} rămâne în lumină.",
+      "Huiduiala s-a mutat de la {prev} la {name}.",
+      "{prev} își ia scaunul. La microfon urcă {name}.",
+      "Cenzura mută acuzarea: jos {prev}, sus {name}.",
+      "{name} ia locul lui {prev}. O singură schimbare, apoi gata.",
+      "Fluierăturile l-au părăsit pe {prev}. Acum e rândul lui {name}.",
+      "{prev} a scăpat de bară. {name} nu."
+    ]
+  },
+  "lynch": {
+    "titles": [
+      "Huiduit de pe scenă",
+      "Cenzura a decis",
+      "Afara din festival",
+      "Microfon tăiat",
+      "Jos de pe rampă",
+      "Verdictul sălii",
+      "Ieșirea de onoare",
+      "S-a numărat huiduiala"
+    ],
+    "lines": [
+      "{name} e dat afară din festival. Rol dezvăluit: {role}.",
+      "Sala l-a huiduit pe {name} până a coborât. Era {role}.",
+      "Cenzura a tăiat microfonul lui {name}. Rol: {role}.",
+      "{name} părăsește scena la lumina zilei. {role}.",
+      "Huiduiala s-a încheiat: {name} ({role}) iese din concert.",
+      "Jos de pe rampă, {name}. Sub costum era {role}.",
+      "{name} nu mai cântă aici. Rol dezvăluit: {role}.",
+      "Aplauze amare pentru {name}. Era {role}."
+    ]
+  },
+  "no_lynch": {
+    "titles": [
+      "Egalitate",
+      "Cenzura amână",
+      "Nimeni afară",
+      "Huiduială fără verdict",
+      "Sala s-a împărțit",
+      "Decizie amânată",
+      "Scena rămâne plină",
+      "Fără sacrificiu"
+    ],
+    "lines": [
+      "Egalitate la huiduială. Nimeni nu e dat afară; cenzura amână decizia.",
+      "Sala s-a împărțit. Nimeni nu coboară de pe scenă azi.",
+      "Huiduiala s-a blocat. Festivalul continuă cu toți în picioare.",
+      "Nu s-a strâns majoritate. Microfoanele rămân aprinse.",
+      "Cenzura nu semnează eliminarea. Se trece noaptea.",
+      "Voturi egale, nimeni huiduit. Casa de Cultură tace.",
+      "Fără verdict. Artiștii se întorc în cabină.",
+      "Huiduiala n-a ales pe nimeni. Se stinge lumina zilei."
+    ]
+  },
+  "morning": {
+    "mafia": {
+      "titles": [
+        "Victimă de noapte",
+        "Playback la cabine",
+        "Lângă difuzoare",
+        "S-a găsit o casetă",
+        "Cartelul a lucrat",
+        "Dimineață cu gol",
+        "Fără suflare",
+        "Noapte de playback"
+      ],
+      "lines": [
+        "{name} a fost găsit fără suflare lângă difuzoare. Rol: {role}.",
+        "O casetă de playback în cabină. {name} era {role}.",
+        "Cartelul a tăiat banda. {name} ({role}) nu mai urcă.",
+        "{name} n-a mai ajuns la rampa de dimineață. Era {role}.",
+        "Lângă boxe, {name}. Rol dezvăluit: {role}.",
+        "Noaptea l-a luat pe {name}. Sub nume de scenă: {role}.",
+        "{name} a rămas în cabină. Playback, apoi tăcere. {role}.",
+        "S-a stins {name}. Sala află: era {role}."
+      ]
+    },
+    "sk": {
+      "titles": [
+        "Soloul s-a tăiat",
+        "Fără bandă",
+        "Debusolatul a lovit",
+        "Casetofonul s-a oprit",
+        "Victimă la Melody",
+        "Bandă ruptă",
+        "Un solo neterminat",
+        "Noapte de solist"
+      ],
+      "lines": [
+        "{name} a rămas fără bandă la casetofon. Rol: {role}.",
+        "Soloul s-a tăiat pe {name}. Era {role}.",
+        "Cineva de la Melody a încheiat recitalul lui {name} ({role}).",
+        "{name} n-a mai prins refrenul. Rol dezvăluit: {role}.",
+        "Casetofonul s-a oprit lângă {name}. Era {role}.",
+        "Un solo neterminat: {name}, {role}.",
+        "{name} a căzut între piese. Rol: {role}.",
+        "Banda s-a rupt pe numele {name}. {role}."
+      ]
+    },
+    "ignite": {
+      "titles": [
+        "Scânteia",
+        "Carbid pe boxe",
+        "Foc la scenă",
+        "Pirotehnie de noapte",
+        "A sărit carbidul",
+        "Recital în flăcări",
+        "Boxe arse",
+        "Scânteia a încheiat"
+      ],
+      "lines": [
+        "La {name} a sărit carbidul pe boxe. Era {role}.",
+        "Scânteia l-a luat pe {name}. Rol: {role}.",
+        "Foc la cabină: {name} ({role}) nu mai cântă.",
+        "{name} a ars odată cu banda. Rol dezvăluit: {role}.",
+        "Pirotehnie de noapte. {name} era {role}.",
+        "Boxele lui {name} au luat foc. {role}.",
+        "Scânteia a încheiat recitalul lui {name} ({role}).",
+        "{name} a ieșit în fum. Rol: {role}."
+      ]
+    },
+    "none": {
+      "titles": [
+        "Noapte fără victime",
+        "Toți în picioare",
+        "Casa scoate fum",
+        "Nimeni jos",
+        "Dimineață curată",
+        "Cabinele sunt pline",
+        "S-a trecut noaptea",
+        "Fără gol în program"
+      ],
+      "lines": [
+        "Noaptea a trecut fără victime. Toți artiștii sunt în picioare.",
+        "Casa de Cultură scoate fum, dar nimeni n-a căzut.",
+        "Nicio cabină goală. Festivalul continuă cu toți.",
+        "S-a stins curentul, s-a aprins iar. Nimeni n-a lipsit.",
+        "Dimineață curată: niciun nume tăiat din program.",
+        "Cabinele sunt pline. Huiduiala poate începe.",
+        "Noapte lungă, zero victime. Sala se umple din nou.",
+        "Nimeni jos. Reflectoarele găsesc aceleași fețe."
+      ]
+    }
+  },
+  "nightfall": {
+    "titles": [
+      "Se stinge curentul",
+      "Noapte la Casa de Cultură",
+      "Fâșâit de bandă",
+      "Lumina cade",
+      "Cabinele se închid",
+      "S-a tăiat curentul",
+      "Întuneric de festival",
+      "Banda se-nvârte"
+    ],
+    "lines": [
+      "S-a tăiat curentul la Casa de Cultură. Se aude doar fâșâitul benzii.",
+      "Lumina cade. Artiștii se duc în cabină.",
+      "Noapte. Cineva umblă pe lângă difuzoare.",
+      "Se stinge curentul. Festivalul își ține respirația.",
+      "Cabinele se închid. Afară e doar banda.",
+      "Întuneric de festival. Nimeni nu vede cine umblă.",
+      "Reflectoarele mor. Rămâne fâșâitul.",
+      "S-a tăiat lumina. Noaptea își face treaba."
+    ]
+  }
+}

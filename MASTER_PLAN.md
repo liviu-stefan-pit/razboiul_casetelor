@@ -18,7 +18,7 @@ Implementare pe **fazele 1–7** (plus inserțiile 4.5, 4.6, 4.7 și 4.8). Fieca
 |------|---------|
 | **Fază următoare** | Faza 5 |
 | **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3, Faza 4, Faza 4.5, Faza 4.6, Faza 4.7, Faza 4.8 |
-| **Ce merge deja** | Lobby + roles + game loop + bots + socket protocol + **full phone UI** + working TV + **template chat** + **game modes Festival (20) / Concert mic (10)**. 500-game simulator (both modes). `npm test` passes. |
+| **Ce merge deja** | Lobby + roles + game loop + bots + socket protocol + **full phone UI** + working TV + **template chat** + **game modes Festival (20) / Concert mic (10)** + **announce cards** (accused / retarget / lynch / nightfall / morning) + **one defense stand swap**. 500-game simulator (both modes). `npm test` passes. |
 | **Cum se pornește** | `npm install && node server.js` — TV: `http://localhost:3000/tv.html`; telefon: QR sau `http://<IP>:3000/mobile.html`; teste: `npm test` |
 | **Proiect complet** | Nu |
 
@@ -203,6 +203,11 @@ Untuned first run was **cartel 90.4%** (3 night kills vs 6 town, no SK/pyro, fes
 
 Deviation from the plan:
 - Extra concert_mic bot knobs in `src/bots.js` / `shareConcertMicTownIntel` — needed to get Cartel under ~55% without touching night order, vote math, win formulas, or chat packs.
+
+### Announcements (2026-08-23)
+- Live linger is a payload-driven `announce` phase (accused, retarget, lynch / no_lynch, nightfall, morning). `resolve` is no longer on the live path. Copy in `config/announce_lines.json`, picker in `src/announce.js`. Durations in `game_config.announce`.
+- One defense stand swap, decided when the first defense timer ends. A second leader change goes to judgment then night. After the swap, bots are spare-only (one `postSwapSwings`), no A→B→A, no piling onto `defenseHistory`.
+- Plain card overlay on TV and mobile. No new palette, fonts, or keyframes — those belong to Phase 5.
 
 ---
 
@@ -493,34 +498,45 @@ At the end: update MASTER_PLAN.md — Phase 4.8 DONE, English journal with the 1
 
 ---
 
-## Phase 5 — Retro '80 TV look + mobile polish
+## Phase 5 — Full look: animations, type, colors, dark + normal theme
 
 **Status:** PENDING
 
-**Goal:** CSS/UI only. Do not change game rules.
+**Goal:** CSS/UI only. Do not change game rules, announce timings, or the defense retarget rule. Skin the existing `announcement` payload and the rest of the surface.
 
 **Acceptance criteria:**
+- [ ] Dark and normal themes, persisted in `localStorage`, toggle on TV lobby and mobile HUD
 - [ ] TV readable at 1080p from a distance, one screen, no scroll
 - [ ] Phone usable one-handed (targets ≥ 48px)
+- [ ] Existing announce cards get ToS-style motion without changing server linger
 - [ ] Game still works (`npm test` + a smoke play)
 
 ### Copy-paste prompt (Phase 5)
 
 ```text
-Read SPEC.md and MASTER_PLAN.md. Implement ONLY Phase 5 (retro '80 TV look + mobile polish). Do not change game logic.
+Read SPEC.md and MASTER_PLAN.md. Implement ONLY Phase 5 (full look: animations, type, colors, dark + normal theme). Do not change game logic, announce durations, or defense retarget rules. The announce payload (kind, title, line, subjects) stays as-is — theme it with CSS.
 
 Implementation language: English for code, comments, tests, commit message, and the journal. Player-facing UI copy stays Romanian.
 
-- public/css/style.css: neon palette (amber, blood red, magenta on dark), pixel/mono font with a local fallback, light scanline/tape textures, no heavy dependencies.
-- TV Main Stage from the design doc: top banner with phase + huge timer, view.playerCount artists as audio cassettes with stage names (Festival 20 / Concert mic 10), dead players greyscale with a red X and revealed role, bottom ticker mixing public chat and the event journal.
-- Transitions: Night blacks out (power cut at the Casa de Cultură); Day comes back with a large morning recap for a few seconds before debate.
-- Thematic victory screen, different per winning faction.
-- 1080p TV: readable from ~3 meters, one screen, no scroll.
-- Mobile polish: tap targets ≥ 48px, good contrast in a dark room, navigator.vibrate() on phase change, viewport that blocks accidental zoom.
+Themes (localStorage, toggle on TV lobby + mobile HUD):
+- dark (default on TV / party room): neon amber, blood red, magenta on near-black; pixel/mono display font with a local fallback; light scanline / tape texture
+- normal (light): readable paper/cream ground, ink text, stronger contrast for a lit room; same layout, no scanlines
+- CSS variables for both palettes (background, ink, accent, danger, dead, cartel, brigada). No extra libraries.
 
-Acceptance: TV looks right on 1080p and is readable from a distance; phone is comfortable one-handed; the game works as before.
+Type: display face for phase / timer / announce names; body face for chat/journal; tabular nums on the timer. Dark uses the retro display face; normal uses a calmer serif/sans pair.
 
-At the end: update MASTER_PLAN.md (Phase 5 DONE, journal, current state → phase 6). Commit: "Phase 5: retro 80s look".
+Animate the whole surface, not only announces:
+- Announce overlays: ToS-style name slam, delayed role reveal, retarget (old name dims, new slams), morning deaths staggered, nightfall power-cut blackout
+- Phase chrome: timer pulse, night dim, day restore
+- Players: cassette tiles (Festival 20 / Concert mic 10), dead greyscale + red X + revealed role
+- Chat/journal: line enter; bottom ticker on TV
+- Victory: distinct screen per winning faction
+- Mobile: tap targets ≥ 48px, navigator.vibrate() on phase change, viewport that blocks accidental zoom
+- 1080p TV: readable from ~3 meters, one screen, no scroll
+
+Acceptance: both themes look right; TV is readable from a distance; phone is comfortable one-handed; announce cards still show the same text; the game works as before.
+
+At the end: update MASTER_PLAN.md (Phase 5 DONE, journal, current state → phase 6). Commit: "Phase 5: retro 80s look + dark/normal theme".
 ```
 
 ---

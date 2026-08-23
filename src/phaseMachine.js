@@ -19,11 +19,14 @@ const { ingestNightKnowledge, noteChat } = require('./botMemory');
 const { applyLynchBelief, decayHeats } = require('./botBelief');
 const { resetDayReacts, collectReactions, produceReaction } = require('./botReact');
 const { resetDefenseSwings, planDefenseVoteSwings, applyVoteSwing } = require('./defenseVotes');
-const { getRole } = require('./roles');
+const { getRole, formatRoleLabel } = require('./roles');
 const { formatWin, formatNightFall } = require('./events');
 const { randomFn, shuffle } = require('./roleAssignment');
-
-const RESOLVE_MS = 2500;
+const {
+  buildAnnouncement,
+  announceDurationMs,
+  extraMorningDeaths,
+} = require('./announce');
 
 function recordDeaths(bucket, deaths) {
   if (!bucket || !deaths) return;
@@ -46,6 +49,7 @@ function enterNight(state) {
   state.nightActions = {};
   state.endsAt = null;
   state.privateInbox = {};
+  state.announcement = null;
 }
 
 function enterDay(state) {
@@ -53,7 +57,11 @@ function enterDay(state) {
   state.votes = {};
   state.endsAt = null;
   state.defenseTargetId = null;
+  state.defenseRetargets = 0;
+  state.defenseHistory = [];
+  state.announcement = null;
   resetDayReacts(state);
+  resetDefenseSwings(state);
 }
 
 function enterGameOver(state, winners) {
@@ -252,8 +260,56 @@ function createPhaseRuntime(state, config, hooks = {}) {
         phase: state.phase,
         endsAt: state.endsAt,
         dayNumber: state.dayNumber,
+        announcement: state.announcement || null,
       });
     }
+  }
+
+  function enterAnnounceLive(announcement, onDone) {
+    const extra = announcement && announcement.kind === 'morning'
+      ? extraMorningDeaths(announcement.subjects)
+      : 0;
+    const ms = announcement
+      ? announceDurationMs(announcement.kind, config, extra)
+      : 0;
+    state.announcement = announcement || null;
+    if (!ms) {
+      onDone();
+      return;
+    }
+    state.phase = 'announce';
+    state.endsAt = Date.now() + ms;
+    emitPhase();
+    broadcast();
+    timers.phase = setTimeout(() => {
+      if (state.phase !== 'announce') return;
+      onDone();
+    }, ms);
+  }
+
+  function accusedSubject(player) {
+    return player ? { id: player.id, name: player.name } : null;
+  }
+
+  function lynchSubject(eliminated) {
+    if (!eliminated) return null;
+    return {
+      id: eliminated.playerId,
+      name: eliminated.name,
+      role: eliminated.role,
+      roleName: formatRoleLabel(eliminated.role),
+      cause: 'lynch',
+    };
+  }
+
+  function morningSubjects(deaths) {
+    return (deaths || []).map((d) => ({
+      id: d.playerId,
+      name: d.name,
+      role: d.role,
+      roleName: formatRoleLabel(d.role),
+      cause: d.cause,
+    }));
   }
 
   function broadcast() {
@@ -442,10 +498,17 @@ function createPhaseRuntime(state, config, hooks = {}) {
     }
   }
 
+  function rememberStand(playerId) {
+    if (!playerId) return;
+    if (!Array.isArray(state.defenseHistory)) state.defenseHistory = [];
+    if (!state.defenseHistory.includes(playerId)) state.defenseHistory.push(playerId);
+  }
+
   function enterDefenseLive(accused) {
+    state.announcement = null;
     state.phase = 'defense';
     state.defenseTargetId = accused.id;
-    resetDefenseSwings(state);
+    rememberStand(accused.id);
     const defenseMs = (config.defenseDurationSec != null ? config.defenseDurationSec : 25) * 1000;
     state.endsAt = Date.now() + defenseMs;
     emitPhase();
@@ -453,8 +516,28 @@ function createPhaseRuntime(state, config, hooks = {}) {
     scheduleDefenseChat(defenseMs);
     timers.phase = setTimeout(() => {
       if (state.phase !== 'defense') return;
-      finishDayLive();
+      endDefenseLive();
     }, defenseMs);
+  }
+
+  function endDefenseLive() {
+    if (state.phase !== 'defense') return;
+    const prev = getPlayerById(state, state.defenseTargetId);
+    const leader = peekLynchTarget(state, state.votes);
+    if (leader && prev && leader.id !== prev.id && (state.defenseRetargets || 0) === 0) {
+      state.defenseRetargets = 1;
+      rememberStand(prev.id);
+      rememberStand(leader.id);
+      clearTimers();
+      const announcement = buildAnnouncement('retarget', {
+        name: leader.name,
+        prev: prev.name,
+        subjects: [accusedSubject(leader)].filter(Boolean),
+      }, rng);
+      enterAnnounceLive(announcement, () => enterDefenseLive(leader));
+      return;
+    }
+    finishDayLive();
   }
 
   function lockVotesAndContinue() {
@@ -466,11 +549,16 @@ function createPhaseRuntime(state, config, hooks = {}) {
       finishDayLive();
       return;
     }
-    enterDefenseLive(accused);
+    const announcement = buildAnnouncement('accused', {
+      name: accused.name,
+      subjects: [accusedSubject(accused)].filter(Boolean),
+    }, rng);
+    enterAnnounceLive(announcement, () => enterDefenseLive(accused));
   }
 
   function enterNightLive() {
     enterNight(state);
+    state.announcement = null;
     const nightMs = (config.nightDurationSec || 60) * 1000;
     state.endsAt = Date.now() + nightMs;
     applyBotNightActions(state, rng, config);
@@ -491,7 +579,11 @@ function createPhaseRuntime(state, config, hooks = {}) {
     emitPrivates(result.privateResults);
     emitEvents(result.publicEvents);
     if (finishIfOverOrAbandoned()) return;
-    enterDayLive();
+    const deaths = result.deaths || [];
+    const announcement = buildAnnouncement('morning', {
+      subjects: morningSubjects(deaths),
+    }, rng);
+    enterAnnounceLive(announcement, () => enterDayLive());
   }
 
   function finishDayLive() {
@@ -503,18 +595,24 @@ function createPhaseRuntime(state, config, hooks = {}) {
       heatDecay: config.botChat && config.botChat.heatDecay,
     });
     state.defenseTargetId = null;
+    state.announcement = null;
     emitEvents(result.publicEvents);
     if (finishIfOverOrAbandoned()) return;
 
-    state.phase = 'resolve';
-    state.endsAt = Date.now() + RESOLVE_MS;
-    emitPhase();
-    broadcast();
-    timers.phase = setTimeout(() => {
-      if (state.phase !== 'resolve') return;
-      state.dayNumber += 1;
-      enterNightLive();
-    }, RESOLVE_MS);
+    const kind = result.eliminated ? 'lynch' : 'no_lynch';
+    const elim = result.eliminated;
+    const judgment = buildAnnouncement(kind, {
+      name: elim ? elim.name : '',
+      role: elim ? formatRoleLabel(elim.role) : '',
+      subjects: elim ? [lynchSubject(elim)] : [],
+    }, rng);
+    enterAnnounceLive(judgment, () => {
+      const nightfall = buildAnnouncement('nightfall', {}, rng);
+      enterAnnounceLive(nightfall, () => {
+        state.dayNumber += 1;
+        enterNightLive();
+      });
+    });
   }
 
   function ensureBotVotes(opts = {}) {

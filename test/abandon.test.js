@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const configJson = require('../config/game_config.json');
 const { createGameState, joinPlayer } = require('../src/gameState');
 const { createPhaseRuntime, runHeadlessGame } = require('../src/phaseMachine');
+const { ZERO_ANNOUNCE } = require('../src/announce');
 
 function shortConfig() {
   return {
@@ -13,6 +14,7 @@ function shortConfig() {
     dayDurationSec: 0.4,
     defenseDurationSec: 0.15,
     botVoteWindowSec: 0.1,
+    announce: ZERO_ANNOUNCE,
   };
 }
 

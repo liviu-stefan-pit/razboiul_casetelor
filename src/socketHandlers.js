@@ -111,6 +111,7 @@ function buildPlayerView(state, playerId) {
       ? tallyVotes(state, state.votes)
       : {},
     defenseTarget: defenseTargetView(state),
+    announcement: state.announcement || null,
     chat: visibleChat(state, me),
     allowedChat: allowedChatChannels(state, me),
     privateResults: (state.privateInbox && state.privateInbox[me.id]) || [],
@@ -160,6 +161,7 @@ function buildTvView(state, meta) {
       ? tallyVotes(state, state.votes)
       : {},
     defenseTarget: defenseTargetView(state),
+    announcement: state.announcement || null,
     winners: state.winners || [],
   };
 }

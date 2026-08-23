@@ -44,6 +44,15 @@
       Ai fost scos din concert! Ești spectator backstage.
     </div>
 
+    <div id="announce-overlay" hidden>
+      <div class="announce-card card">
+        <p class="announce-kicker" data-announce="kicker"></p>
+        <div class="announce-names" data-announce="names"></div>
+        <p class="announce-line" data-announce="line"></p>
+        <p class="announce-reveal" data-announce="reveal"></p>
+      </div>
+    </div>
+
     <div id="morning-panel" class="card" hidden>
       <h2>Dimineața</h2>
       <div id="morning-body"></div>
@@ -71,12 +80,6 @@
       <p>
         <button type="button" id="retract-vote" hidden>Retrage votul</button>
       </p>
-    </div>
-
-    <div id="resolve-panel" class="card" hidden>
-      <h2>Bilanț</h2>
-      <p>Se numără huiduielile la Casa de Cultură…</p>
-      <div id="resolve-body"></div>
     </div>
 
     <div id="roster-panel" hidden>
@@ -120,6 +123,7 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="/js/chatFormat.js"></script>
+  <script src="/js/announceOverlay.js"></script>
   <script src="/js/mobile_app.js"></script>
 </body>
 </html>

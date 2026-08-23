@@ -215,6 +215,55 @@ describe('buildPlayerView / buildTvView', () => {
     assert.equal(ChatFormat.mentionClass('dan', 'gina'), 'mention');
   });
 
+  it('accused and retarget announcements omit living roles', () => {
+    const state = deckState({ phase: 'announce', dayNumber: 1 });
+    const town = state.players.find((p) => p.faction === 'brigada');
+    const other = state.players.find((p) => p.id !== town.id);
+    state.announcement = {
+      kind: 'accused',
+      title: 'La bară',
+      line: `${other.name} urcă la microfon.`,
+      prevName: null,
+      subjects: [{ id: other.id, name: other.name }],
+    };
+    const view = buildPlayerView(state, town.id);
+    assert.equal(view.announcement.kind, 'accused');
+    assert.equal(view.announcement.subjects[0].role, undefined);
+    assert.deepEqual(leakedLivingSecrets(view), []);
+    state.announcement = {
+      kind: 'retarget',
+      title: 'Schimb de bară',
+      line: `${town.name} coboară. ${other.name} urcă.`,
+      prevName: town.name,
+      subjects: [{ id: other.id, name: other.name }],
+    };
+    const tv = buildTvView(state, { joinUrl: 'http://x', qrDataUrl: '', ip: 'x', port: 3000 });
+    assert.equal(tv.announcement.kind, 'retarget');
+    assert.equal(tv.announcement.subjects[0].role, undefined);
+  });
+
+  it('lynch announcement keeps the revealed role', () => {
+    const state = deckState({ phase: 'announce', dayNumber: 1 });
+    const dead = state.players.find((p) => p.role === 'chitarist');
+    dead.alive = false;
+    dead.revealedRole = dead.role;
+    state.announcement = {
+      kind: 'lynch',
+      title: 'Huiduit de pe scenă',
+      line: `${dead.name} e dat afară.`,
+      subjects: [{
+        id: dead.id,
+        name: dead.name,
+        role: dead.role,
+        roleName: 'Chitarist de Acompaniament (Vanilla)',
+        cause: 'lynch',
+      }],
+    };
+    const town = state.players.find((p) => p.faction === 'brigada' && p.alive);
+    const view = buildPlayerView(state, town.id);
+    assert.equal(view.announcement.subjects[0].role, 'chitarist');
+  });
+
   it('la gameover toată lumea vede rolurile', () => {
     const state = deckState({ phase: 'gameover', dayNumber: 4 });
     state.winners = ['brigada'];

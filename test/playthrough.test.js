@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const configJson = require('../config/game_config.json');
 const { createGameState, joinPlayer, hasNightAction } = require('../src/gameState');
 const { createPhaseRuntime } = require('../src/phaseMachine');
+const { ZERO_ANNOUNCE } = require('../src/announce');
 const { buildPlayerView, buildTvView } = require('../src/socketHandlers');
 
 function leakedLivingSecrets(view) {
@@ -46,6 +47,7 @@ describe('playthrough 1 om + 19 boți', () => {
       dayDurationSec: 0.4,
       defenseDurationSec: 0.2,
       botVoteWindowSec: 0.15,
+      announce: ZERO_ANNOUNCE,
     };
     const state = createGameState(config);
     const joined = joinPlayer(state, {
@@ -143,6 +145,7 @@ describe('playthrough 1 om + 19 boți', () => {
       dayDurationSec: 8,
       defenseDurationSec: 0.3,
       botVoteWindowSec: 1,
+      announce: ZERO_ANNOUNCE,
     };
     const state = createGameState(config);
     const joined = joinPlayer(state, {

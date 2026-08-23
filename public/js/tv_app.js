@@ -8,6 +8,7 @@ const PHASE_LABELS = {
   day: 'Zi',
   defense: 'Apărare',
   resolve: 'Bilanț',
+  announce: 'Anunț',
   gameover: 'Final',
 };
 
@@ -130,6 +131,8 @@ function render(next) {
   let phaseLabel = PHASE_LABELS[view.phase] || view.phase;
   if (view.phase === 'defense' && view.defenseTarget) {
     phaseLabel = `Apărare — ${view.defenseTarget.name}`;
+  } else if (view.phase === 'announce' && view.announcement && view.announcement.title) {
+    phaseLabel = view.announcement.title;
   }
   document.getElementById('tv-phase').textContent = phaseLabel;
   document.getElementById('tv-day').textContent = dayBit;
@@ -145,6 +148,7 @@ function render(next) {
     renderJournal(document.getElementById('journal'), view.events);
     renderChat(document.getElementById('tv-chat'), view.chat);
   }
+  AnnounceOverlay.render(document.getElementById('announce-overlay'), view.announcement, view.phase);
 
   if (over) {
     const box = document.getElementById('tv-winners');
@@ -171,6 +175,16 @@ socket.on('phaseChange', (payload) => {
     view.phase = payload.phase;
     view.endsAt = payload.endsAt;
     view.dayNumber = payload.dayNumber;
+    if (payload.announcement !== undefined) view.announcement = payload.announcement;
+    let phaseLabel = PHASE_LABELS[view.phase] || view.phase;
+    if (view.phase === 'defense' && view.defenseTarget) {
+      phaseLabel = `Apărare — ${view.defenseTarget.name}`;
+    } else if (view.phase === 'announce' && view.announcement && view.announcement.title) {
+      phaseLabel = view.announcement.title;
+    }
+    const phaseNode = document.getElementById('tv-phase');
+    if (phaseNode) phaseNode.textContent = phaseLabel;
+    AnnounceOverlay.render(document.getElementById('announce-overlay'), view.announcement, view.phase);
   }
   tickTimer();
 });
