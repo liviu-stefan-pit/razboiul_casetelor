@@ -2,11 +2,12 @@
 
 const rolesJson = require('../config/roles.json');
 const { getRole, formatRoleLabel, getDeckSummary } = require('./roles');
-const { publicRules, playerWon, reasonText, winLabelsMap, killedByList } = require('./rulesCopy');
+const { publicRules, playerWon, reasonText, winLabelsMap, killedByList, formatSaved } = require('./rulesCopy');
 const { tallyVotes } = require('./dayResolver');
 const { createPhaseRuntime, gameOverPayload } = require('./phaseMachine');
 const {
   joinPlayer,
+  kickPlayer,
   markDisconnected,
   getPlayerById,
   getPlayerBySocketId,
@@ -52,6 +53,20 @@ function publicPlayer(p, viewer, state) {
   };
   if (!p.alive && (p.deathCause || (p.deathCauses && p.deathCauses.length))) {
     base.killedBy = killedByList(p.deathCauses && p.deathCauses.length ? p.deathCauses : [p.deathCause]);
+  }
+  if (!p.alive && p.lastAction && (p.lastAction.text || p.lastAction.clause)) {
+    base.lastAction = {
+      text: p.lastAction.text || '',
+      targetName: p.lastAction.targetName || '',
+      clause: p.lastAction.clause || '',
+    };
+  }
+  const savedLastNight = (state.lastNightSaves || []).some((s) => (
+    (s.targetId || s.playerId) === p.id
+  ));
+  if (p.alive && savedLastNight) {
+    base.lastNightSaved = true;
+    base.savedHow = formatSaved();
   }
   if (state.phase === 'lobby') {
     base.isBot = p.isBot;
@@ -127,11 +142,21 @@ function buildPlayerView(state, playerId) {
       roleName: roleDisplayName(d.role),
       cause: d.cause,
       killedBy: killedByList(d.causes || [d.cause]),
+      lastAction: d.lastAction ? {
+        text: d.lastAction.text || '',
+        targetName: d.lastAction.targetName || '',
+        clause: d.lastAction.clause || '',
+      } : null,
     })),
-    lastNightBulletin: (state.lastNightBulletin || []).map((e) => ({
-      type: e.type,
-      text: e.text,
+    lastNightSaves: (state.lastNightSaves || []).map((s) => ({
+      name: s.name,
+      playerId: s.playerId || s.targetId || null,
     })),
+    lastNightBulletin: (state.lastNightBulletin || []).map((e) => {
+      const row = { type: e.type, text: e.text };
+      if (e.name) row.name = e.name;
+      return row;
+    }),
     winners: state.winners || [],
     winReason: state.winReason || null,
     winReasonText: reasonText(state.winReason),
@@ -177,6 +202,23 @@ function buildTvView(state, meta) {
       : {},
     defenseTarget: defenseTargetView(state),
     announcement: state.announcement || null,
+    lastNightDeaths: (state.lastNightDeaths || []).map((d) => ({
+      name: d.name,
+      role: d.role,
+      roleName: roleDisplayName(d.role),
+      cause: d.cause,
+      killedBy: killedByList(d.causes || [d.cause]),
+      lastAction: d.lastAction ? {
+        text: d.lastAction.text || '',
+        targetName: d.lastAction.targetName || '',
+        clause: d.lastAction.clause || '',
+      } : null,
+    })),
+    lastNightBulletin: (state.lastNightBulletin || []).map((e) => {
+      const row = { type: e.type, text: e.text };
+      if (e.name) row.name = e.name;
+      return row;
+    }),
     winners: state.winners || [],
     winReason: state.winReason || null,
     winReasonText: reasonText(state.winReason),
@@ -284,6 +326,26 @@ function attachSocketHandlers(io, state, meta) {
       if (!result.ok) {
         socket.emit('error', { message: result.message });
         return;
+      }
+      broadcastViews(io, state, meta);
+    });
+
+    socket.on('kickPlayer', (payload = {}) => {
+      if (!state.tvSockets.has(socket.id)) {
+        socket.emit('error', { message: 'Doar TV-ul poate scoate jucători.' });
+        return;
+      }
+      const playerId = payload && typeof payload === 'object' ? payload.playerId : null;
+      const result = kickPlayer(state, playerId);
+      if (!result.ok) {
+        socket.emit('error', { message: result.message });
+        return;
+      }
+      const sock = result.player.socketId
+        ? io.sockets.sockets.get(result.player.socketId)
+        : null;
+      if (sock) {
+        sock.emit('kicked', { message: 'Ai fost scos din lobby.' });
       }
       broadcastViews(io, state, meta);
     });

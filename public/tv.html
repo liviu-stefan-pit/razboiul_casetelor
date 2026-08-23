@@ -11,54 +11,112 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/tv.css?v=layout7">
 </head>
 <body class="tv" data-phase="lobby">
-  <header class="tv-header">
+  <header class="tv-mast">
     <div class="tv-brand">
-      <h1>Cântarea României '80</h1>
-      <p class="sub">Războiul Casetelor — Tabloul Mare</p>
+      <div>
+        <p class="tv-kicker">Cântarea României '80</p>
+        <h1>Războiul Casetelor</h1>
+      </div>
+      <div id="tv-day" class="tv-day"></div>
     </div>
-    <div id="tv-hud" hidden>
-      <div id="tv-phase" class="tv-phase">—</div>
-      <div id="tv-timer" class="timer timer-lg">—</div>
-      <div id="tv-day" class="muted"></div>
+    <div id="tv-hud" class="tv-hud" hidden>
+      <div class="tv-phase-block">
+        <div id="tv-phase" class="tv-phase">—</div>
+        <div id="tv-timer" class="tv-timer">—</div>
+        <div class="tv-progress" aria-hidden="true">
+          <div id="tv-progress-bar" class="tv-progress-bar"></div>
+        </div>
+      </div>
+      <div id="tv-counters" class="tv-counters"></div>
+    </div>
+    <div class="tv-mast-actions">
+      <button type="button" id="tv-theme-btn" class="tv-btn tv-btn-ghost" data-theme-toggle aria-pressed="true">Temă: Întunecat</button>
     </div>
   </header>
 
-  <section id="lobby">
-    <h2>Lobby</h2>
-    <div class="tv-lobby-grid">
-      <div>
-        <p>Scanează QR-ul de pe telefon (aceeași rețea Wi-Fi):</p>
-        <img id="qr" alt="Cod QR pentru join" width="240" height="240">
-        <p id="join-url">—</p>
-        <p id="count">Jucători: 0/20</p>
-        <p id="mode-label" class="muted">Festival (20)</p>
-        <ul id="player-list"></ul>
-        <p id="mode-row" class="row">
-          <button type="button" id="mode-festival" data-mode="festival" aria-pressed="true">Festival (20)</button>
-          <button type="button" id="mode-concert-mic" data-mode="concert_mic" aria-pressed="false">Concert mic (10)</button>
-          <button type="button" id="start-btn">START</button>
-          <button type="button" id="tv-theme-btn" class="theme-btn" data-theme-toggle aria-pressed="true">Temă: Întunecat</button>
-        </p>
-        <p id="status"></p>
+  <section id="lobby" class="tv-screen">
+    <footer class="lobby-bar">
+      <div id="mode-row" class="mode-seg" role="group" aria-label="Mod de joc">
+        <button type="button" id="mode-festival" data-mode="festival" aria-pressed="true">Festival (20)</button>
+        <button type="button" id="mode-concert-mic" data-mode="concert_mic" aria-pressed="false">Concert mic (10)</button>
       </div>
-      <aside id="tv-rules-col" class="card tv-rules-col">
-        <h2>Reguli</h2>
-        <ol data-rules="how"></ol>
-        <h2>Cum câștigi</h2>
-        <ul data-rules="wins"></ul>
-        <h2>Glosar</h2>
-        <ul data-rules="gloss"></ul>
-        <h2>Roluri în acest joc</h2>
-        <div data-rules="deck"></div>
+      <button type="button" id="start-btn" class="tv-btn tv-btn-primary">START</button>
+      <button type="button" id="lobby-rules-btn" class="tv-btn tv-btn-ghost">Roluri</button>
+      <p id="status" class="tv-status"></p>
+    </footer>
+    <div class="lobby-grid">
+      <div class="lobby-join">
+        <p class="tv-label">Scanează și intră</p>
+        <img id="qr" alt="Cod QR pentru join" width="280" height="280">
+        <p id="join-url" class="join-url">—</p>
+        <div id="lobby-chips" class="faction-chips"></div>
+      </div>
+      <div class="lobby-roster-wrap">
+        <div class="lobby-roster-head">
+          <p class="tv-label">Jucători</p>
+          <p id="count" class="lobby-count">0/20</p>
+        </div>
+        <p id="mode-label" class="tv-muted"></p>
+        <div id="player-list" class="roster-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ingame" class="tv-screen" hidden>
+    <div class="tv-board">
+      <div id="cassette-stage" class="player-grid"></div>
+      <aside class="tv-rail">
+        <div id="tv-tally-wrap" class="rail-panel" hidden>
+          <div class="rail-head">
+            <h2>Huiduiala</h2>
+            <p id="tv-tally-status" class="rail-status"></p>
+          </div>
+          <ol id="tv-tally" class="vote-board"></ol>
+        </div>
+        <div id="tv-bulletin-wrap" class="rail-panel" hidden>
+          <h2>Dimineața</h2>
+          <div id="tv-bulletin" class="bulletin"></div>
+        </div>
+        <div class="rail-panel tv-rail-journal">
+          <h2>Jurnal</h2>
+          <ol id="tv-journal" class="journal"></ol>
+        </div>
+        <div class="rail-panel tv-rail-chat">
+          <h2>Chat</h2>
+          <div id="tv-chat" class="chat-log"></div>
+        </div>
+        <div class="deck-strip">
+          <div id="tv-deck-summary" class="deck-summary"></div>
+          <button type="button" id="tv-deck-toggle" class="tv-btn tv-btn-ghost">Roluri</button>
+        </div>
       </aside>
     </div>
   </section>
 
+  <div id="tv-deck-overlay" class="deck-overlay" hidden>
+    <div class="deck-card">
+      <div class="deck-card-head">
+        <h2>Reguli &amp; roluri</h2>
+        <button type="button" id="tv-deck-close" class="tv-btn tv-btn-ghost">Închide</button>
+      </div>
+      <div id="tv-deck-body" class="deck-card-body">
+        <h3>Cum se joacă</h3>
+        <ol data-rules="how"></ol>
+        <h3>Cum câștigi</h3>
+        <ul data-rules="wins"></ul>
+        <h3>Glosar</h3>
+        <ul data-rules="gloss"></ul>
+        <h3>Roluri în acest joc</h3>
+        <div data-rules="deck"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="announce-overlay" hidden>
-    <div class="announce-card card">
+    <div class="announce-card">
       <p class="announce-kicker" data-announce="kicker"></p>
       <div class="announce-names" data-announce="names"></div>
       <p class="announce-line" data-announce="line"></p>
@@ -67,31 +125,19 @@
     </div>
   </div>
 
-  <section id="ingame" hidden>
-    <div id="cassette-stage" class="cassette-grid"></div>
-    <div id="tv-tally-wrap" hidden>
-      <h2>Huiduiala</h2>
-      <ol id="tv-tally" class="tv-tally"></ol>
+  <section id="gameover" class="tv-screen" hidden>
+    <div class="results-layout">
+      <div class="results-hero">
+        <p class="tv-kicker">Final de festival</p>
+        <div id="tv-winners"></div>
+        <button type="button" id="rematch-btn" class="tv-btn tv-btn-primary">Joacă din nou</button>
+      </div>
+      <div id="tv-final-grid" class="results-grid"></div>
+      <div class="results-journal-wrap">
+        <h2>Jurnal</h2>
+        <ol id="tv-final-journal" class="journal"></ol>
+      </div>
     </div>
-    <div id="tv-ticker" class="tv-ticker" aria-live="polite"></div>
-  </section>
-
-  <section id="gameover" hidden>
-    <h2>Final de festival</h2>
-    <div id="tv-winners" class="card"></div>
-    <p>
-      <button type="button" id="rematch-btn">Joacă din nou</button>
-    </p>
-    <h2>Rolurile</h2>
-    <div class="table-wrap">
-      <table id="tv-final-table">
-        <thead>
-          <tr><th>Nume</th><th>Stare</th><th>Rol</th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <ol id="tv-final-journal" class="journal"></ol>
   </section>
 
   <script src="/js/theme.js"></script>
@@ -99,6 +145,7 @@
   <script src="/js/chatFormat.js"></script>
   <script src="/js/rulesPanel.js"></script>
   <script src="/js/announceOverlay.js"></script>
+  <script src="/js/tvRender.js"></script>
   <script src="/js/tv_app.js"></script>
 </body>
 </html>

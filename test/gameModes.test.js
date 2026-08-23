@@ -7,6 +7,7 @@ const { getRole } = require('../src/roles');
 const {
   createGameState,
   joinPlayer,
+  kickPlayer,
   fillBots,
   startGame,
   setGameMode,
@@ -145,6 +146,26 @@ describe('game modes festival / concert_mic', () => {
     assert.equal(state.players.length, 20);
     assert.equal(state.players.filter((p) => p.faction === 'brigada').length, 12);
     assert.equal(state.players.filter((p) => p.faction === 'cartel').length, 5);
+  });
+
+  it('TV can kick a lobby player and free the slot', () => {
+    const state = createGameState(configJson);
+    const [kept, dropped] = joinHumans(state, 2);
+    const result = kickPlayer(state, dropped.id);
+    assert.equal(result.ok, true);
+    assert.equal(state.players.length, 1);
+    assert.equal(state.players[0].id, kept.id);
+    assert.equal(kickPlayer(state, dropped.id).ok, false);
+  });
+
+  it('refuses kick after START', () => {
+    const state = createGameState(configJson);
+    const [human] = joinHumans(state, 1);
+    assert.equal(startGame(state, { seed: 1 }).ok, true);
+    const result = kickPlayer(state, human.id);
+    assert.equal(result.ok, false);
+    assert.match(result.message, /lobby/i);
+    assert.equal(state.players.some((p) => p.id === human.id), true);
   });
 
   it('headless concert_mic finishes with 10 players', () => {

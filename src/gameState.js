@@ -34,6 +34,7 @@ function createPlayer({ name, isBot = false, id = null }) {
     revealedRole: null,
     deathCause: null,
     deathCauses: [],
+    lastAction: null,
     blocked: false,
     framed: false,
     protected: false,
@@ -123,6 +124,7 @@ function createGameState(config) {
     winners: [],
     winReason: null,
     lastNightDeaths: [],
+    lastNightSaves: [],
     lastNightBulletin: [],
     defenseTargetId: null,
     defenseRetargets: 0,
@@ -243,6 +245,21 @@ function joinPlayer(state, { name, playerId, socketId }) {
   return { ok: true, player, reconnected: false };
 }
 
+function kickPlayer(state, playerId) {
+  if (state.phase !== 'lobby') {
+    return { ok: false, message: 'Poți scoate jucători doar din lobby.' };
+  }
+  if (!playerId) return { ok: false, message: 'Jucător inexistent.' };
+  const idx = state.players.findIndex((p) => p.id === playerId);
+  if (idx === -1) return { ok: false, message: 'Jucător inexistent.' };
+  const player = state.players[idx];
+  if (player.isBot) {
+    return { ok: false, message: 'Nu poți scoate un bot din lobby.' };
+  }
+  state.players.splice(idx, 1);
+  return { ok: true, player };
+}
+
 function markDisconnected(state, socketId) {
   state.tvSockets.delete(socketId);
   const player = getPlayerBySocketId(state, socketId);
@@ -276,6 +293,7 @@ function resetLoopFields(state) {
   state.winners = [];
   state.winReason = null;
   state.lastNightDeaths = [];
+  state.lastNightSaves = [];
   state.lastNightBulletin = [];
   state.defenseTargetId = null;
   state.defenseRetargets = 0;
@@ -297,6 +315,7 @@ function resetToLobby(state) {
     player.revealedRole = null;
     player.deathCause = null;
     player.deathCauses = [];
+    player.lastAction = null;
     player.blocked = false;
     player.framed = false;
     player.protected = false;
@@ -329,6 +348,7 @@ function startGame(state, opts = {}) {
     player.revealedRole = null;
     player.deathCause = null;
     player.deathCauses = [];
+    player.lastAction = null;
     player.memory = { lastNight: null, knowledge: {}, beliefs: {}, reactsToday: 0, lastReactAt: 0, stance: null };
     assignPersona(player, rng);
   }
@@ -376,6 +396,7 @@ module.exports = {
   getPlayerById,
   getPlayerBySocketId,
   joinPlayer,
+  kickPlayer,
   markDisconnected,
   fillBots,
   startGame,

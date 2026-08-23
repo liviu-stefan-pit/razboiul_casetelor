@@ -110,7 +110,10 @@ function pendingAction() {
   return (view.you && view.you.pendingNightAction) || null;
 }
 
-function emitJoin() {
+let suppressAutoJoin = false;
+
+function emitJoin(fromUser) {
+  if (!fromUser && suppressAutoJoin) return;
   const playerId = localStorage.getItem(STORAGE_KEY) || undefined;
   const name = ($('name').value || '').trim() || undefined;
   socket.emit('join', { name, playerId });
@@ -187,17 +190,24 @@ function fillRoster(tbody, players, { showSecrets }) {
     const roleTd = document.createElement('td');
     if (showSecrets) {
       const how = !p.alive ? RulesPanel.formatKilledBy(p.killedBy) : '';
+      const last = !p.alive && RulesPanel.formatLastAction ? RulesPanel.formatLastAction(p.lastAction) : '';
+      const saved = p.alive && p.lastNightSaved && RulesPanel.formatSaved ? RulesPanel.formatSaved() : '';
       const role = p.roleName || p.role || roleLabel(p);
-      roleTd.textContent = how ? `${role} — ${how}` : role;
+      const extra = [how, last, saved].filter(Boolean).join(' — ');
+      roleTd.textContent = extra ? `${role} — ${extra}` : role;
     } else if (!p.alive && (p.revealedRoleName || p.revealedRole)) {
       const how = RulesPanel.formatKilledBy(p.killedBy);
-      roleTd.textContent = how
-        ? `${p.revealedRoleName || p.revealedRole} — ${how}`
+      const last = RulesPanel.formatLastAction ? RulesPanel.formatLastAction(p.lastAction) : '';
+      const extra = [how, last].filter(Boolean).join(' — ');
+      roleTd.textContent = extra
+        ? `${p.revealedRoleName || p.revealedRole} — ${extra}`
         : (p.revealedRoleName || p.revealedRole);
     } else if (p.id === view.you.id) {
       roleTd.textContent = view.you.roleName || view.you.role;
     } else if (view.you.teammates && p.role) {
       roleTd.textContent = p.roleName || p.role;
+    } else if (p.alive && p.lastNightSaved && RulesPanel.formatSaved) {
+      roleTd.textContent = RulesPanel.formatSaved();
     } else {
       roleTd.textContent = p.alive ? '???' : '—';
     }
@@ -613,7 +623,10 @@ function render(next) {
   if (rulesOpen) RulesPanel.renderOverlay($('rules-overlay'), view, true);
 }
 
-$('join-btn').addEventListener('click', emitJoin);
+$('join-btn').addEventListener('click', () => {
+  suppressAutoJoin = false;
+  emitJoin(true);
+});
 if ($('lobby-rules-btn')) $('lobby-rules-btn').addEventListener('click', openRules);
 if ($('hud-rules-btn')) $('hud-rules-btn').addEventListener('click', openRules);
 if ($('rules-close')) $('rules-close').addEventListener('click', closeRules);
@@ -677,9 +690,26 @@ socket.on('connect', () => {
 });
 
 socket.on('joined', (payload) => {
+  suppressAutoJoin = false;
   localStorage.setItem(STORAGE_KEY, payload.playerId);
   $('you-lobby').textContent = `Nume de scenă: ${payload.name}`;
   maybeAutoRules();
+});
+
+socket.on('kicked', (payload) => {
+  suppressAutoJoin = true;
+  try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+  view = null;
+  window.__view = null;
+  document.body.dataset.phase = 'lobby';
+  show($('screen-lobby'), true);
+  show($('screen-game'), false);
+  show($('screen-gameover'), false);
+  show($('hud'), false);
+  $('you-lobby').textContent = '';
+  $('lobby-count').textContent = '';
+  $('lobby-list').innerHTML = '';
+  setStatus((payload && payload.message) || 'Ai fost scos din lobby.');
 });
 
 socket.on('stateUpdate', (next) => {

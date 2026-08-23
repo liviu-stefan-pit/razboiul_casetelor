@@ -18,6 +18,7 @@ function padState(base) {
     events: [],
     winners: [],
     lastNightDeaths: [],
+    lastNightSaves: [],
     lastNightBulletin: [],
     endsAt: Date.now() + 60_000,
     ...base,
@@ -195,6 +196,32 @@ describe('buildPlayerView / buildTvView', () => {
     assert.ok(view.events.some((e) => e.text === 'Noaptea trecută a căzut altcineva.'));
   });
 
+  it('TV view carries lastNightBulletin and hides living roles', () => {
+    const state = deckState({ phase: 'day', dayNumber: 2 });
+    const dead = state.players.find((p) => p.role === 'chitarist');
+    dead.alive = false;
+    dead.revealedRole = dead.role;
+    dead.deathCause = 'mafia';
+    dead.deathCauses = ['mafia'];
+    state.lastNightBulletin = [{ type: 'death', text: 'Ultima noapte: victimă.' }];
+    state.lastNightDeaths = [{
+      name: dead.name,
+      role: dead.role,
+      cause: 'mafia',
+      causes: ['mafia'],
+    }];
+    const tv = buildTvView(state, { joinUrl: 'http://x', qrDataUrl: '', ip: 'x', port: 3000 });
+    assert.deepEqual(tv.lastNightBulletin, [{ type: 'death', text: 'Ultima noapte: victimă.' }]);
+    assert.equal(tv.lastNightDeaths[0].name, dead.name);
+    assert.equal(tv.lastNightDeaths[0].killedBy[0].plain, 'Mafia');
+    for (const p of tv.players) {
+      if (p.alive) {
+        assert.equal(p.role, undefined);
+        assert.equal(p.faction, undefined);
+      }
+    }
+  });
+
   it('resolveNightPhase replaces lastNightBulletin with that night only', () => {
     const state = deckState({ phase: 'night', dayNumber: 2 });
     state.events = [{ type: 'death', text: 'Moarte din noaptea trecută.' }];
@@ -297,6 +324,29 @@ describe('buildPlayerView / buildTvView', () => {
     }];
     const morning = buildPlayerView(state, living.id);
     assert.equal(morning.lastNightDeaths[0].killedBy[0].plain, 'Serial Killer');
+  });
+
+  it('public view carries lastAction on the dead and lastNightSaved on the living', () => {
+    const state = deckState({ phase: 'day', dayNumber: 2 });
+    const dead = state.players.find((p) => p.role === 'grupista');
+    const living = state.players.find((p) => p.role === 'chitarist');
+    const viewer = state.players.find((p) => p.role === 'sunetist');
+    dead.alive = false;
+    dead.revealedRole = dead.role;
+    dead.deathCause = 'mafia';
+    dead.deathCauses = ['mafia'];
+    dead.lastAction = {
+      text: 'A murit în timp ce îl distragea pe Gigel.',
+      targetName: 'Gigel',
+      clause: 'în timp ce îl distragea pe Gigel',
+    };
+    state.lastNightSaves = [{ name: living.name, playerId: living.id, targetId: living.id }];
+    const view = buildPlayerView(state, viewer.id);
+    const deadRow = view.players.find((p) => p.id === dead.id);
+    const liveRow = view.players.find((p) => p.id === living.id);
+    assert.match(deadRow.lastAction.text, /Gigel/);
+    assert.equal(liveRow.lastNightSaved, true);
+    assert.match(liveRow.savedHow, /scutul|Healed/i);
   });
 
   it('la gameover toată lumea vede rolurile', () => {
