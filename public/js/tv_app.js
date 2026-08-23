@@ -6,6 +6,7 @@ const PHASE_LABELS = {
   lobby: 'Lobby',
   night: 'Noapte',
   day: 'Zi',
+  defense: 'Apărare',
   resolve: 'Bilanț',
   gameover: 'Final',
 };
@@ -64,7 +65,9 @@ function appendChatLine(target, msg) {
   const from = document.createElement('span');
   from.className = 'from';
   from.textContent = `${msg.from}: `;
-  div.append(from, document.createTextNode(msg.text || ''));
+  div.append(from);
+  const players = (view && view.players) || [];
+  ChatFormat.appendHighlightedText(div, msg.text || '', players, msg.mentions);
   target.appendChild(div);
 }
 
@@ -121,7 +124,11 @@ function render(next) {
   document.getElementById('start-btn').disabled = !inLobby;
 
   const dayBit = view.dayNumber ? `Ziua ${view.dayNumber}` : '';
-  document.getElementById('tv-phase').textContent = PHASE_LABELS[view.phase] || view.phase;
+  let phaseLabel = PHASE_LABELS[view.phase] || view.phase;
+  if (view.phase === 'defense' && view.defenseTarget) {
+    phaseLabel = `Apărare — ${view.defenseTarget.name}`;
+  }
+  document.getElementById('tv-phase').textContent = phaseLabel;
   document.getElementById('tv-day').textContent = dayBit;
   tickTimer();
 

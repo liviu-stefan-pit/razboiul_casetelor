@@ -121,6 +121,46 @@ describe('botReact', () => {
     assert.ok(extra.length <= 2);
   });
 
+  it('names a bot without insult and gets an addressed reply', () => {
+    const human = P('h', 'Gina Basistă', { isBot: false });
+    const bot = P('b', 'Vali Playback', { persona: hothead });
+    const state = { phase: 'day', dayNumber: 1, players: [human, bot], chat: { public: [] } };
+    initBeliefs(bot, state);
+    const picked = collectReactions(state, {
+      channel: 'public',
+      fromId: 'h',
+      fromBot: false,
+      text: 'ce zici Vali Playback?',
+    }, () => 0, { botChat: { reactChance: 1, maxReactPerDay: 3 } });
+    assert.ok(picked.length >= 1);
+    assert.equal(picked[0].botId, 'b');
+    assert.equal(picked[0].trigger.kind, 'addressed');
+  });
+
+  it('keeps insult path when the named line is a swear', () => {
+    const human = P('h', 'Gina Basistă', { isBot: false });
+    const bot = P('b', 'Vali Playback', { persona: hothead });
+    const state = { phase: 'day', dayNumber: 1, players: [human, bot], chat: { public: [] } };
+    initBeliefs(bot, state);
+    const picked = collectReactions(state, {
+      channel: 'public',
+      fromId: 'h',
+      fromBot: false,
+      text: 'suka blyat Vali, pizdec',
+      mentions: ['b'],
+    }, () => 0, { botChat: { reactChance: 1, maxReactPerDay: 3 } });
+    assert.equal(picked[0].trigger.kind, 'insulted');
+  });
+
+  it('uses a shorter cooldown when the bot was addressed', () => {
+    const bot = P('b', 'Vali Playback', { persona: hothead });
+    ensurePlayerMemory(bot).lastReactAt = 10_000;
+    const normal = canReact({ dayNumber: 1 }, bot, 13_500, { botChat: { maxReactPerDay: 3 } });
+    assert.equal(normal, false);
+    const named = canReact({ dayNumber: 1 }, bot, 14_500, { botChat: { maxReactPerDay: 3, addressedCooldownMs: 4000 } }, { addressed: true });
+    assert.equal(named, true);
+  });
+
   it('assignPersona sticks an archetype', () => {
     const p = P('x', 'Rodica Refren', { persona: null });
     delete p.persona;

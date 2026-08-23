@@ -4,7 +4,7 @@ const { resolveMentions } = require('./nameResolver');
 const { getRole } = require('./roles');
 
 function emptyPlayerMemory() {
-  return { lastNight: null, knowledge: {}, beliefs: {}, reactsToday: 0, lastReactAt: 0 };
+  return { lastNight: null, knowledge: {}, beliefs: {}, reactsToday: 0, lastReactAt: 0, stance: null };
 }
 
 function ensurePlayerMemory(player) {
@@ -23,6 +23,7 @@ function ensureBotMemory(state) {
       claims: [],
       recentIntents: [],
       wave: 0,
+      topic: null,
     };
   }
   if (!state.botMemory.claims) state.botMemory.claims = [];
@@ -30,11 +31,14 @@ function ensureBotMemory(state) {
   if (!state.botMemory.accusations) state.botMemory.accusations = {};
   if (!state.botMemory.defenses) state.botMemory.defenses = {};
   if (!state.botMemory.recentIntents) state.botMemory.recentIntents = [];
+  if (state.botMemory.topic === undefined) state.botMemory.topic = null;
   if (state.botMemory.daySeen !== (state.dayNumber || 1)) {
     for (const id of Object.keys(state.botMemory.mentions)) {
       state.botMemory.mentions[id] *= 0.5;
     }
     state.botMemory.daySeen = state.dayNumber || 1;
+    state.botMemory.topic = null;
+    clearStances(state);
   }
   return state.botMemory;
 }
@@ -48,6 +52,7 @@ function resetBotMemory(state) {
     claims: [],
     recentIntents: [],
     wave: 0,
+    topic: null,
   };
   for (const player of state.players || []) {
     const persona = player.persona;
@@ -71,6 +76,9 @@ function noteChat(state, msg) {
     day: state.dayNumber,
   });
   if (mem.recentIntents.length > 12) mem.recentIntents.shift();
+
+  updateTopic(state, classified, msg);
+  updateStanceFromChat(state, classified, msg);
 
   const polarity = polarityFromIntent(classified.intent);
   let mentions;
@@ -174,6 +182,74 @@ function wasAccusedToday(state, playerId) {
   return list.some((item) => item.day === state.dayNumber);
 }
 
+function livingPlayer(state, id) {
+  if (!id) return null;
+  return state.players.find((p) => p.id === id && p.alive) || null;
+}
+
+function firstLivingTarget(state, targets, excludeId) {
+  for (const id of targets || []) {
+    if (!id || id === excludeId) continue;
+    const player = livingPlayer(state, id);
+    if (player) return player;
+  }
+  return null;
+}
+
+function clearStances(state) {
+  for (const player of state.players || []) {
+    if (player.memory) player.memory.stance = null;
+  }
+}
+
+function setStance(player, targetId, kind, day) {
+  if (!player || !targetId) return null;
+  const mem = ensurePlayerMemory(player);
+  mem.stance = { targetId, kind, day };
+  return mem.stance;
+}
+
+function getStance(player, day) {
+  const stance = player && player.memory && player.memory.stance;
+  if (!stance) return null;
+  if (day != null && stance.day !== day) return null;
+  return stance;
+}
+
+function getTopic(state) {
+  const mem = ensureBotMemory(state);
+  if (!mem.topic) return null;
+  if (mem.topic.day !== (state.dayNumber || 1)) return null;
+  return mem.topic;
+}
+
+function updateTopic(state, classified, msg) {
+  const mem = ensureBotMemory(state);
+  const intent = classified && classified.intent;
+  if (intent !== 'accuse' && intent !== 'vote_pressure' && intent !== 'defend') return null;
+  const subject = firstLivingTarget(state, classified.targets, msg && msg.fromId);
+  if (!subject) return null;
+  mem.topic = {
+    subjectId: subject.id,
+    speakerId: msg && msg.fromId,
+    kind: intent === 'defend' ? 'defend' : 'accuse',
+    day: state.dayNumber || 1,
+  };
+  return mem.topic;
+}
+
+function updateStanceFromChat(state, classified, msg) {
+  if (!msg || !msg.fromId) return null;
+  const { polarityFromIntent } = require('./chatIntent');
+  const polarity = polarityFromIntent(classified && classified.intent);
+  if (polarity !== 'accuse' && polarity !== 'defend') return null;
+  const speaker = state.players.find((p) => p.id === msg.fromId);
+  if (!speaker) return null;
+  const target = firstLivingTarget(state, classified.targets, msg.fromId);
+  if (!target) return null;
+  return setStance(speaker, target.id, polarity === 'defend' ? 'defend' : 'accuse', state.dayNumber || 1);
+}
+
 function lastAccuser(state, playerId) {
   const mem = ensureBotMemory(state);
   const list = (mem.accusations[playerId] || []).filter((item) => item.day === state.dayNumber);
@@ -236,4 +312,10 @@ module.exports = {
   suspicionScore,
   weightedPick,
   pickNames,
+  getTopic,
+  getStance,
+  setStance,
+  updateTopic,
+  updateStanceFromChat,
+  clearStances,
 };

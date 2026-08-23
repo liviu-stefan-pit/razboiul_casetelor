@@ -5,6 +5,12 @@
       "need": [
         "n1"
       ]
+    },
+    {
+      "t": "Preselecția m-a tăiat. Echitate: tăiați-l pe {n1}.",
+      "need": [
+        "n1"
+      ]
     }
   ],
   "lie": [
@@ -19,6 +25,12 @@
       "t": "Claim: {rol}. Preselecția m-a dat afară, voi nu. Încă.",
       "need": [
         "rol"
+      ]
+    },
+    {
+      "t": "Imun noaptea la Cartel. Ziua, {n1} nu e. Luați-l.",
+      "need": [
+        "n1"
       ]
     }
   ],
@@ -84,49 +96,13 @@
       ]
     },
     {
-      "t": "Preselecția m-a tăiat. Voi tăiați pe {n1}. Echitate.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Imun noaptea la Cartel, nu ziua la {n1}. Luați-l.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Soloul meu nu e al vostru. Vinovatul vostru e {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Rebutatu' rămâne. {n1} nu merită refren.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
       "t": "Cânt singur, omor metafore. {n1} omoară oameni.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Mafia nu mă poate lua. Voi puteți lua pe {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Vocea mea e tăiată, a lu' {n1} e furată.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Un solist rebutat tot e solist. {n1} e rebut.",
+      "t": "Rebutatu' rămâne. {n1} nu merită refren.",
       "need": [
         "n1"
       ]
@@ -150,18 +126,6 @@
       ]
     },
     {
-      "t": "Rebutatu' rămâne. {n1} nu merită refren.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Cânt singur, omor metafore. {n1} omoară oameni.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
       "t": "Mafia nu mă poate lua. Voi puteți lua pe {n1}.",
       "need": [
         "n1"
@@ -180,49 +144,823 @@
       ]
     },
     {
-      "t": "Preselecția m-a tăiat. Voi tăiați pe {n1}. Echitate.",
+      "t": "Preselecția m-a tăiat. Voi tăiați pe {n1}. Echitate de scenă.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Imun noaptea la Cartel, nu ziua la {n1}. Luați-l.",
+      "t": "Imun noaptea la Cartel, nu ziua la {n1}. Luați-l, că pe mine nu mă pot.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Soloul meu nu e al vostru. Vinovatul vostru e {n1}.",
+      "t": "Rebutatu' rămâne. {n1} nu merită nici un refren.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Rebutatu' rămâne. {n1} nu merită refren.",
+      "t": "Cânt singur, omor metafore. {n1} omoară oameni. E diferență.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Cânt singur, omor metafore. {n1} omoară oameni.",
+      "t": "Mafia nu mă poate lua. Voi puteți lua pe {n1}. Faceți-o.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Mafia nu mă poate lua. Voi puteți lua pe {n1}.",
+      "t": "Io, solistu', zic clar: {n1} e strâmb și sala e oarbă.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Vocea mea e tăiată, a lu' {n1} e furată.",
+      "t": "Io, solistu', zic clar: {n1} e strâmb și sala e oarbă. Azi.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Un solist rebutat tot e solist. {n1} e rebut.",
+      "t": "Io, solistu', zic clar: {n1} e strâmb și sala e oarbă. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} e strâmb și sala e oarbă. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} e strâmb și sala e oarbă. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} e strâmb și sala e oarbă. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: nu-l înghit pe {n1} nici cu zahăr.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: nu-l înghit pe {n1} nici cu zahăr. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: nu-l înghit pe {n1} nici cu zahăr. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: nu-l înghit pe {n1} nici cu zahăr. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: nu-l înghit pe {n1} nici cu zahăr. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: nu-l înghit pe {n1} nici cu zahăr. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} tace ca o casetă goală.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} tace ca o casetă goală. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} tace ca o casetă goală. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} tace ca o casetă goală. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} tace ca o casetă goală. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} tace ca o casetă goală. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: dacă tăceți, câștigă {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: dacă tăceți, câștigă {n1}. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: dacă tăceți, câștigă {n1}. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: dacă tăceți, câștigă {n1}. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: dacă tăceți, câștigă {n1}. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: dacă tăceți, câștigă {n1}. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} are față de noapte, io am față de meserie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} are față de noapte, io am față de meserie. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} are față de noapte, io am față de meserie. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} are față de noapte, io am față de meserie. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} are față de noapte, io am față de meserie. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} are față de noapte, io am față de meserie. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Azi.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Gata.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Fără poezie.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Scurt.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Am zis.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {vorbitor} trage-n gol, {n1} e ținta.",
+      "need": [
+        "n1",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Azi.",
+      "need": [
+        "n1",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Gata.",
+      "need": [
+        "n1",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Fără poezie.",
+      "need": [
+        "n1",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Scurt.",
+      "need": [
+        "n1",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Am zis.",
+      "need": [
+        "n1",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Azi.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Gata.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Fără poezie.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Scurt.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Am zis.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: am somn prost și un nume: {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: am somn prost și un nume: {n1}. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: am somn prost și un nume: {n1}. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: am somn prost și un nume: {n1}. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: am somn prost și un nume: {n1}. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: am somn prost și un nume: {n1}. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: dacă pic io, rămâne {n1}. Gândiți.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: dacă pic io, rămâne {n1}. Gândiți. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: dacă pic io, rămâne {n1}. Gândiți. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: dacă pic io, rămâne {n1}. Gândiți. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: dacă pic io, rămâne {n1}. Gândiți. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: dacă pic io, rămâne {n1}. Gândiți. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} e vesel la cadavre. Nu-mi place.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} e vesel la cadavre. Nu-mi place. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} e vesel la cadavre. Nu-mi place. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} e vesel la cadavre. Nu-mi place. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} e vesel la cadavre. Nu-mi place. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n1} e vesel la cadavre. Nu-mi place. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n2} e momeală, {n1} e treaba serioasă.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n2} e momeală, {n1} e treaba serioasă. Azi.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n2} e momeală, {n1} e treaba serioasă. Gata.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n2} e momeală, {n1} e treaba serioasă. Fără poezie.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n2} e momeală, {n1} e treaba serioasă. Scurt.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: {n2} e momeală, {n1} e treaba serioasă. Am zis.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Azi.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Gata.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Fără poezie.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Scurt.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Am zis.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: preselecția m-a tăiat. Voi tăiați pe {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: preselecția m-a tăiat. Voi tăiați pe {n1}. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: preselecția m-a tăiat. Voi tăiați pe {n1}. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: preselecția m-a tăiat. Voi tăiați pe {n1}. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: preselecția m-a tăiat. Voi tăiați pe {n1}. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: preselecția m-a tăiat. Voi tăiați pe {n1}. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: imun noaptea la Cartel, nu ziua la {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: imun noaptea la Cartel, nu ziua la {n1}. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: imun noaptea la Cartel, nu ziua la {n1}. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: imun noaptea la Cartel, nu ziua la {n1}. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: imun noaptea la Cartel, nu ziua la {n1}. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: imun noaptea la Cartel, nu ziua la {n1}. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: cânt singur. {n1} omoară oameni. E diferență.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: cânt singur. {n1} omoară oameni. E diferență. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: cânt singur. {n1} omoară oameni. E diferență. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: cânt singur. {n1} omoară oameni. E diferență. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: cânt singur. {n1} omoară oameni. E diferență. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, solistu', zic clar: cânt singur. {n1} omoară oameni. E diferență. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: {n1} e strâmb și sala e oarbă.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: {n1} e strâmb și sala e oarbă. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: {n1} e strâmb și sala e oarbă. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: {n1} e strâmb și sala e oarbă. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: {n1} e strâmb și sala e oarbă. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: {n1} e strâmb și sala e oarbă. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: nu-l înghit pe {n1} nici cu zahăr.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: nu-l înghit pe {n1} nici cu zahăr. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: nu-l înghit pe {n1} nici cu zahăr. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: nu-l înghit pe {n1} nici cu zahăr. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: nu-l înghit pe {n1} nici cu zahăr. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: nu-l înghit pe {n1} nici cu zahăr. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: {n1} tace ca o casetă goală.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: {n1} tace ca o casetă goală. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: {n1} tace ca o casetă goală. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: {n1} tace ca o casetă goală. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: {n1} tace ca o casetă goală. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: {n1} tace ca o casetă goală. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: dacă tăceți, câștigă {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: dacă tăceți, câștigă {n1}. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: dacă tăceți, câștigă {n1}. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: dacă tăceți, câștigă {n1}. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: dacă tăceți, câștigă {n1}. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: dacă tăceți, câștigă {n1}. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "solistu' raportează: {n1} are față de noapte, io am față de meserie.",
       "need": [
         "n1"
       ]
@@ -246,6 +984,15 @@
       "need": [
         "acuzator"
       ]
+    },
+    {
+      "t": "{acuzator} vrea un solist jos. Solistu' mort ajută noaptea, nu sala.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Vocea mea e tăiată de comisie, nu de mine pe la cabine."
     }
   ]
 }

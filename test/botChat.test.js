@@ -47,13 +47,21 @@ describe('botChat pack', () => {
   it('are destule template-uri și niciun token necunoscut', () => {
     const swears = Object.values(pack.swears).reduce((n, a) => n + a.length, 0);
     const general = Object.values(pack.general).reduce((n, a) => n + a.length, 0);
-    assert.ok(swears >= 250, `swears=${swears}`);
-    assert.ok(general >= 240, `general=${general}`);
+    assert.ok(swears >= 1000, `swears=${swears}`);
+    assert.ok(general >= 960, `general=${general}`);
+    const defense = pack.defense;
+    assert.ok(defense, 'defense pack');
+    const defCount = (defense.generic || []).length
+      + (defense.self || []).length
+      + (defense.attack || []).length
+      + Object.values(defense.roles || {}).reduce((n, a) => n + a.length, 0);
+    assert.ok(defCount >= 320, `defense=${defCount}`);
     for (const role of ROLES) {
       const groups = pack.roles[role.id];
       assert.ok(groups, role.id);
       const n = Object.values(groups).reduce((c, a) => c + a.length, 0);
-      assert.ok(n >= 40, `${role.id} has ${n}`);
+      assert.ok(n >= 160, `${role.id} has ${n}`);
+      assert.ok((defense.roles[role.id] || []).length >= 16, `defense ${role.id}`);
     }
     assert.deepEqual(unknownTokensInPack(pack), []);
   });

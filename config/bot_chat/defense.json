@@ -1,0 +1,1788 @@
+{
+  "generic": [
+    {
+      "t": "Lăsați-l pe {tinta}. E prea vizibil ca să fie ăla.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta} se apără urât. Urât e cinstit.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu-l scoateți pe {tinta} doar că e ușor. Ușoru' e capcană.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta} n-are față de noapte. Are față de om care i-e frică de sală.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Io îl țin pe {tinta}. Dacă greșesc, greșesc cu capu' meu.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{acuzator} l-a băgat pe {tinta} ca să scape pielea lui.",
+      "need": [
+        "acuzator",
+        "tinta"
+      ]
+    },
+    {
+      "t": "Ascultați-l pe {tinta} până la capăt. Apoi-l îngropați, dacă merită.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta} e zgomot. Vinovatul e ăla care tace lângă el.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Păi {tinta} a vorbit. Cartelu' lasă turma să vorbească în locul lui.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu. {tinta} rămâne. Căutați alt sacoș.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta} plânge urât. Plânsu' de carton e frumos. Ăsta nu e carton.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Turma vrea sânge. Sângele lu' {tinta} e ieftin. Nu fiți ieftini.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Io zic nu. {tinta} nu e treaba serioasă.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta} e de-al nostru. Simt io, nu-mi trebuie mixer.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Dacă-l scoatem pe {tinta}, râd ăia în culise. Nu le faceți bis.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Lăsați-l. {tinta} n-are timp de crime. Are timp de frică. Frică e omenească.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{n1} e mai suspect decât {tinta}. Nu vă orbiți.",
+      "need": [
+        "n1",
+        "tinta"
+      ]
+    },
+    {
+      "t": "Un ultim cuvânt nu e dovadă de vină. E dovadă că mai respiră. {tinta} respiră.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu-l huiduiți pe {tinta} din lene. Lenea omoară noaptea.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Io îl apăr pe {tinta}. Gata. Am zis.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Lăsați-l pe {tinta}. Se apără urât. Urât e cinstit.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Lăsați-l pe {tinta}. Ușoru' e capcană, nu justiție.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Lăsați-l pe {tinta}. N-are față de noapte, are față de frică.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Lăsați-l pe {tinta}. Dacă greșesc, greșesc cu capu' meu.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Lăsați-l pe {tinta}. Turma vrea sânge ieftin. Nu fiți ieftini.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Lăsați-l pe {tinta}. E zgomot. Vinovatul tace lângă el.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Lăsați-l pe {tinta}. A vorbit. Cartelu' lasă turma să vorbească.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu-l scoateți pe {tinta}. E prea vizibil ca să fie ăla.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu-l scoateți pe {tinta}. Se apără urât. Urât e cinstit.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu-l scoateți pe {tinta}. Ușoru' e capcană, nu justiție.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu-l scoateți pe {tinta}. N-are față de noapte, are față de frică.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu-l scoateți pe {tinta}. Dacă greșesc, greșesc cu capu' meu.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu-l scoateți pe {tinta}. Turma vrea sânge ieftin. Nu fiți ieftini.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu-l scoateți pe {tinta}. E zgomot. Vinovatul tace lângă el.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu-l scoateți pe {tinta}. A vorbit. Cartelu' lasă turma să vorbească.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Io îl țin pe {tinta}. E prea vizibil ca să fie ăla.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Io îl țin pe {tinta}. Se apără urât. Urât e cinstit.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Io îl țin pe {tinta}. Ușoru' e capcană, nu justiție.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Io îl țin pe {tinta}. N-are față de noapte, are față de frică.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Io îl țin pe {tinta}. Turma vrea sânge ieftin. Nu fiți ieftini.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Io îl țin pe {tinta}. E zgomot. Vinovatul tace lângă el.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Io îl țin pe {tinta}. A vorbit. Cartelu' lasă turma să vorbească.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Un ultim cuvânt nu e dovadă de vină. {tinta} respiră.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Dacă-l scoatem pe {tinta}, râd ăia în culise.",
+      "need": [
+        "tinta"
+      ]
+    }
+  ],
+  "self": [
+    {
+      "t": "Pe mine? Io n-am omorât pe nimeni. Am omorât doar note."
+    },
+    {
+      "t": "Mă huiduiți că e ușor. Ușoru' nu e dreptate."
+    },
+    {
+      "t": "{acuzator} are nevoie de un țap. Nu sunt io țapul.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Dacă eram Cartel, tăceam. Vorbesc. Asta e tot ce am."
+    },
+    {
+      "t": "Nu am noapte în sânge. Am frică. Frică e permisă."
+    },
+    {
+      "t": "Uitați-vă la mine. Asta e față de om care a ratat o notă, nu un om."
+    },
+    {
+      "t": "Votați-mă dacă vreți sânge. Nu-i spuneți justiție."
+    },
+    {
+      "t": "{inj}, io n-am fost la nicio cabină. Am fost la somn. Prost somn, da' somn."
+    },
+    {
+      "t": "Dacă mă scoateți, rămâne vinovatul. Și râde."
+    },
+    {
+      "t": "N-am alibi frumos. Am alibi prost: am dormit. Cartelu' nu doarme."
+    },
+    {
+      "t": "Mă apărez urât că n-am text scris. Textu' scris e al lor."
+    },
+    {
+      "t": "Io sunt {eu}. Asta e tot. Nu e rol de criminal.",
+      "need": [
+        "eu"
+      ]
+    },
+    {
+      "t": "Cine tace lângă mine e mai interesant decât mine. Uitați-vă."
+    },
+    {
+      "t": "Nu plâng frumos. Plâng. Ajunge."
+    },
+    {
+      "t": "{acuzator}, zi-mi ce-am făcut noaptea. Exact. Nu poți.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Dacă tot e ultimul cuvânt, îl folosesc: nu eu."
+    },
+    {
+      "t": "Turma s-a oprit pe mine. Turma greșește. A greșit și ieri."
+    },
+    {
+      "t": "Nu sunt erou. Sunt speriat. Speriații nu omoară, fug."
+    },
+    {
+      "t": "Luați-mă dacă vă e lene. Nu vă e rușine?"
+    },
+    {
+      "t": "Am vorbit toată ziua. Vinovații își păstrează gura pentru noapte."
+    },
+    {
+      "t": "Pe mine? Am omorât doar note, nu oameni."
+    },
+    {
+      "t": "Pe mine? E ușor. Ușoru' nu e dreptate."
+    },
+    {
+      "t": "Pe mine? Dacă eram Cartel, tăceam. Vorbesc."
+    },
+    {
+      "t": "Pe mine? N-am noapte în sânge. Am frică."
+    },
+    {
+      "t": "Pe mine? Am față de notă ratată, nu de crimă."
+    },
+    {
+      "t": "Pe mine? N-am alibi frumos. Am somn prost."
+    },
+    {
+      "t": "Pe mine? Mă apărez urât că n-am text scris."
+    },
+    {
+      "t": "Pe mine? Turma s-a oprit pe mine. Turma a greșit și ieri."
+    },
+    {
+      "t": "Mă huiduiți? Am omorât doar note, nu oameni."
+    },
+    {
+      "t": "Mă huiduiți? E ușor. Ușoru' nu e dreptate."
+    },
+    {
+      "t": "Mă huiduiți? Dacă eram Cartel, tăceam. Vorbesc."
+    },
+    {
+      "t": "Mă huiduiți? N-am noapte în sânge. Am frică."
+    },
+    {
+      "t": "Mă huiduiți? Am față de notă ratată, nu de crimă."
+    },
+    {
+      "t": "Mă huiduiți? N-am alibi frumos. Am somn prost."
+    },
+    {
+      "t": "Mă huiduiți? Mă apărez urât că n-am text scris."
+    },
+    {
+      "t": "Mă huiduiți? Turma s-a oprit pe mine. Turma a greșit și ieri."
+    },
+    {
+      "t": "Io n-am omorât. Am omorât doar note, nu oameni."
+    },
+    {
+      "t": "Io n-am omorât. E ușor. Ușoru' nu e dreptate."
+    },
+    {
+      "t": "Io n-am omorât. Dacă eram Cartel, tăceam. Vorbesc."
+    },
+    {
+      "t": "Io n-am omorât. N-am noapte în sânge. Am frică."
+    },
+    {
+      "t": "Io n-am omorât. Am față de notă ratată, nu de crimă."
+    },
+    {
+      "t": "Io n-am omorât. N-am alibi frumos. Am somn prost."
+    },
+    {
+      "t": "Io n-am omorât. Mă apărez urât că n-am text scris."
+    },
+    {
+      "t": "Io n-am omorât. Turma s-a oprit pe mine. Turma a greșit și ieri."
+    },
+    {
+      "t": "Sunt {eu}. Asta e tot. Nu e rol de criminal.",
+      "need": [
+        "eu"
+      ]
+    },
+    {
+      "t": "Cine tace lângă mine e mai interesant decât mine."
+    }
+  ],
+  "attack": [
+    {
+      "t": "{tinta}, gata teatrul. Zi unde-ai fost, nu poezie.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Ultimul cuvânt lu' {tinta} sună a casetă învățată.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta} se apără prea frumos. Frumos e suspect.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Io nu te cred, {tinta}. Nici când zici „n-am fost”.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{inj} {tinta}, ai față de om care a lucrat noaptea.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Plânsu' lu' {tinta} e de playback. Se aude banda.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta} dă vina pe turmă. Vinovații iubesc cuvântul ăsta.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu-l slăbiți. {tinta} are 20 de secunde de teatru, nu de adevăr.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta} tacea când trebuia să țipe. Acum țipă. Târziu.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Alibi de Cico, {tinta}. Cico e beat, nu martor.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta} se uită la ușă. Vrea să plece înaintea urnei. Semn.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Mă, {tinta}, dacă ești curat, de ce-ți tremură ceșcuța?",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta} a zis „noi”. Cine e noi, tovarășe?",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Huiduială pe {tinta}. Nu mai stați pe gânduri.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta} e ușor? Da. Uneori ușoru' e ăla. Luați-l.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu mă înduioșați. {tinta} n-a plâns la morți, plânge la vot. Classic.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta}, {inj}. Ai gură de apărare și ochi de noapte.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Lăsați-l să vorbească. Apoi-l scoateți. {tinta} e ăla.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Io nu mă mișc. {tinta} jos, restu' la bufet.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta} recită. Recitatul e Cartel. Vorbitu' urât e om.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta}, ultimul cuvânt sună a casetă învățată.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta}, te aperi prea frumos. Frumos e suspect.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta}, ai față de om care a lucrat noaptea.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta}, plânsu' tău e de playback. Se aude banda.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta}, dai vina pe turmă. Vinovații iubesc cuvântul ăsta.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta}, tăceai când trebuia să țipi. Acum țipi. Târziu.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta}, alibi de Cico. Cico e beat, nu martor.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu te cred, {tinta}. gata teatrul. Zi unde-ai fost, nu poezie.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu te cred, {tinta}. ultimul cuvânt sună a casetă învățată.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu te cred, {tinta}. te aperi prea frumos. Frumos e suspect.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu te cred, {tinta}. ai față de om care a lucrat noaptea.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu te cred, {tinta}. plânsu' tău e de playback. Se aude banda.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu te cred, {tinta}. dai vina pe turmă. Vinovații iubesc cuvântul ăsta.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu te cred, {tinta}. tăceai când trebuia să țipi. Acum țipi. Târziu.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "Nu te cred, {tinta}. alibi de Cico. Cico e beat, nu martor.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{inj} {tinta}, gata teatrul. Zi unde-ai fost, nu poezie.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{inj} {tinta}, ultimul cuvânt sună a casetă învățată.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{inj} {tinta}, te aperi prea frumos. Frumos e suspect.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{inj} {tinta}, plânsu' tău e de playback. Se aude banda.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{inj} {tinta}, dai vina pe turmă. Vinovații iubesc cuvântul ăsta.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{inj} {tinta}, tăceai când trebuia să țipi. Acum țipi. Târziu.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{inj} {tinta}, alibi de Cico. Cico e beat, nu martor.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta} se uită la ușă. Vrea să plece înaintea urnei.",
+      "need": [
+        "tinta"
+      ]
+    },
+    {
+      "t": "{tinta} n-a plâns la morți, plânge la vot. Classic.",
+      "need": [
+        "tinta"
+      ]
+    }
+  ],
+  "roles": {
+    "sunetist": [
+      {
+        "t": "Sunt Sunetistu'. Am urechi, n-am cuțit. Dacă mă scoateți, rămâneți orbi și surzi."
+      },
+      {
+        "t": "Mixerul meu nu omoară. {n1} omoară liniștea. Luați-l pe ăla.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "Am zis ce-am auzit. Asta e tot. Nu e crimă să auzi."
+      },
+      {
+        "t": "Dacă eram Cartel, de ce v-aș fi zis rezultate? Ca să mor eu?"
+      },
+      {
+        "t": "Urechea nu minte. Sala da. Nu mă confundați cu sala."
+      },
+      {
+        "t": "Cablu' e cinstit. Io sunt cablu'. {acuzator} e fâșâit.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "N-am fost la nicio cabină să omor. Am fost la mixer. Întrebați prizele."
+      },
+      {
+        "t": "Scoateți-mă și rămâneți fără urechi. Bravo, proștilor."
+      },
+      {
+        "t": "Sunt Sunetistu'. N-am omorât. Am meserie. Nu confundați."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți pe Sunetistu'. Cartelu' aplaudă."
+      },
+      {
+        "t": "{acuzator} vrea Sunetistu' jos. E ușor. E greșit.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "{n1} e altă discuție. Io sunt Sunetistu', nu criminal.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "N-am fost la cabine să omor. Am fost la treaba mea de Sunetistu'."
+      },
+      {
+        "t": "Luați-mă și rămâne vinovatul. Bravo, proștilor."
+      },
+      {
+        "t": "Huiduiți-mă din lene. Lenea omoară noaptea, nu pe Sunetistu'."
+      },
+      {
+        "t": "Gura lu' {acuzator} e ieftină. Meseria mea nu e.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Mixerul meu nu omoară. Urechea nu e cuțit."
+      },
+      {
+        "t": "Am zis ce-am auzit. Asta e tot."
+      },
+      {
+        "t": "Cablu' e cinstit. {acuzator} e fâșâit.",
+        "need": [
+          "acuzator"
+        ]
+      }
+    ],
+    "rocker": [
+      {
+        "t": "Sunt Rockerul. Am stat în ușă, nu în gâtul cuiva."
+      },
+      {
+        "t": "Scutul meu e pentru voi. Dacă mă huiduiți, rămâneți goi noaptea."
+      },
+      {
+        "t": "Am salvat când am putut. Salvatoru' nu e criminal. Gândiți."
+      },
+      {
+        "t": "Lanțu' e greu, da' nu e armă de noapte. E scenă."
+      },
+      {
+        "t": "N-am dormit la post. Am dormit prost. E altceva."
+      },
+      {
+        "t": "{acuzator} vrea un rocker mort. Asta ajută Cartelu', nu sala.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Dacă pică iar cineva, o să vă amintiți că m-ați dat afară."
+      },
+      {
+        "t": "Io țin ușa. Voi țineți ura. Ura e a lor."
+      },
+      {
+        "t": "Sunt Rockerul. N-am omorât. Am meserie. Nu confundați."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți pe Rockerul. Cartelu' aplaudă."
+      },
+      {
+        "t": "{acuzator} vrea Rockerul jos. E ușor. E greșit.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "{n1} e altă discuție. Io sunt Rockerul, nu criminal.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "N-am fost la cabine să omor. Am fost la treaba mea de Rockerul."
+      },
+      {
+        "t": "Luați-mă și rămâne vinovatul. Bravo, proștilor."
+      },
+      {
+        "t": "Huiduiți-mă din lene. Lenea omoară noaptea, nu pe Rockerul."
+      },
+      {
+        "t": "Gura lu' {acuzator} e ieftină. Meseria mea nu e.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Am stat în ușă, nu în gâtul cuiva."
+      },
+      {
+        "t": "Scutul e pentru voi. Dacă pic, rămâneți goi."
+      },
+      {
+        "t": "Lanțu' e scenă, nu armă de noapte."
+      }
+    ],
+    "grupista": [
+      {
+        "t": "Sunt Grupista. Coru' nu omoară. Coru' aude și tace în partitură, nu în viață."
+      },
+      {
+        "t": "Am cântat cu voi. Criminalii cântă singuri noaptea."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți o ureche de cor. Merită?"
+      },
+      {
+        "t": "N-am fost la cabine. Am fost la voci. Întrebați coru'."
+      },
+      {
+        "t": "{n1} trage în altă tonalitate. Io țin linia. Nu mă confundați.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "Armonia nu e alibi. E meserie. Meseria nu e crimă."
+      },
+      {
+        "t": "Tăcerea mea de pe scenă e disciplină, nu vină."
+      },
+      {
+        "t": "Luați-mă și rămâneți fără cor. Cartelu' o să aplaude."
+      },
+      {
+        "t": "Sunt Grupista. N-am omorât. Am meserie. Nu confundați."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți pe Grupista. Cartelu' aplaudă."
+      },
+      {
+        "t": "{acuzator} vrea Grupista jos. E ușor. E greșit.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "{n1} e altă discuție. Io sunt Grupista, nu criminal.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "N-am fost la cabine să omor. Am fost la treaba mea de Grupista."
+      },
+      {
+        "t": "Luați-mă și rămâne vinovatul. Bravo, proștilor."
+      },
+      {
+        "t": "Huiduiți-mă din lene. Lenea omoară noaptea, nu pe Grupista."
+      },
+      {
+        "t": "Gura lu' {acuzator} e ieftină. Meseria mea nu e.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Coru' nu omoară. Coru' aude."
+      },
+      {
+        "t": "Tăcerea de pe scenă e disciplină, nu vină."
+      }
+    ],
+    "cenzor": [
+      {
+        "t": "Sunt Cenzorul. Votu' meu e greu. Gura voastră e ușoară. Nu mă confundați."
+      },
+      {
+        "t": "Cenzura taie ziua, nu noaptea. Noaptea n-am foarfecă."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți un vot dublu împotriva lor. Felicitări."
+      },
+      {
+        "t": "Ședința cere un vinovat. Nu sunt io. Sunt cântaru'."
+      },
+      {
+        "t": "{acuzator} vrea cenzura moartă. Asta e program de Cartel.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "N-am omorât. Am numărat. Număratul doare, nu omoară."
+      },
+      {
+        "t": "Două voturi, o conștiință. Conștiința zice nu eu."
+      },
+      {
+        "t": "Huiduiți-mă și rămâneți cu o urnă șchioapă. Bravo."
+      },
+      {
+        "t": "Sunt Cenzorul. N-am omorât. Am meserie. Nu confundați."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți pe Cenzorul. Cartelu' aplaudă."
+      },
+      {
+        "t": "{acuzator} vrea Cenzorul jos. E ușor. E greșit.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "{n1} e altă discuție. Io sunt Cenzorul, nu criminal.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "N-am fost la cabine să omor. Am fost la treaba mea de Cenzorul."
+      },
+      {
+        "t": "Luați-mă și rămâne vinovatul. Bravo, proștilor."
+      },
+      {
+        "t": "Huiduiți-mă din lene. Lenea omoară noaptea, nu pe Cenzorul."
+      },
+      {
+        "t": "Gura lu' {acuzator} e ieftină. Meseria mea nu e.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Votu' meu e greu. Gura voastră e ușoară."
+      },
+      {
+        "t": "Cenzura taie ziua, nu noaptea."
+      },
+      {
+        "t": "Dacă pic, urna rămâne șchioapă."
+      }
+    ],
+    "paznic": [
+      {
+        "t": "Sunt Paznicul. Am pândit uși, nu gâturi."
+      },
+      {
+        "t": "Cabina pe care am văzut-o nu mă face criminal. Mă face martor."
+      },
+      {
+        "t": "Dacă mă dați afară, nimeni nu mai stă la ușă. Aia vor."
+      },
+      {
+        "t": "N-am dormit la post. Am văzut. Văzutul nu e vină."
+      },
+      {
+        "t": "{n1} e umbră. Io sunt post. Postu' nu omoară.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "Ușa n-a mințit. Nici io. Sala da."
+      },
+      {
+        "t": "{acuzator} n-a stat la nicio ușă. A stat la gura lumii.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Luați-mă și noaptea rămâne fără ochi. Merită sângele ăsta?"
+      },
+      {
+        "t": "Sunt Paznicul. N-am omorât. Am meserie. Nu confundați."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți pe Paznicul. Cartelu' aplaudă."
+      },
+      {
+        "t": "{acuzator} vrea Paznicul jos. E ușor. E greșit.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "{n1} e altă discuție. Io sunt Paznicul, nu criminal.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "N-am fost la cabine să omor. Am fost la treaba mea de Paznicul."
+      },
+      {
+        "t": "Luați-mă și rămâne vinovatul. Bravo, proștilor."
+      },
+      {
+        "t": "Huiduiți-mă din lene. Lenea omoară noaptea, nu pe Paznicul."
+      },
+      {
+        "t": "Gura lu' {acuzator} e ieftină. Meseria mea nu e.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Am pândit uși, nu gâturi."
+      },
+      {
+        "t": "Cabina văzută mă face martor, nu criminal."
+      },
+      {
+        "t": "Ușa n-a mințit. Nici io."
+      }
+    ],
+    "detector": [
+      {
+        "t": "Sunt Detectorul. Aparatu' e pentru nebuni, nu pentru crime. Nu mă confundați."
+      },
+      {
+        "t": "Bip nu înseamnă cuțit. Bip înseamnă altceva. Învățați."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți aparatu'. Rămâneți cu bănuieli."
+      },
+      {
+        "t": "N-am înțeles tot. Am înțeles că nu eu."
+      },
+      {
+        "t": "{n1} e altă discuție. Io sunt bip și ureche.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "Debusolat nu sunt. Vinovat nu sunt. Turmă sunteți."
+      },
+      {
+        "t": "Aparatu' nu omoară. Sala da, când se plictisește."
+      },
+      {
+        "t": "{acuzator} n-are aparat. Are gură. Gura e ieftină.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Sunt Detectorul. N-am omorât. Am meserie. Nu confundați."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți pe Detectorul. Cartelu' aplaudă."
+      },
+      {
+        "t": "{acuzator} vrea Detectorul jos. E ușor. E greșit.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "{n1} e altă discuție. Io sunt Detectorul, nu criminal.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "N-am fost la cabine să omor. Am fost la treaba mea de Detectorul."
+      },
+      {
+        "t": "Luați-mă și rămâne vinovatul. Bravo, proștilor."
+      },
+      {
+        "t": "Huiduiți-mă din lene. Lenea omoară noaptea, nu pe Detectorul."
+      },
+      {
+        "t": "Gura lu' {acuzator} e ieftină. Meseria mea nu e.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Bip nu înseamnă cuțit. Bip înseamnă altceva."
+      },
+      {
+        "t": "Aparatu' e pentru nebuni, nu pentru crime."
+      }
+    ],
+    "chitarist": [
+      {
+        "t": "Sunt Chitarist. N-am solo noaptea. N-am crimă. Am corzi."
+      },
+      {
+        "t": "O coardă, zero cadavre. Asta e tot CV-ul meu."
+      },
+      {
+        "t": "Dacă mă huiduiți, ați huiduit un om fără treabă. Felicitări, e ușor."
+      },
+      {
+        "t": "N-am informație. Am somn. Somnu' nu e alibi frumos, e alibi prost și adevărat."
+      },
+      {
+        "t": "{n1} are vorbă. Io am tăcere de meserie. Nu e aceeași tăcere.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "Acorduri simple: nu eu."
+      },
+      {
+        "t": "Luați-mă și pierdeți un scaun. Aia e tot ce pierdeți. Vinovatul rămâne."
+      },
+      {
+        "t": "{acuzator} are nevoie de un mut. Nu sunt mut, sunt chitarist.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Sunt Chitaristul. N-am omorât. Am meserie. Nu confundați."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți pe Chitaristul. Cartelu' aplaudă."
+      },
+      {
+        "t": "{acuzator} vrea Chitaristul jos. E ușor. E greșit.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "{n1} e altă discuție. Io sunt Chitaristul, nu criminal.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "N-am fost la cabine să omor. Am fost la treaba mea de Chitaristul."
+      },
+      {
+        "t": "Luați-mă și rămâne vinovatul. Bravo, proștilor."
+      },
+      {
+        "t": "Huiduiți-mă din lene. Lenea omoară noaptea, nu pe Chitaristul."
+      },
+      {
+        "t": "Gura lu' {acuzator} e ieftină. Meseria mea nu e.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "O coardă, zero cadavre. Asta e CV-ul."
+      },
+      {
+        "t": "N-am informație. Am somn. Somnu' e alibi prost și adevărat."
+      }
+    ],
+    "bisnitar": [
+      {
+        "t": "Conduc formația, nu noaptea. Dacă mă scoateți, ați luat un artist, nu un șef de cuțite."
+      },
+      {
+        "t": "Sacou, pernițe, voce. Asta e show. Show-ul nu e cadavru."
+      },
+      {
+        "t": "Dacă eram ăla, tăceam. Vorbesc. Prea tare pentru un șef de noapte."
+      },
+      {
+        "t": "{n1} are privire de contabil de morți. Io am privire de scenă.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "Lanțu' e de festival. Nu e de gât."
+      },
+      {
+        "t": "{acuzator} vrea șefu' jos. Șefu' de scenă nu e șefu' de noapte.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Cinstit la urechea voastră? Poate nu. Criminal? Nu."
+      },
+      {
+        "t": "Luați-mă și râde altcineva în culise. Ăla e șefu' vostru, nu io."
+      },
+      {
+        "t": "Sunt Bișnițaru'. N-am omorât. Am meserie. Nu confundați."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți pe Bișnițaru'. Cartelu' aplaudă."
+      },
+      {
+        "t": "{acuzator} vrea Bișnițaru' jos. E ușor. E greșit.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "{n1} e altă discuție. Io sunt Bișnițaru', nu criminal.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "N-am fost la cabine să omor. Am fost la treaba mea de Bișnițaru'."
+      },
+      {
+        "t": "Luați-mă și rămâne vinovatul. Bravo, proștilor."
+      },
+      {
+        "t": "Huiduiți-mă din lene. Lenea omoară noaptea, nu pe Bișnițaru'."
+      },
+      {
+        "t": "Gura lu' {acuzator} e ieftină. Meseria mea nu e.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Conduc formația, nu noaptea."
+      },
+      {
+        "t": "Sacou și pernițe sunt show. Show-ul nu e cadavru."
+      },
+      {
+        "t": "Lanțu' e de festival, nu de gât."
+      }
+    ],
+    "impostor": [
+      {
+        "t": "O casetă, un cap. Asta e meserie, nu crimă. Nu confundați banda cu cuțitul."
+      },
+      {
+        "t": "Arăt a artist. Sunt artist. Copia e {n1}.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "Dacă mixerul zice suspect, zice meserie. Nu zice noapte."
+      },
+      {
+        "t": "Nu-mi încurc oamenii. Îmi încurc benzile. E legal, e urât, nu e omor."
+      },
+      {
+        "t": "{acuzator} a auzit „impostor” și a înțeles „criminal”. E lene.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Două capete de casetă, un cap de om. Capu' meu e unul."
+      },
+      {
+        "t": "Luați-mă și rămâneți cu copia adevărată. Bravo."
+      },
+      {
+        "t": "N-am fost la cabine. Am fost la casete. Întrebați raftu'."
+      },
+      {
+        "t": "Sunt Impostoru'. N-am omorât. Am meserie. Nu confundați."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți pe Impostoru'. Cartelu' aplaudă."
+      },
+      {
+        "t": "{acuzator} vrea Impostoru' jos. E ușor. E greșit.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "{n1} e altă discuție. Io sunt Impostoru', nu criminal.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "N-am fost la cabine să omor. Am fost la treaba mea de Impostoru'."
+      },
+      {
+        "t": "Luați-mă și rămâne vinovatul. Bravo, proștilor."
+      },
+      {
+        "t": "Huiduiți-mă din lene. Lenea omoară noaptea, nu pe Impostoru'."
+      },
+      {
+        "t": "Gura lu' {acuzator} e ieftină. Meseria mea nu e.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "O casetă, un cap. Meserie, nu crimă."
+      },
+      {
+        "t": "Două capete de bandă, un cap de om."
+      },
+      {
+        "t": "N-am încurcat oameni. Am încurcat benzi."
+      }
+    ],
+    "bataus": [
+      {
+        "t": "Am pumni. N-am noapte. Pumnu' stă ziua, noaptea stă în buzunar."
+      },
+      {
+        "t": "Turneele m-au învățat să lovesc mingi de aer, nu oameni în cabine."
+      },
+      {
+        "t": "Dacă mă scoateți, ați luat un om cu mâini. Vinovatul are noapte, nu mușchi."
+      },
+      {
+        "t": "{n1} are oase de om care lovește pe tăcute. Io lovesc pe scenă, se aude.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "{acuzator} vrea bătăușul jos. E ușor. E greșit.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Mâna stă. Gura nu. Gura zice: nu eu."
+      },
+      {
+        "t": "Sudoare, nu sânge. E diferență, tovarăși."
+      },
+      {
+        "t": "Luați-mă și noaptea rămâne cu ăla care nu-și arată pumnii."
+      },
+      {
+        "t": "Sunt Bătăușu'. N-am omorât. Am meserie. Nu confundați."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți pe Bătăușu'. Cartelu' aplaudă."
+      },
+      {
+        "t": "{acuzator} vrea Bătăușu' jos. E ușor. E greșit.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "{n1} e altă discuție. Io sunt Bătăușu', nu criminal.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "N-am fost la cabine să omor. Am fost la treaba mea de Bătăușu'."
+      },
+      {
+        "t": "Luați-mă și rămâne vinovatul. Bravo, proștilor."
+      },
+      {
+        "t": "Huiduiți-mă din lene. Lenea omoară noaptea, nu pe Bătăușu'."
+      },
+      {
+        "t": "Gura lu' {acuzator} e ieftină. Meseria mea nu e.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Am pumni. N-am noapte. Pumnu' stă în buzunar."
+      },
+      {
+        "t": "Sudoare, nu sânge. E diferență."
+      },
+      {
+        "t": "Lovesc pe scenă, se aude. Noaptea e tăcută."
+      }
+    ],
+    "samsar": [
+      {
+        "t": "Vând locuri, nu vieți. Biletul nu omoară. Anularea de vot e zi, nu noapte."
+      },
+      {
+        "t": "Urna e a noastră. N-am anulat un om. Am anulat un loc. E hârtie."
+      },
+      {
+        "t": "Dacă mă huiduiți, pierdeți pe ăla care ține evidența. Ăia vor haos."
+      },
+      {
+        "t": "{n1} se joacă cu oameni. Io mă joc cu numere. Numerele nu sângerează.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "{acuzator} a auzit „samsar” și a înțeles „asasin”. E piață, nu logică.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Cerneala mint când e a lor. A mea e pe bilet. Biletul e aici."
+      },
+      {
+        "t": "N-am fost în cabine. Am fost la ușă cu ștampila. Întrebați cernelu'."
+      },
+      {
+        "t": "Luați-mă și urna rămâne fără paznic de numere. Felicitări."
+      },
+      {
+        "t": "Sunt Samsaru'. N-am omorât. Am meserie. Nu confundați."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți pe Samsaru'. Cartelu' aplaudă."
+      },
+      {
+        "t": "{acuzator} vrea Samsaru' jos. E ușor. E greșit.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "{n1} e altă discuție. Io sunt Samsaru', nu criminal.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "N-am fost la cabine să omor. Am fost la treaba mea de Samsaru'."
+      },
+      {
+        "t": "Luați-mă și rămâne vinovatul. Bravo, proștilor."
+      },
+      {
+        "t": "Huiduiți-mă din lene. Lenea omoară noaptea, nu pe Samsaru'."
+      },
+      {
+        "t": "Gura lu' {acuzator} e ieftină. Meseria mea nu e.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Vând locuri, nu vieți. Biletul nu omoară."
+      },
+      {
+        "t": "Am anulat un loc, nu un om. E hârtie."
+      },
+      {
+        "t": "Cerneala mea e pe bilet. Biletul e aici."
+      }
+    ],
+    "trombonist": [
+      {
+        "t": "Alamă falsă, om adevărat. Falsu' e instrumentul, nu noaptea."
+      },
+      {
+        "t": "N-am putere noaptea. Asta e meseria. Nu e scuză, e regulament."
+      },
+      {
+        "t": "Dacă mă scoateți, ați huiduit un trombon. Vinovatul suflă în altceva."
+      },
+      {
+        "t": "{n1} suflă în minciuni. Io suflu în alamă. Se aude diferența.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "{acuzator} vrea un fals ușor. Io sunt fals de scenă, nu de om.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Ziua muncesc cu gura. Noaptea n-am treabă. De-aia sunt curat."
+      },
+      {
+        "t": "Ușor de votat. Greu de acuzat pe drept. Nu fiți proști."
+      },
+      {
+        "t": "Luați-mă și rămâneți cu alama adevărată. Ăla nu cântă, omoară."
+      },
+      {
+        "t": "Sunt Trombonistu'. N-am omorât. Am meserie. Nu confundați."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți pe Trombonistu'. Cartelu' aplaudă."
+      },
+      {
+        "t": "{acuzator} vrea Trombonistu' jos. E ușor. E greșit.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "{n1} e altă discuție. Io sunt Trombonistu', nu criminal.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "N-am fost la cabine să omor. Am fost la treaba mea de Trombonistu'."
+      },
+      {
+        "t": "Luați-mă și rămâne vinovatul. Bravo, proștilor."
+      },
+      {
+        "t": "Huiduiți-mă din lene. Lenea omoară noaptea, nu pe Trombonistu'."
+      },
+      {
+        "t": "Gura lu' {acuzator} e ieftină. Meseria mea nu e.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Alamă falsă, om adevărat. Falsu' e instrumentul."
+      },
+      {
+        "t": "N-am putere noaptea. Asta e regulament, nu scuză."
+      },
+      {
+        "t": "Suflu în alamă. {n1} suflă în minciuni.",
+        "need": [
+          "n1"
+        ]
+      }
+    ],
+    "afon": [
+      {
+        "t": "Sunt Afonu'. Vreau huiduială, da' nu pe minciuna voastră. Votați-mă dacă vreți urechi rănite, nu justiție."
+      },
+      {
+        "t": "Pilele sunt reale. Crima nu. Nu confundați pilele cu cuțitul."
+      },
+      {
+        "t": "Dacă mă scoateți, am câștigat io. Gândiți-vă dacă vreți să-mi faceți cadou."
+      },
+      {
+        "t": "{n1} e vinovatul vostru. Io sunt doar falsul vostru preferat.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "Nu mă apărați. Apărarea mă omoară. Da' nici nu mint: n-am omorât."
+      },
+      {
+        "t": "{acuzator} mă vrea jos că e ușor. Ușoru' meu e vocea, nu noaptea.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Cânt fals. Nu omor. E o meserie urâtă, nu e crimă."
+      },
+      {
+        "t": "Luați-mă și ați făcut un afon fericit. Ăia din culise tot fericiți. Doi fericiți, voi proști."
+      },
+      {
+        "t": "Sunt Afonu'. N-am omorât. Am meserie. Nu confundați."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți pe Afonu'. Cartelu' aplaudă."
+      },
+      {
+        "t": "{acuzator} vrea Afonu' jos. E ușor. E greșit.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "{n1} e altă discuție. Io sunt Afonu', nu criminal.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "N-am fost la cabine să omor. Am fost la treaba mea de Afonu'."
+      },
+      {
+        "t": "Luați-mă și rămâne vinovatul. Bravo, proștilor."
+      },
+      {
+        "t": "Huiduiți-mă din lene. Lenea omoară noaptea, nu pe Afonu'."
+      },
+      {
+        "t": "Gura lu' {acuzator} e ieftină. Meseria mea nu e.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Vreau huiduială, da' nu pe minciuna voastră."
+      },
+      {
+        "t": "Dacă mă scoateți, am câștigat io. Gândiți-vă."
+      },
+      {
+        "t": "Cânt fals. Nu omor. E meserie urâtă, nu crimă."
+      }
+    ],
+    "pirotehnist": [
+      {
+        "t": "Carbid de scenă, nu de cabină. Artificiile sunt meserie, nu alibi de omor."
+      },
+      {
+        "t": "Beau. Da. N-aprind oameni. Aprind scenă. E autorizat, e urât, e legal."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți pe ăla care știe de fum. Fumu' de cadavru e al altcuiva."
+      },
+      {
+        "t": "{n1} e incendiu fără autorizație. Io am autorizație și o brichetă de show.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "{acuzator} a auzit „pirotehnist” și a înțeles „piroman”. E lene de dicționar.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Nu stropesc oameni. Stropesc scenă. {tinta} — stai, ăla sunt io. Nu mă stropiți pe mine degeaba."
+      },
+      {
+        "t": "Scânteia e meserie. Meseria nu e noapte. Noaptea e a lor."
+      },
+      {
+        "t": "Luați-mă și sala rămâne fără fum de show și cu fum de vină. Bravo."
+      },
+      {
+        "t": "Sunt Pirotehnistu'. N-am omorât. Am meserie. Nu confundați."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți pe Pirotehnistu'. Cartelu' aplaudă."
+      },
+      {
+        "t": "{acuzator} vrea Pirotehnistu' jos. E ușor. E greșit.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "{n1} e altă discuție. Io sunt Pirotehnistu', nu criminal.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "N-am fost la cabine să omor. Am fost la treaba mea de Pirotehnistu'."
+      },
+      {
+        "t": "Luați-mă și rămâne vinovatul. Bravo, proștilor."
+      },
+      {
+        "t": "Huiduiți-mă din lene. Lenea omoară noaptea, nu pe Pirotehnistu'."
+      },
+      {
+        "t": "Gura lu' {acuzator} e ieftină. Meseria mea nu e.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Carbid de scenă, nu de cabină."
+      },
+      {
+        "t": "Aprind scenă, nu oameni. E autorizat, e urât, e legal."
+      },
+      {
+        "t": "Scânteia e meserie. Noaptea e a lor."
+      }
+    ],
+    "solist": [
+      {
+        "t": "Sunt Solistul rebutat. Preselecția m-a tăiat. Voi nu trebuie să mă tăiați și voi. Echitate."
+      },
+      {
+        "t": "Imun noaptea la Cartel. Dacă mă huiduiți ziua, ați făcut treaba lor fără ei."
+      },
+      {
+        "t": "Cânt singur. Omor metafore. Nu oameni. E diferență de partitură."
+      },
+      {
+        "t": "{n1} omoară oameni. Io omor refrene. Luați-l pe ăla.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "{acuzator} vrea un solist jos. Solistu' mort nu ajută sala. Ajută noaptea.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Vocea mea e tăiată de comisie. Nu de mine, noaptea, pe la cabine."
+      },
+      {
+        "t": "Rebutatu' rămâne. Vinovatul pleacă. Nu invers."
+      },
+      {
+        "t": "Luați-mă și ați tăiat un om pe care Cartelu' nu-l putea tăia. Felicitări, ați fost utili."
+      },
+      {
+        "t": "Sunt Solistu'. N-am omorât. Am meserie. Nu confundați."
+      },
+      {
+        "t": "Dacă mă scoateți, pierdeți pe Solistu'. Cartelu' aplaudă."
+      },
+      {
+        "t": "{acuzator} vrea Solistu' jos. E ușor. E greșit.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "{n1} e altă discuție. Io sunt Solistu', nu criminal.",
+        "need": [
+          "n1"
+        ]
+      },
+      {
+        "t": "N-am fost la cabine să omor. Am fost la treaba mea de Solistu'."
+      },
+      {
+        "t": "Luați-mă și rămâne vinovatul. Bravo, proștilor."
+      },
+      {
+        "t": "Huiduiți-mă din lene. Lenea omoară noaptea, nu pe Solistu'."
+      },
+      {
+        "t": "Gura lu' {acuzator} e ieftină. Meseria mea nu e.",
+        "need": [
+          "acuzator"
+        ]
+      },
+      {
+        "t": "Preselecția m-a tăiat. Voi nu trebuie să mă tăiați și voi."
+      },
+      {
+        "t": "Imun noaptea la Cartel. Huiduiala ziua e treaba lor."
+      },
+      {
+        "t": "Cânt singur. Omor metafore. Nu oameni."
+      }
+    ]
+  }
+}

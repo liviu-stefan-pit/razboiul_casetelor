@@ -16,12 +16,15 @@ function reactionDelayMs(persona, rng) {
   return Math.max(300, Math.min(8000, Math.floor(mid + (rng() - 0.5) * jitter * 2)));
 }
 
-function canReact(state, bot, now, config) {
+function canReact(state, bot, now, config, opts = {}) {
   const mem = ensurePlayerMemory(bot);
   const cfg = (config && config.botChat) || {};
-  const maxPerDay = cfg.maxReactPerDay != null ? cfg.maxReactPerDay : 2;
+  const maxPerDay = cfg.maxReactPerDay != null ? cfg.maxReactPerDay : 3;
   if ((mem.reactsToday || 0) >= maxPerDay) return false;
-  if (mem.lastReactAt && now - mem.lastReactAt < 8000) return false;
+  const cooldown = opts.addressed
+    ? (cfg.addressedCooldownMs != null ? cfg.addressedCooldownMs : 4000)
+    : 8000;
+  if (mem.lastReactAt && now - mem.lastReactAt < cooldown) return false;
   return true;
 }
 
@@ -62,6 +65,9 @@ function pickTrigger(bot, classified, msg, state) {
   }
   if (me && intent === 'defend') {
     return { kind: 'defended', score: persona.loyalty * 0.3, speakerId: msg.fromId };
+  }
+  if (me) {
+    return { kind: 'addressed', score: 0.7, speakerId: msg.fromId };
   }
 
   if ((intent === 'accuse' || intent === 'vote_pressure') && targets.length) {
@@ -112,7 +118,7 @@ function pickTrigger(bot, classified, msg, state) {
 
 function collectReactions(state, msg, rng, config, opts = {}) {
   if (!msg || (msg.channel && msg.channel !== 'public')) return [];
-  if (state.phase && state.phase !== 'day') return [];
+  if (state.phase && state.phase !== 'day' && state.phase !== 'defense') return [];
   const classified = msg.classified || classifyMessage(msg, state.players);
   const chain = !!opts.chain;
   const onlyCounter = !!opts.onlyCounterSwear;
@@ -124,11 +130,11 @@ function collectReactions(state, msg, rng, config, opts = {}) {
 
   for (const bot of state.players || []) {
     if (!bot.isBot || !bot.alive || bot.id === msg.fromId) continue;
-    if (!canReact(state, bot, now, config)) continue;
     const trigger = pickTrigger(bot, classified, msg, state);
     if (!trigger) continue;
     if (chain && trigger.kind !== 'insulted') continue;
     if (onlyCounter && trigger.kind !== 'insulted') continue;
+    if (!canReact(state, bot, now, config, { addressed: trigger.kind === 'addressed' })) continue;
     if (rng() >= trigger.score * reactChance) continue;
     scored.push({
       botId: bot.id,

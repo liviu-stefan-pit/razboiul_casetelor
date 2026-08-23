@@ -2,13 +2,14 @@
 
 const { getRole } = require('./roles');
 const { shuffle } = require('./roleAssignment');
-const { tallyVotes } = require('./dayResolver');
-const { runBotChatWave } = require('./botChat');
-const { suspicionScore, weightedPick } = require('./botMemory');
+const { tallyVotes, peekLynchTarget } = require('./dayResolver');
+const { runBotChatWave, maybeBotLine } = require('./botChat');
+const { pushChat } = require('./gameState');
+const { noteChat, suspicionScore, weightedPick, lastAccuser } = require('./botMemory');
 const { pickBeliefTarget } = require('./botBelief');
 const { getPersona } = require('./botPersona');
 const { runReactionsSync } = require('./botReact');
-const { lastAccuser } = require('./botMemory');
+const { resetDefenseSwings, planDefenseVoteSwings, applyVoteSwing } = require('./defenseVotes');
 
 function pick(list, rng) {
   if (!list || list.length === 0) return null;
@@ -190,11 +191,11 @@ function voteLeaderId(state) {
   return null;
 }
 
-function applyBotVotes(state, rng) {
+function applyBotVotes(state, rng, opts = {}) {
   const bots = shuffle(state.players.filter((p) => p.isBot && p.alive), rng);
   for (const bot of bots) {
     const roll = rng();
-    if (roll < 0.1) continue;
+    if (!opts.force && roll < 0.1) continue;
     let others = state.players.filter((p) => p.alive && p.id !== bot.id);
     if (others.length === 0) continue;
     const knowledge = (bot.memory && bot.memory.knowledge) || {};
@@ -225,11 +226,47 @@ function applyBotVotes(state, rng) {
   }
 }
 
+function applyDefenseChat(state, rng, config = {}) {
+  const accused = peekLynchTarget(state, state.votes);
+  if (!accused) return [];
+  state.phase = 'defense';
+  state.defenseTargetId = accused.id;
+  resetDefenseSwings(state);
+  const messages = [];
+  function speak(bot, force) {
+    const msg = maybeBotLine(state, bot, rng, config, 'defense', {
+      force: !!force,
+      mode: 'defense',
+    });
+    if (!msg) return;
+    pushChat(state, msg);
+    noteChat(state, msg);
+    messages.push(msg);
+    for (const swing of planDefenseVoteSwings(state, msg, rng, config)) {
+      applyVoteSwing(state, swing);
+    }
+  }
+  if (accused.isBot) speak(accused, true);
+  const others = shuffle(state.players.filter((p) => p.isBot && p.alive && p.id !== accused.id), rng);
+  const n = Math.min(others.length, 3 + Math.floor(rng() * 3));
+  for (let i = 0; i < n; i++) speak(others[i], rng() < 0.6);
+  const extra = runReactionsSync(state, messages, rng, config);
+  for (const msg of extra) {
+    for (const swing of planDefenseVoteSwings(state, msg, rng, config)) {
+      applyVoteSwing(state, swing);
+    }
+  }
+  state.defenseTargetId = null;
+  state.phase = 'day';
+  return messages.concat(extra);
+}
+
 module.exports = {
   chooseNightAction,
   applyBotNightActions,
   applyBotDayChat,
   applyBotVotes,
+  applyDefenseChat,
   followGodfatherTarget,
   voteLeaderId,
 };

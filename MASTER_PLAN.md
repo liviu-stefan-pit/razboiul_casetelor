@@ -1,6 +1,6 @@
 # Master Plan — Războiul Casetelor
 
-Implementare pe **7 faze**. Fiecare fază = un chat nou. Copiază promptul fazei respective. Agentul citește `SPEC.md` + acest fișier, implementează **doar** faza curentă, apoi actualizează secțiunile de mai jos.
+Implementare pe **fazele 1–7** (plus inserțiile 4.5 și 4.6). Fiecare fază = un chat nou. Copiază promptul fazei respective. Agentul citește `SPEC.md` + acest fișier, implementează **doar** faza curentă, apoi actualizează secțiunile de mai jos.
 
 **Implementation language:** English only for agents — code, comments, tests, commit messages, journal entries, and remaining phase prompts. Player-facing game text (chat templates, event journal, UI copy) stays Romanian. Do not write implementation prompts or code comments in Romanian.
 
@@ -8,7 +8,7 @@ Implementare pe **7 faze**. Fiecare fază = un chat nou. Copiază promptul fazei
 - [`SPEC.md`](SPEC.md) — sursa de adevăr tehnică
 - [`Plan Implementare Joc Deduction 80s.md`](Plan%20Implementare%20Joc%20Deduction%2080s.md) — ton, umor, machete UI (referință)
 
-**Stack:** Node.js + Express + Socket.io + HTML/CSS/JS vanilla. Teste: `node --test` + `test/simulate.js`.
+**Stack:** Node.js + Express + Socket.io + HTML/CSS/JS vanilla (LAN, fazele 1–6). Faza 7 adaugă calea Vercel: HTTP API + Upstash Redis + Pusher, fără Socket.io pe serverless. Teste: `node --test` + `test/simulate.js`.
 
 ---
 
@@ -17,8 +17,8 @@ Implementare pe **7 faze**. Fiecare fază = un chat nou. Copiază promptul fazei
 | Câmp | Valoare |
 |------|---------|
 | **Fază următoare** | Faza 5 |
-| **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3, Faza 4, Faza 4.5, Faza 4.6 |
-| **Ce merge deja** | Lobby + roles + game loop + bots + socket protocol + **full phone UI** + working TV + **template chat with intent, personas, belief/heat, delayed reactions, messy typing**. 500-game simulator. `npm test` passes. |
+| **Ultimele faze DONE** | Faza 1, Faza 2, Faza 3, Faza 4, Faza 4.5, Faza 4.6, Faza 4.7 |
+| **Ce merge deja** | Lobby + roles + game loop + bots + socket protocol + **full phone UI** + working TV + **template chat with intent, personas, belief/heat, delayed reactions, messy typing, room topic, same-day stance**. 500-game simulator. `npm test` passes. |
 | **Cum se pornește** | `npm install && node server.js` — TV: `http://localhost:3000/tv.html`; telefon: QR sau `http://<IP>:3000/mobile.html`; teste: `npm test` |
 | **Proiect complet** | Nu |
 
@@ -32,8 +32,10 @@ Implementare pe **7 faze**. Fiecare fază = un chat nou. Copiază promptul fazei
 | **După Faza 4** | **Testul real:** meci întreg 1 om + 19 boți. Ritmul (60s/120s), butoane cu o mână, boți credibili, buguri de UI/logică. |
 | **După Faza 4.5** | Chatul botilor: nume prescurtate / injurături, reacție când ești acuzat, replici cu info de noapte. Parserul recunoaște `gina`, `basista`, typo-uri. Nu toți boții vorbesc odată. |
 | **After Phase 4.6** | Bots wait, react, swear back, defend or agree; they remember accusations and shift night targets. Chat has more variety and small typos. |
+| **After Phase 4.7** | Day chat stays on the same name after an accusation; naming a bot gets a reply; defense lines name the accused, not last night’s target. |
 | **După Faza 5** | Senzație TV de la ~3 m, tranziții zi/noapte, lizibilitate. |
 | **După Faza 6** | Repetiție generală înainte de petrecere + rematch + AFK. |
+| **After Phase 7** | Create a room on the deployed URL from a laptop (TV), scan the QR on phones, play a full 1-human + 19-bot match from another network. A second room must not share state. LAN `node server.js` still works. |
 
 ---
 
@@ -152,6 +154,30 @@ Average length: **7.35 days**. No main faction over ~55%. No balance tweak neede
 Deviation from the plan:
 - `suspicionScore` wraps heat + votes + night knowledge only (not raw faction priors), so a defend line still scores 0.
 - Town talk-rate test band widened to 8–50% / info ≥30% because persona talkativeness scales wave chance.
+
+### Phase 4.7 (2026-08-23)
+- Room topic + same-day stance: after an accuse/defend/vote_pressure line, later waves use that person as `{n1}` unless 25% noise or a contrarian switches.
+- Wave pools pick a stance bucket (`open` / `accuse` / `defend` / `reply` / `pressure` / `haos`) instead of one flat grab-bag. Wave 1 can answer `{vorbitor}`.
+- Named bots reply (`addressed` trigger, score 0.7). `maxReactPerDay` 3; addressed cooldown 4s. Insult/accuse paths unchanged.
+- Defense `{tinta}` and the self vs attack pool use `defenseTargetId`, not last night’s target.
+- Tests: `test/botTopic.test.js`; `test/botReact.test.js` addressed + insult; views omit `topic` / `stance`. `npm test`: 100/100. Simulator `node test/simulate.js 500` (seed `19800823`):
+
+| Winner | Games | Rate | Phase 4.6 (500) |
+|--------|-------|------|-----------------|
+| brigada | 58 | 11.6% | 14.2% |
+| cartel | 265 | 53.0% | 53.0% |
+| solist | 148 | 29.6% | 25.6% |
+| pirotehnist | 26 | 5.2% | 7.0% |
+| afon | 129 | 25.8% | 28.2% |
+| draw | 3 | 0.6% | 0.2% |
+
+Average length: **7.56 days**. No main faction over ~55%. No balance tweak needed.
+
+Deviation from the plan:
+- Rare `haos` (8%) is appended after the bucket, not mixed into the opening pool.
+- Stance is written for any speaker (human or bot) so a player accusation also pins later bot lines.
+
+Chat packs doubled again after 4.7 (`scripts/botChatPack3.js`): swears 1059, general 1028, defense 416, each role 160. Validator floors: swears ≥1000, general ≥960, defense ≥320 / role ≥16, each role ≥160.
 
 ---
 
@@ -360,6 +386,41 @@ At the end: update MASTER_PLAN.md — Phase 4.6 DONE, English journal with the w
 
 ---
 
+## Phase 4.7 — Bots that stay on the conversation
+
+**Status:** DONE
+
+**Goal:** Day waves stay on the current debate so bots sometimes answer each other and the human. Algorithms only — no LLM. Do not renumber Phases 5 and 6.
+
+**Acceptance criteria:**
+- [x] Room topic from accuse / defend / vote_pressure; same-day stance on the speaker
+- [x] `{n1}` prefers stance, then topic, then vote leader; ~25% noise
+- [x] Wave pools pick a stance bucket; wave 1 can address `{vorbitor}`
+- [x] Named bots reply (`addressed`); `maxReactPerDay` 3; addressed cooldown 4s
+- [x] Defense `{tinta}` is the lynch candidate
+- [x] Views never leak `topic` / `stance`
+- [x] `npm test` passes; `node test/simulate.js 500` journaled; no main faction over ~55%
+
+### Copy-paste prompt (Phase 4.7)
+
+```text
+Read SPEC.md and MASTER_PLAN.md. Implement ONLY Phase 4.7 (bots that stay on the conversation). Do not renumber Phases 5 and 6.
+
+Implementation language: English for code, comments, tests, commit message, and the journal. Player-facing chat templates stay Romanian. Algorithms only — no LLM. Do not regenerate chat packs unless a bucket is empty after canFill.
+
+- src/botMemory.js: after classifyMessage in noteChat, set state.botMemory.topic { subjectId, speakerId, kind: 'accuse'|'defend', day } when intent is accuse / vote_pressure / defend and there is a living target. Clear topic on a new day. When a speaker emits accuse/defend, store player.memory.stance { targetId, kind, day }.
+- src/botChat.js buildContext: {n1} = own stance target, else today's topic subject, else {lider}, else pickNames. Keep ~25% beliefNoise. {n2} from pickNames excluding {n1}. Contrarian personas may drop stance.
+- collectCandidates picks a stance bucket first (open / accuse / defend / reply / pressure / haos / self_defend) from persona + topic + stance, then draws only from that bucket. Wave 0 without a topic stays opening/bocet. Wave 1 with a last speaker: ~40% agree/disagree/question with {vorbitor}. Clown/afon may still haos.
+- src/botReact.js: addressed trigger when the bot is named and the line is not already insult/accuse. Score ~0.7. Categories: question, agree, short, scold. game_config: maxReactPerDay 3, addressedCooldownMs 4000 (named replies ignore the 8s cooldown). Still max 4 reactors per message. Insult/accuse/defend triggers keep priority.
+- Defense: if phase/mode is defense, {tinta} = defenseTargetId. collectDefenseCandidates uses defenseTargetId === bot.id for the self vs attack pool.
+- Views omit topic / stance (they live on botMemory / player.memory, already stripped).
+- Tests: test/botTopic.test.js (accusation of X → later n1 is X; bot who accused X names X again; defense names the lynch candidate). Extend test/botReact.test.js for addressed vs insult. Views leak-free. Then node test/simulate.js 500 (seed 19800823). Tune only if a faction exceeds ~55%.
+
+At the end: update MASTER_PLAN.md — Phase 4.7 DONE, English journal with the win table, current state next = 5.
+```
+
+---
+
 ## Phase 5 — Retro '80 TV look + mobile polish
 
 **Status:** PENDING
@@ -420,7 +481,132 @@ Implementation language: English for code, comments, tests, commit message, and 
 
 Acceptance: `npm test` and the simulator pass; two matches in a row without a restart; README is enough to start the game at a party without opening the code.
 
-At the end: update MASTER_PLAN.md — mark Phase 6 DONE, project complete = Yes, list remaining known bugs. Commit: "Phase 6: robustness, debug tools, README".
+At the end: update MASTER_PLAN.md — mark Phase 6 DONE, LAN project complete = Yes, next phase = 7, list remaining known bugs. Commit: "Phase 6: robustness, debug tools, README".
+```
+
+---
+
+## Phase 7 — Vercel hosting, multi-room, host-as-TV
+
+**Status:** PENDING
+
+**Goal:** Anyone on the internet can host a game from a laptop (TV) and play from phones, without LAN. Multiple rooms run at once. Game rules, bots, names, and phase timings stay the same. The existing `node server.js` LAN path must keep working.
+
+**Why this is a new architecture (do not put Socket.io on Vercel):**
+- Today [`server.js`](server.js) holds **one** `createGameState()` in process memory. [`src/phaseMachine.js`](src/phaseMachine.js) drives night/day/chat with in-process `setTimeout`. Socket.io uses the default in-memory adapter. [`state.tvSockets`](src/socketHandlers.js) is a process-local `Set`. QR/join URL is a LAN IP computed once at boot.
+- Vercel Functions are request-scoped, can freeze or die, and do not host a long-lived Socket.io process. Timers, sticky sockets, and in-memory rooms will not survive.
+
+**Chosen stack (do not substitute without updating this plan):**
+- **Upstash Redis** — room state (`room:{code}` JSON) + short lock (`lock:{code}`).
+- **Pusher Channels** — server→client fan-out (`phaseChange`, public `chatBroadcast`, invalidate/view hints). Private channels for per-player `stateUpdate` / `privateMessage` and the TV view.
+- **Vercel serverless HTTP** — all client→server mutations (`createRoom`, `join`, `startGame`, `nightAction`, `vote`, `chatMessage`, `tick`, Pusher auth).
+- **TV (and phones as backup) call `tick`** about once per second. The server is authoritative: only advance a phase or fire a chat wave when `Date.now() >= endsAt` / `fireAt`. No in-process `setTimeout` on Vercel.
+- **Local LAN adapter:** `REALTIME=memory` (default) keeps Express + Socket.io + one in-memory room map so parties still run with `npm start`.
+
+**Acceptance criteria:**
+- [ ] Landing page offers Create Room (TV) and Join Room (phone); no more auto-redirect that skips the choice
+- [ ] Create Room makes a unique 4-character code, opens `tv.html?room=CODE`, QR points at `https://<PUBLIC_URL>/mobile.html?room=CODE`
+- [ ] Host phone joins the same room as a normal player; only the TV can Start
+- [ ] Two concurrent rooms never share players, chat, votes, or bots
+- [ ] START still pads to 20 bots, unique names from `names.json`, 60s night / 120s day, existing bot chat/vote behavior
+- [ ] Dead players still get full spectator transparency
+- [ ] `vercel.json` + `.env.example` exist; `npm test` still passes without Redis/Pusher
+- [ ] `npm start` still runs a LAN game (memory adapter)
+
+### Files to create
+
+| File | Role |
+|------|------|
+| [`src/rooms.js`](src/rooms.js) | Room codes, `createRoom`, `getRoom`, `list` helpers. Code alphabet without `0/O/1/I` (e.g. `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`). Retry on collision. |
+| [`src/store/roomStore.js`](src/store/roomStore.js) | Interface: `load(code)`, `save(code, state)`, `withLock(code, fn)`. Memory implementation for tests + LAN. |
+| [`src/store/redisStore.js`](src/store/redisStore.js) | Upstash REST/SDK implementation. JSON snapshot per room. TTL: 6h idle or gameover + 1h. Optimistic lock or Redis `SET NX` lock around mutations. |
+| [`src/realtime/bus.js`](src/realtime/bus.js) | Interface: `publish(channel, event, payload)`, optional subscribe for LAN. |
+| [`src/realtime/memoryBus.js`](src/realtime/memoryBus.js) | Bridges to existing Socket.io emits (LAN). |
+| [`src/realtime/pusherBus.js`](src/realtime/pusherBus.js) | Pusher trigger from serverless. |
+| [`src/httpHandlers.js`](src/httpHandlers.js) | Pure request handlers used by both Express (LAN) and Vercel `/api/*`. Load room → mutate via existing `gameState` / `phaseMachine` functions → save → publish views. |
+| [`src/tick.js`](src/tick.js) | Idempotent due-work: chat waves (`fireAt`), bot vote window, phase `endsAt`, resolve linger. Replace live `setTimeout` chains in `createPhaseRuntime` with **scheduled jobs stored on the room** (`state.schedule = [{ kind, fireAt, ... }]`). |
+| [`api/room.js`](api/room.js) | `POST` create room; `GET ?code=` lobby meta (exists, phase, player count). |
+| [`api/join.js`](api/join.js) | Join / reconnect with `{ room, name?, playerId? }`. |
+| [`api/action.js`](api/action.js) | `startGame`, `nightAction`, `vote`, `chatMessage`. |
+| [`api/tick.js`](api/tick.js) | Process due schedule for a room. |
+| [`api/view.js`](api/view.js) | `GET` filtered `buildPlayerView` / `buildTvView` (resync). |
+| [`api/pusher-auth.js`](api/pusher-auth.js) | Authorize `private-player-{id}` and `private-tv-{code}`. |
+| [`.env.example`](.env.example) | `PUBLIC_URL`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `PUSHER_APP_ID`, `PUSHER_KEY`, `PUSHER_SECRET`, `PUSHER_CLUSTER`, `REALTIME=memory\|pusher`. |
+| [`vercel.json`](vercel.json) | Static `public/`; Node 20; `/api/*` functions; no rewrite that swallows `tv.html` / `mobile.html`. |
+
+### Files to modify
+
+| File | Change |
+|------|--------|
+| [`public/index.html`](public/index.html) | Stop UA auto-redirect. Romanian UI: **Creează o sală (TV)** and **Intră în sală (telefon)** + 4-char code field. Create → `POST /api/room` → `tv.html?room=CODE`. Join → `mobile.html?room=CODE`. |
+| [`public/tv.html`](public/tv.html) + [`public/js/tv_app.js`](public/js/tv_app.js) | Read `?room=`. Show the code large. QR = `{PUBLIC_URL}/mobile.html?room=CODE` (regenerate on the server per room, not LAN IP). Subscribe to Pusher (or Socket.io in memory mode). Poll `tick` ~1s while a game is running. START still TV-only; send `room` + host token from create. |
+| [`public/mobile.html`](public/mobile.html) + [`public/js/mobile_app.js`](public/js/mobile_app.js) | Read `?room=` (and optional manual code). `localStorage` key **`playerId:{room}`** so rooms do not reuse slots. Same join/night/vote/chat UI. Host's phone is a normal player. |
+| [`public/js/realtimeClient.js`](public/js/realtimeClient.js) | **Create.** Thin client: Socket.io when `window.__realtime === 'socket'` (LAN); Pusher + HTTP POST when `'pusher'`. Keep event names (`stateUpdate`, `phaseChange`, `chatBroadcast`, `privateMessage`, `gameOver`, `error`). |
+| [`src/gameState.js`](src/gameState.js) | Add `roomCode`, `hostToken`, `schedule[]`. `tvSockets` Set cannot live in Redis — store `tvIds[]` (tokens), not Node socket objects. `JSON.parse/stringify` must survive a Redis round-trip (no `Set` / functions). |
+| [`src/phaseMachine.js`](src/phaseMachine.js) | Split **pure transitions** (`enterNight`, `enterDay`, `completeNight`, `completeDay`, enqueue chat waves / bot votes) from the live timer loop. Live LAN may still use `setTimeout` as a convenience that calls the same `tick(state, now)`. Vercel uses HTTP `tick` only. |
+| [`src/socketHandlers.js`](src/socketHandlers.js) | Resolve room from handshake/query `room`. One Socket.io namespace or `socket.join(code)` per room. `startGame` allowed if the socket is that room's TV. Views include `roomCode` + join URL with `?room=`. |
+| [`server.js`](server.js) | Memory store + in-memory room map. LAN QR becomes `http://<ip>:<port>/mobile.html?room=CODE` after the first room is created (or a default local room `LOCL` for backward smoke tests). Serve `PUBLIC_URL` from env when set. Mount the same `/api/*` handlers as Vercel so clients share one protocol. |
+| [`src/socketHandlers.js`](src/socketHandlers.js) `buildTvView` | `joinUrl` / `qrDataUrl` per room, not boot-time globals. |
+| [`package.json`](package.json) | Optional deps: `pusher`, `@upstash/redis`. Scripts unchanged (`start`, `test`). |
+| [`README.md`](README.md) | How to create/join a cloud room + required Vercel env vars. LAN start still documented. |
+| [`test/`](test/) | `test/rooms.test.js` (codes, collision, isolation). `test/tick.test.js` (idempotent phase/chat jobs). Existing engine tests stay Redis-free. |
+
+### Do not change (mechanics)
+
+- Role deck, night order, votes, win conditions, bot chat packs, personas, beliefs.
+- Durations: night 60s, day 120s, bot vote window from config, ~30% talk chance (existing `botChat` knobs).
+- Spectator sees all 20 roles. Living players do not get others' secrets.
+- Headless `runHeadlessGame` / `test/simulate.js` stay in-process and ignore rooms.
+
+### Execution order (implement in this sequence)
+
+1. **Serialize + tick extract** — Make game state JSON-safe; move due-work into `tick(state, now, rng)`. Prove with unit tests that a night/day still completes when `tick` is called at `endsAt` (no `setTimeout`).
+2. **In-memory multi-room** — `rooms[code] = { state, hostToken }`. LAN Socket.io joins a room. Two `socketClient` tests in parallel rooms must not leak.
+3. **Landing + query params** — index / tv / mobile flow with `?room=`. QR URL includes the room. Scope `playerId` per room.
+4. **HTTP handlers** — Express mounts `/api/*` that call `httpHandlers`. Clients can use HTTP even on LAN (Socket.io remains a bus).
+5. **Redis store + Pusher bus** — behind `REALTIME=pusher`. Document env. Vercel functions are thin wrappers around `httpHandlers`.
+6. **vercel.json + .env.example + README** — deploy smoke: create room, second browser joins, START, one night+day.
+
+**Pusher channel map:**
+- `room-{code}` — public: `phaseChange`, public chat line, `{ type: 'dirty' }` so clients refetch if a private push is missed.
+- `private-tv-{code}` — `buildTvView` (no living secret roles).
+- `private-player-{playerId}` — that player's `buildPlayerView` + `privateMessage`.
+- Never publish the raw room state.
+
+**Host / TV flow (player-facing copy stays Romanian):**
+1. Laptop opens `/` → Creează o sală → server returns `{ room, hostToken }` → redirect `tv.html?room=CODE` (store `hostToken` in `sessionStorage`).
+2. TV shows code + QR → `https://<PUBLIC_URL>/mobile.html?room=CODE`.
+3. Host and players open that URL on phones (or type the code on `/`). Host phone is not a second TV.
+4. TV START → bots fill to 20, roles assign, night begins. Same as today.
+
+**Security (minimum):**
+- Room code is the join capability (party game, not a bank).
+- `hostToken` required for Start / rematch (if rematch already exists from Phase 6).
+- `playerId` issued by the server; clients cannot invent another player's id to steal a view (check token or signed cookie on `view` + Pusher auth).
+- Validate every payload; a bad client must not crash a function or corrupt another room.
+
+**Out of scope for Phase 7:** Phase 5 CSS, Phase 6 AFK/debug (unless already DONE), LLM chat, auth accounts, matchmaking lobby beyond the 4-char code.
+
+### Copy-paste prompt (Phase 7)
+
+```text
+Read SPEC.md and MASTER_PLAN.md. Implement ONLY Phase 7 (Vercel hosting, multi-room, host-as-TV). Do not implement Phase 5 CSS or Phase 6 features unless they are already DONE. Do not renumber earlier phases.
+
+Implementation language: English for code, comments, tests, commit message, and the journal. Player-facing UI copy stays Romanian.
+
+Context: the app is a single in-memory Socket.io process (server.js + createGameState + setTimeout phase machine + LAN QR). That cannot run on Vercel. Follow the Phase 7 architecture in MASTER_PLAN.md exactly:
+
+- Stack: Upstash Redis (room JSON + lock), Pusher Channels (server→client), Vercel HTTP APIs (client→server), TV/phone tick ~1s. Default REALTIME=memory keeps npm start + Socket.io working locally.
+- Extract tick(state, now) so night 60s / day 120s / chat waves / late bot votes are scheduled jobs on the room, not process timers on Vercel.
+- rooms[roomCode], 4-char codes (no 0/O/1/I), JSON-safe state (no Set).
+- index.html: Create Room (TV) vs Join Room (phone). TV: tv.html?room=CODE + QR to {PUBLIC_URL}/mobile.html?room=CODE. Host phone is a normal player. localStorage key playerId:{room}.
+- Keep mechanics: pad to 20 bots, unique names.json, existing bot chat/vote, spectator transparency, no living-role leaks.
+- Files: create the store/realtime/api modules listed in Phase 7; modify server.js, socketHandlers, phaseMachine, gameState, tv/mobile/index clients; add vercel.json and .env.example.
+- Tests: rooms isolation, tick idempotency, existing npm test green without Redis/Pusher.
+
+Acceptance: two isolated rooms; cloud-style create/join/QR URLs; LAN npm start still works; npm test passes.
+
+At the end: update MASTER_PLAN.md — Phase 7 DONE, English journal (files added, adapter, any deviation), current state next = none / project complete includes cloud. Commit: "Phase 7: Vercel multi-room and host-as-TV".
 ```
 
 ---
@@ -430,4 +616,4 @@ At the end: update MASTER_PLAN.md — mark Phase 6 DONE, project complete = Yes,
 1. Open a **new chat**.
 2. Copy the phase prompt from “Stare curentă → Fază următoare”.
 3. After the agent finishes: check the criteria, test on a phone if needed, note bugs above.
-4. Repeat until Phase 6. Phases 4.5 and 4.6 are inserts between 4 and 5; do not renumber.
+4. Repeat until Phase 7. Phases 4.5, 4.6, and 4.7 are inserts between 4 and 5; do not renumber. Phase 7 comes after Phase 6 (LAN ship, then cloud).

@@ -129,6 +129,10 @@ input[type="text"] {
   font-weight: bold;
   background: #e8e8e8;
 }
+.vote-row.accused {
+  outline: 3px solid #8b1e1e;
+  background: #f8e8e8;
+}
 
 .targets { display: flex; flex-direction: column; gap: 0.4rem; }
 .target-btn, .vote-row {
@@ -160,6 +164,7 @@ input[type="text"] {
 .chat-log-tv { max-height: 18rem; }
 .chat-msg { margin: 0.2rem 0; }
 .chat-msg .from { font-weight: bold; }
+.chat-msg .mention { font-weight: 700; }
 .chat-chan { color: #666; font-size: 0.8rem; }
 .chat-form {
   display: flex;

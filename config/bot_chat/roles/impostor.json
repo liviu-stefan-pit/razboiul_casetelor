@@ -5,6 +5,12 @@
       "need": [
         "n1"
       ]
+    },
+    {
+      "t": "Am văzut casetă dublă la {n1}. Două fețe, un zâmbet.",
+      "need": [
+        "n1"
+      ]
     }
   ],
   "lie": [
@@ -32,6 +38,61 @@
       "need": [
         "rol",
         "n1"
+      ]
+    },
+    {
+      "t": "Zic drept: io sunt {rol}. Cine nu crede, să-mi vadă mâinile goale.",
+      "need": [
+        "rol"
+      ]
+    },
+    {
+      "t": "Claim {rol}. Am zis-o. {n1} e problema, nu io.",
+      "need": [
+        "n1",
+        "rol"
+      ]
+    },
+    {
+      "t": "Sunt {rol}. Copia e {n1}. Ardeți copia, nu originalu'.",
+      "need": [
+        "n1",
+        "rol"
+      ]
+    },
+    {
+      "t": "Claim {rol}. Gata. Acum uitați-vă la {n1}.",
+      "need": [
+        "n1",
+        "rol"
+      ]
+    },
+    {
+      "t": "Sunt {rol}. Pumnu' stă. {n1} nu stă.",
+      "need": [
+        "n1",
+        "rol"
+      ]
+    },
+    {
+      "t": "Claim {rol}. {n1} are oase de om care lovește pe tăcute.",
+      "need": [
+        "n1",
+        "rol"
+      ]
+    },
+    {
+      "t": "Sunt {rol}. Urna e curată. {n1} nu.",
+      "need": [
+        "n1",
+        "rol"
+      ]
+    },
+    {
+      "t": "Claim {rol}. Cine se joacă cu urnele e {n1}, nu samsaru'.",
+      "need": [
+        "n1",
+        "rol"
       ]
     }
   ],
@@ -91,6 +152,12 @@
       ]
     },
     {
+      "t": "Casetofonu' meu e unul. Al lu' {n1} are două capete.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
       "t": "O casetă, un cap. {n1} are două fețe.",
       "need": [
         "n1"
@@ -98,12 +165,6 @@
     },
     {
       "t": "Nu-mi încurc benzile. Îmi încurc răbdarea cu {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Casetofonu' meu e unul. Al lu' {n1} are două capete.",
       "need": [
         "n1"
       ]
@@ -139,85 +200,769 @@
       ]
     },
     {
-      "t": "O casetă, un cap. {n1} are două fețe.",
+      "t": "O casetă, un cap. {n1} are două fețe și o scuză.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Nu-mi încurc benzile. Îmi încurc răbdarea cu {n1}.",
+      "t": "Nu-mi încurc benzile. Îmi încurc răbdarea. {n1} e cauza.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Casetofonu' meu e unul. Al lu' {n1} are două capete.",
+      "t": "Arăt a artist. {n1} arată a copie de artist.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Arăt a artist. {n1} arată a copie.",
+      "t": "Dacă mixerul zice suspect, poate e {n1}, nu io.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Dacă mixerul zice suspect, poate e {n1}.",
+      "t": "O bandă, un adevăr. {n1} are două adevăruri. Ăla e semnul.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Nu eu încurc oamenii. {n1} da.",
+      "t": "Impostor e cuvântul sălii. Fapta e a lu' {n1}.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "O bandă, un adevăr. {n1} are două.",
+      "t": "Io, impostoru', zic clar: {n1} e strâmb și sala e oarbă.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Impostor e cuvântul lu' {vorbitor}, nu fapta mea.",
+      "t": "Io, impostoru', zic clar: {n1} e strâmb și sala e oarbă. Azi.",
       "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} e strâmb și sala e oarbă. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} e strâmb și sala e oarbă. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} e strâmb și sala e oarbă. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} e strâmb și sala e oarbă. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: nu-l înghit pe {n1} nici cu zahăr.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: nu-l înghit pe {n1} nici cu zahăr. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} tace ca o casetă goală.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} tace ca o casetă goală. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} tace ca o casetă goală. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} tace ca o casetă goală. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} tace ca o casetă goală. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} tace ca o casetă goală. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: dacă tăceți, câștigă {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: dacă tăceți, câștigă {n1}. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: dacă tăceți, câștigă {n1}. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: dacă tăceți, câștigă {n1}. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: dacă tăceți, câștigă {n1}. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: dacă tăceți, câștigă {n1}. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} are față de noapte, io am față de meserie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} are față de noapte, io am față de meserie. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} are față de noapte, io am față de meserie. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} are față de noapte, io am față de meserie. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} are față de noapte, io am față de meserie. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} are față de noapte, io am față de meserie. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Azi.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Gata.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Fără poezie.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Scurt.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Am zis.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {vorbitor} trage-n gol, {n1} e ținta.",
+      "need": [
+        "n1",
         "vorbitor"
       ]
     },
     {
-      "t": "O casetă, un cap. {n1} are două fețe.",
+      "t": "Io, impostoru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Azi.",
+      "need": [
+        "n1",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Gata.",
+      "need": [
+        "n1",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Fără poezie.",
+      "need": [
+        "n1",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Scurt.",
+      "need": [
+        "n1",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Am zis.",
+      "need": [
+        "n1",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Azi.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Gata.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Fără poezie.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Scurt.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Am zis.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: am somn prost și un nume: {n1}.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Nu-mi încurc benzile. Îmi încurc răbdarea cu {n1}.",
+      "t": "Io, impostoru', zic clar: am somn prost și un nume: {n1}. Azi.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Casetofonu' meu e unul. Al lu' {n1} are două capete.",
+      "t": "Io, impostoru', zic clar: am somn prost și un nume: {n1}. Gata.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Arăt a artist. {n1} arată a copie.",
+      "t": "Io, impostoru', zic clar: am somn prost și un nume: {n1}. Fără poezie.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Dacă mixerul zice suspect, poate e {n1}.",
+      "t": "Io, impostoru', zic clar: am somn prost și un nume: {n1}. Scurt.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Nu eu încurc oamenii. {n1} da.",
+      "t": "Io, impostoru', zic clar: am somn prost și un nume: {n1}. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: dacă pic io, rămâne {n1}. Gândiți.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: dacă pic io, rămâne {n1}. Gândiți. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} e vesel la cadavre. Nu-mi place.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n1} e vesel la cadavre. Nu-mi place. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n2} e momeală, {n1} e treaba serioasă.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Azi.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Gata.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Fără poezie.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Scurt.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: {n2} e momeală, {n1} e treaba serioasă. Am zis.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Azi.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Gata.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Fără poezie.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Scurt.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Am zis.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: o casetă, un cap. {n1} are două fețe.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: o casetă, un cap. {n1} are două fețe. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: o casetă, un cap. {n1} are două fețe. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: o casetă, un cap. {n1} are două fețe. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: o casetă, un cap. {n1} are două fețe. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: o casetă, un cap. {n1} are două fețe. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: eu arăt a artist. {n1} arată a copie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: eu arăt a artist. {n1} arată a copie. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: eu arăt a artist. {n1} arată a copie. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: eu arăt a artist. {n1} arată a copie. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: eu arăt a artist. {n1} arată a copie. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: eu arăt a artist. {n1} arată a copie. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: banda mea e una. A lu' {n1} e dublă.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: banda mea e una. A lu' {n1} e dublă. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: banda mea e una. A lu' {n1} e dublă. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: banda mea e una. A lu' {n1} e dublă. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: banda mea e una. A lu' {n1} e dublă. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, impostoru', zic clar: banda mea e una. A lu' {n1} e dublă. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "impostoru' raportează: {n1} e strâmb și sala e oarbă.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "impostoru' raportează: {n1} e strâmb și sala e oarbă. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "impostoru' raportează: {n1} e strâmb și sala e oarbă. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "impostoru' raportează: {n1} e strâmb și sala e oarbă. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "impostoru' raportează: {n1} e strâmb și sala e oarbă. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "impostoru' raportează: {n1} e strâmb și sala e oarbă. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "impostoru' raportează: nu-l înghit pe {n1} nici cu zahăr.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "impostoru' raportează: nu-l înghit pe {n1} nici cu zahăr. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "impostoru' raportează: nu-l înghit pe {n1} nici cu zahăr. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "impostoru' raportează: nu-l înghit pe {n1} nici cu zahăr. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "impostoru' raportează: nu-l înghit pe {n1} nici cu zahăr. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "impostoru' raportează: nu-l înghit pe {n1} nici cu zahăr. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "impostoru' raportează: {n1} tace ca o casetă goală.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "impostoru' raportează: {n1} tace ca o casetă goală. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "impostoru' raportează: {n1} tace ca o casetă goală. Gata.",
       "need": [
         "n1"
       ]
@@ -247,6 +992,15 @@
       "need": [
         "acuzator"
       ]
+    },
+    {
+      "t": "{acuzator} zice impostor și înțelege criminal. E lene de dicționar.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Mă face copie. Ironia e că ăla e cuvântul lui, nu fapta mea."
     }
   ]
 }

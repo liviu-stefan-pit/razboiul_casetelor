@@ -11,6 +11,8 @@ const {
   wasAccusedToday,
   lastAccuser,
   pickNames,
+  getTopic,
+  getStance,
 } = require('./botMemory');
 const { pushChat } = require('./gameState');
 const { getPersona } = require('./botPersona');
@@ -77,13 +79,30 @@ function validateTemplates(pack) {
   }
   const swearCount = Object.values(pack.swears).reduce((n, a) => n + a.length, 0);
   const generalCount = Object.values(pack.general).reduce((n, a) => n + a.length, 0);
-  if (swearCount < 250) throw new Error(`swears.json has only ${swearCount} swears`);
-  if (generalCount < 240) throw new Error(`general.json has only ${generalCount} templates`);
+  if (pack.defense) {
+    scan(pack.defense.generic || [], 'defense.generic');
+    scan(pack.defense.self || [], 'defense.self');
+    scan(pack.defense.attack || [], 'defense.attack');
+    for (const [roleId, list] of Object.entries(pack.defense.roles || {})) {
+      scan(list, `defense.roles.${roleId}`);
+    }
+    const defCount = (pack.defense.generic || []).length
+      + (pack.defense.self || []).length
+      + (pack.defense.attack || []).length
+      + Object.values(pack.defense.roles || {}).reduce((n, a) => n + a.length, 0);
+    if (defCount < 320) throw new Error(`defense.json has only ${defCount} templates`);
+    for (const role of ROLES) {
+      const n = ((pack.defense.roles && pack.defense.roles[role.id]) || []).length;
+      if (n < 16) throw new Error(`defense role ${role.id} has only ${n} templates`);
+    }
+  }
+  if (swearCount < 1000) throw new Error(`swears.json has only ${swearCount} swears`);
+  if (generalCount < 960) throw new Error(`general.json has only ${generalCount} templates`);
   for (const role of ROLES) {
     const groups = pack.roles[role.id];
     if (!groups) throw new Error(`missing config/bot_chat/roles/${role.id}.json`);
     const n = Object.values(groups).reduce((c, a) => c + a.length, 0);
-    if (n < 40) throw new Error(`role ${role.id} has only ${n} templates`);
+    if (n < 160) throw new Error(`role ${role.id} has only ${n} templates`);
   }
   if (unknown.length) {
     throw new Error(`tokeni necunoscuti: ${unknown.slice(0, 8).join(', ')}`);
@@ -107,7 +126,18 @@ function loadChatPack() {
       roles[role.id][group] = list.map(normalizeNeed);
     }
   }
-  cached = validateTemplates({ swears, general, roles });
+  const defenseRaw = readJson('defense.json');
+  const defense = {
+    generic: (defenseRaw.generic || []).map(normalizeNeed),
+    self: (defenseRaw.self || []).map(normalizeNeed),
+    attack: (defenseRaw.attack || []).map(normalizeNeed),
+    roles: {},
+  };
+  const roleMap = defenseRaw.roles || defenseRaw;
+  for (const role of ROLES) {
+    defense.roles[role.id] = (roleMap[role.id] || []).map(normalizeNeed);
+  }
+  cached = validateTemplates({ swears, general, roles, defense });
   return cached;
 }
 
@@ -142,6 +172,9 @@ function chatChance(bot, state, config) {
 }
 
 function voteLeader(state) {
+  if (state.defenseTargetId) {
+    return state.players.find((p) => p.id === state.defenseTargetId && p.alive) || null;
+  }
   const counts = {};
   for (const targetId of Object.values(state.votes || {})) {
     if (!targetId) continue;
@@ -243,6 +276,59 @@ function lastSpeaker(state, bot) {
   return null;
 }
 
+function pickFocusPlayer(state, bot, rng, leader, excludeFaction) {
+  const cfg = (state && state._botChatCfg) || {};
+  const noise = cfg.beliefNoise != null ? cfg.beliefNoise : 0.25;
+  const persona = getPersona(bot);
+  const day = state.dayNumber || 1;
+  let stance = getStance(bot, day);
+  if (stance && persona.contrarian > 0.4 && rng() < persona.contrarian * 0.35) {
+    stance = null;
+  }
+
+  const resolve = (id) => {
+    if (!id || id === bot.id) return null;
+    const player = state.players.find((p) => p.id === id && p.alive);
+    if (!player) return null;
+    if (excludeFaction && player.faction === excludeFaction) return null;
+    return player;
+  };
+
+  if (rng() >= noise) {
+    const fromStance = stance && resolve(stance.targetId);
+    if (fromStance) return fromStance;
+    const topic = getTopic(state);
+    const fromTopic = topic && resolve(topic.subjectId);
+    if (fromTopic) return fromTopic;
+    if (leader && leader.id !== bot.id) {
+      if (!(excludeFaction && leader.faction === excludeFaction)) return leader;
+    }
+  }
+  const names = pickNames(state, bot, rng, 1, { excludeFaction });
+  return names[0] || null;
+}
+
+function pickTalkBucket(bot, state, wave, ctx, rng) {
+  const persona = getPersona(bot);
+  const topic = getTopic(state);
+  const stance = getStance(bot, state.dayNumber || 1);
+  if (ctx.acuzator) return 'self_defend';
+  if (wave === 0 && !topic) return 'open';
+  const clown = persona.archetype === 'clown' || bot.role === 'afon';
+  if (clown && rng() < 0.35) return 'haos';
+  if (wave === 1 && ctx.vorbitor && rng() < 0.4) return 'reply';
+  if (stance && stance.kind === 'defend') return 'defend';
+  if (stance && stance.kind === 'accuse') return wave === 2 ? 'pressure' : 'accuse';
+  if (persona.archetype === 'lawyer' || persona.contrarian > 0.45) {
+    if (topic && topic.kind === 'accuse') return 'defend';
+  }
+  if (topic && topic.kind === 'defend') return 'defend';
+  if (topic && topic.kind === 'accuse') return wave === 2 ? 'pressure' : 'accuse';
+  if (wave === 0) return 'open';
+  if (wave === 2) return 'pressure';
+  return 'accuse';
+}
+
 function pickAlly(state, bot, preferredId) {
   if (preferredId) {
     const chosen = state.players.find((p) => p.id === preferredId && p.alive);
@@ -257,17 +343,27 @@ function pickAlly(state, bot, preferredId) {
   return others[0] || null;
 }
 
-function buildContext(state, bot, rng, trigger) {
+function buildContext(state, bot, rng, trigger, opts = {}) {
   const excludeFaction = bot.faction === 'cartel' ? 'cartel' : null;
-  const names = pickNames(state, bot, rng, 2, { excludeFaction });
   const deaths = lastNightDeaths(state);
   const last = (bot.memory && bot.memory.lastNight) || {};
-  const tinta = last.targetId ? state.players.find((p) => p.id === last.targetId) : null;
+  const defenseMode = opts.mode === 'defense' || state.phase === 'defense';
+  const nightTarget = last.targetId ? state.players.find((p) => p.id === last.targetId) : null;
+  const defenseTarget = state.defenseTargetId
+    ? state.players.find((p) => p.id === state.defenseTargetId)
+    : null;
+  const tinta = defenseMode && defenseTarget ? defenseTarget : nightTarget;
   const visitors = (last.visitorIds || [])
     .map((id) => state.players.find((p) => p.id === id))
     .filter(Boolean);
   const accuser = lastAccuser(state, bot.id);
   const leader = voteLeader(state);
+  let n1 = pickFocusPlayer(state, bot, rng, leader, excludeFaction);
+  const extras = pickNames(state, bot, rng, 2, {
+    excludeFaction,
+    excludeIds: n1 ? [n1.id] : [],
+  });
+  if (!n1) n1 = extras.shift() || null;
   let rol = null;
   let claimId = null;
   if (bot.faction === 'cartel' || bot.role === 'afon' || bot.role === 'pirotehnist' || bot.role === 'solist') {
@@ -281,8 +377,8 @@ function buildContext(state, bot, rng, trigger) {
   const aliat = pickAlly(state, bot, trigger && trigger.allyId);
   return {
     eu: bot.name,
-    n1: names[0] || null,
-    n2: names[1] || null,
+    n1: n1 || null,
+    n2: extras[0] || extras[1] || null,
     acuzator: accuser && accuser.id !== bot.id ? accuser : null,
     tinta: tinta || null,
     mort: deaths[0] ? deaths[0].name : '',
@@ -299,7 +395,76 @@ function buildContext(state, bot, rng, trigger) {
   };
 }
 
-function collectCandidates(pack, bot, wave, ctx, lying) {
+function collectDefenseCandidates(pack, bot, ctx, state) {
+  const def = pack.defense || {};
+  const accused = !!(state && state.defenseTargetId === bot.id);
+  const list = [];
+  if (accused) {
+    list.push(...(def.self || []));
+    list.push(...((def.roles && def.roles[bot.role]) || []));
+    list.push(...(def.generic || []));
+    if (pack.roles[bot.role] && pack.roles[bot.role].apara) {
+      list.push(...pack.roles[bot.role].apara);
+    }
+    list.push(...(pack.general.apara || []));
+  } else {
+    list.push(...(def.attack || []));
+    list.push(...(def.generic || []));
+    list.push(...(pack.general.defend_other || []));
+    list.push(...(pack.general.acuza || []));
+    list.push(...(pack.general.swear_back || []));
+    list.push(...(pack.general.scold || []));
+    list.push(...(pack.general.short || []));
+  }
+  return list.filter((tpl) => canFill(tpl, ctx));
+}
+
+function pushBucket(list, pack, bot, wave, ctx, bucket) {
+  const g = pack.general;
+  const rolePack = pack.roles[bot.role] || {};
+  if (bucket === 'open') {
+    list.push(...(g.deschidere || []));
+    if (ctx.mort) list.push(...(g.bocet || []));
+    list.push(...(g.short || []));
+    if (rolePack.filler) list.push(...rolePack.filler);
+    return;
+  }
+  if (bucket === 'accuse') {
+    list.push(...(g.acuza || []));
+    list.push(...(g.paranoia || []));
+    if (wave === 2) list.push(...(g.presiune_vot || []));
+    return;
+  }
+  if (bucket === 'defend') {
+    list.push(...(g.defend_other || []));
+    list.push(...(g.disagree || []));
+    if (!ctx.acuzator) list.push(...(g.apara || []));
+    return;
+  }
+  if (bucket === 'reply') {
+    list.push(...(g.agree || []));
+    list.push(...(g.disagree || []));
+    list.push(...(g.question || []));
+    return;
+  }
+  if (bucket === 'pressure') {
+    list.push(...(g.presiune_vot || []));
+    list.push(...(g.acuza || []));
+    list.push(...(g.short || []));
+    return;
+  }
+  if (bucket === 'haos') {
+    list.push(...(g.haos || []));
+    list.push(...(g.short || []));
+    return;
+  }
+  if (bucket === 'self_defend') {
+    list.push(...(g.apara || []));
+    list.push(...(g.swear_back || []));
+  }
+}
+
+function collectCandidates(pack, bot, wave, ctx, lying, state, rng) {
   const rolePack = pack.roles[bot.role] || {};
   const list = [];
   const accused = !!ctx.acuzator;
@@ -307,27 +472,26 @@ function collectCandidates(pack, bot, wave, ctx, lying) {
   if (accused && pack.general.apara) list.push(...pack.general.apara);
   if (hasRealInfo(bot) && !lying && rolePack.info) list.push(...rolePack.info);
   if (lying && rolePack.lie) list.push(...rolePack.lie);
-  if (rolePack.filler) list.push(...rolePack.filler);
 
-  if (wave === 0) {
-    list.push(...(pack.general.deschidere || []));
-    if (ctx.mort) list.push(...(pack.general.bocet || []));
-    list.push(...(pack.general.short || []));
-  } else if (wave === 1) {
-    list.push(...(pack.general.acuza || []));
-    list.push(...(pack.general.paranoia || []));
-    if (!accused) list.push(...(pack.general.apara || []), ...(pack.general.defend_other || []));
+  const bucket = pickTalkBucket(bot, state || {}, wave, ctx, rng || (() => 0.5));
+  pushBucket(list, pack, bot, wave, ctx, bucket);
+  if (bucket !== 'haos' && bucket !== 'open' && rng && rng() < 0.08) {
     list.push(...(pack.general.haos || []));
-    list.push(...(pack.general.agree || []));
-    list.push(...(pack.general.disagree || []));
-    list.push(...(pack.general.question || []));
-  } else {
-    list.push(...(pack.general.presiune_vot || []));
-    list.push(...(pack.general.acuza || []));
-    list.push(...(pack.general.short || []));
-    list.push(...(pack.general.question || []));
   }
-  return list.filter((tpl) => canFill(tpl, ctx));
+  let filled = list.filter((tpl) => canFill(tpl, ctx));
+  if (!filled.length) {
+    const fallback = [];
+    if (wave === 0) {
+      fallback.push(...(pack.general.deschidere || []), ...(pack.general.short || []));
+    } else if (wave === 1) {
+      fallback.push(...(pack.general.acuza || []), ...(pack.general.question || []));
+    } else {
+      fallback.push(...(pack.general.presiune_vot || []), ...(pack.general.short || []));
+    }
+    if (rolePack.filler) fallback.push(...rolePack.filler);
+    filled = fallback.filter((tpl) => canFill(tpl, ctx));
+  }
+  return filled;
 }
 
 function collectReactionCandidates(pack, trigger, ctx) {
@@ -348,6 +512,8 @@ function collectReactionCandidates(pack, trigger, ctx) {
     list.push(...(g.agree || []), ...(g.short || []));
   } else if (kind === 'laugh') {
     list.push(...(g.haos || []), ...(g.short || []));
+  } else if (kind === 'addressed') {
+    list.push(...(g.question || []), ...(g.agree || []), ...(g.short || []), ...(g.scold || []));
   } else {
     list.push(...(g.short || []), ...(g.haos || []));
   }
@@ -361,12 +527,18 @@ function maybeBotLine(state, bot, rng, config, wave, opts = {}) {
 
   const pack = loadChatPack();
   const cfg = (config && config.botChat) || {};
+  if (config && config.botChat) state._botChatCfg = config.botChat;
   const lieChance = cfg.lieChance != null ? cfg.lieChance : 0.28;
   const lying = hasRealInfo(bot) && rng() < lieChance;
-  const ctx = buildContext(state, bot, rng, opts.trigger);
-  let candidates = opts.trigger
-    ? collectReactionCandidates(pack, opts.trigger, ctx)
-    : collectCandidates(pack, bot, wave, ctx, lying);
+  const ctx = buildContext(state, bot, rng, opts.trigger, opts);
+  let candidates;
+  if (opts.trigger) {
+    candidates = collectReactionCandidates(pack, opts.trigger, ctx);
+  } else if (opts.mode === 'defense' || wave === 'defense') {
+    candidates = collectDefenseCandidates(pack, bot, ctx, state);
+  } else {
+    candidates = collectCandidates(pack, bot, wave, ctx, lying, state, rng);
+  }
   if (!candidates.length) {
     candidates = (pack.general.haos || []).filter((tpl) => canFill(tpl, ctx));
   }
@@ -436,6 +608,14 @@ function unknownTokensInPack(pack) {
   for (const [id, groups] of Object.entries(pack.roles)) {
     for (const [group, list] of Object.entries(groups)) scan(list, `${id}.${group}`);
   }
+  if (pack.defense) {
+    scan(pack.defense.generic || [], 'defense.generic');
+    scan(pack.defense.self || [], 'defense.self');
+    scan(pack.defense.attack || [], 'defense.attack');
+    for (const [id, list] of Object.entries(pack.defense.roles || {})) {
+      scan(list, `defense.${id}`);
+    }
+  }
   return unknown;
 }
 
@@ -447,7 +627,11 @@ module.exports = {
   maybeBotLine,
   runBotChatWave,
   collectReactionCandidates,
+  collectCandidates,
   renderTemplate,
+  buildContext,
+  pickFocusPlayer,
+  pickTalkBucket,
   KNOWN_TOKENS,
   unknownTokensInPack,
   CLAIMABLE,

@@ -13,9 +13,14 @@ const {
   allowedChatChannels,
 } = require('./gameState');
 const { noteChat } = require('./botMemory');
+const { resolveMentions, mentionAliases } = require('./nameResolver');
 
 const ROLE_INFO = Object.fromEntries(rolesJson.map((r) => [r.id, r]));
 const MAX_CHAT = 200;
+
+function mentionsFromText(text, players) {
+  return resolveMentions(text, players, { onlyAlive: false }).map((hit) => hit.id);
+}
 
 function roleDisplayName(roleId) {
   if (!roleId) return null;
@@ -26,6 +31,13 @@ function roleDisplayName(roleId) {
   return info.alias ? `${info.name} (${info.alias})` : info.name;
 }
 
+function defenseTargetView(state) {
+  if (!state.defenseTargetId) return null;
+  const player = getPlayerById(state, state.defenseTargetId);
+  if (!player) return null;
+  return { id: player.id, name: player.name };
+}
+
 function publicPlayer(p, viewer, state) {
   const base = {
     id: p.id,
@@ -34,6 +46,7 @@ function publicPlayer(p, viewer, state) {
     connected: p.connected,
     revealedRole: p.revealedRole || null,
     revealedRoleName: p.revealedRole ? roleDisplayName(p.revealedRole) : null,
+    mentionAliases: mentionAliases(p.name),
   };
   if (state.phase === 'lobby') {
     base.isBot = p.isBot;
@@ -91,7 +104,10 @@ function buildPlayerView(state, playerId) {
       vote: state.votes[me.id] || null,
     },
     players: state.players.map((p) => publicPlayer(p, me, state)),
-    voteCounts: state.phase === 'day' ? tallyVotes(state, state.votes) : {},
+    voteCounts: (state.phase === 'day' || state.phase === 'defense')
+      ? tallyVotes(state, state.votes)
+      : {},
+    defenseTarget: defenseTargetView(state),
     chat: visibleChat(state, me),
     allowedChat: allowedChatChannels(state, me),
     privateResults: (state.privateInbox && state.privateInbox[me.id]) || [],
@@ -101,6 +117,10 @@ function buildPlayerView(state, playerId) {
       role: d.role,
       roleName: roleDisplayName(d.role),
       cause: d.cause,
+    })),
+    lastNightBulletin: (state.lastNightBulletin || []).map((e) => ({
+      type: e.type,
+      text: e.text,
     })),
     winners: state.winners || [],
   };
@@ -131,7 +151,10 @@ function buildTvView(state, meta) {
     port: meta.port,
     events: state.events.slice(),
     chat: (state.chat.public || []).slice(-40),
-    voteCounts: state.phase === 'day' ? tallyVotes(state, state.votes) : {},
+    voteCounts: (state.phase === 'day' || state.phase === 'defense')
+      ? tallyVotes(state, state.votes)
+      : {},
+    defenseTarget: defenseTargetView(state),
     winners: state.winners || [],
   };
 }
@@ -276,6 +299,7 @@ function attachSocketHandlers(io, state, meta) {
         from: player.name,
         fromId: player.id,
         text,
+        mentions: mentionsFromText(text, state.players),
         at: Date.now(),
       };
       pushChat(state, msg);
@@ -302,4 +326,5 @@ module.exports = {
   buildTvView,
   broadcastViews,
   gameOverPayload,
+  mentionsFromText,
 };

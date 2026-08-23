@@ -57,6 +57,8 @@ function createGameState(config) {
     privateInbox: {},
     winners: [],
     lastNightDeaths: [],
+    lastNightBulletin: [],
+    defenseTargetId: null,
     cancelledVoteIds: [],
     visits: {},
     afonWon: false,
@@ -191,6 +193,8 @@ function resetLoopFields(state) {
   state.privateInbox = {};
   state.winners = [];
   state.lastNightDeaths = [];
+  state.lastNightBulletin = [];
+  state.defenseTargetId = null;
   state.cancelledVoteIds = [];
   state.visits = {};
   state.afonWon = false;
@@ -212,7 +216,7 @@ function startGame(state, opts = {}) {
     player.doused = false;
     player.selfProtectedLastNight = false;
     player.revealedRole = null;
-    player.memory = { lastNight: null, knowledge: {}, beliefs: {}, reactsToday: 0, lastReactAt: 0 };
+    player.memory = { lastNight: null, knowledge: {}, beliefs: {}, reactsToday: 0, lastReactAt: 0, stance: null };
     assignPersona(player, rng);
   }
   resetLoopFields(state);
@@ -246,7 +250,7 @@ function allowedChatChannels(state, player) {
   if (!player) return [];
   if (!player.alive) return ['dead'];
   const channels = [];
-  if (state.phase === 'day') channels.push('public');
+  if (state.phase === 'day' || state.phase === 'defense') channels.push('public');
   if (state.phase === 'night' && player.faction === 'cartel') channels.push('mafia');
   return channels;
 }

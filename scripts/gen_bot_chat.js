@@ -5,6 +5,9 @@ const path = require('path');
 
 const root = path.join(__dirname, '..', 'config', 'bot_chat');
 
+const pack2 = require('./botChatPack2');
+const pack3 = require('./botChatPack3');
+
 function writeJson(rel, data) {
   const full = path.join(root, rel);
   fs.mkdirSync(path.dirname(full), { recursive: true });
@@ -927,18 +930,39 @@ const extrasByRole = {
   ],
 };
 
+function mergeUnique(base, extra) {
+  const have = new Set(base.map((item) => (typeof item === 'string' ? item : item.t)));
+  for (const item of extra || []) {
+    const key = typeof item === 'string' ? item : item.t;
+    if (!key || have.has(key)) continue;
+    have.add(key);
+    base.push(item);
+  }
+}
+
 function padRole(id, data) {
-  const extras = extrasByRole[id] || ['Mă, vorbiți odată.'];
+  const extras = []
+    .concat(extrasByRole[id] || [])
+    .concat(pack2.extrasByRole[id] || [])
+    .concat(pack3.extrasByRole[id] || ['Mă, vorbiți odată.']);
+  const have = new Set(
+    [...data.info, ...data.lie, ...data.filler, ...data.apara].map((item) => item.t),
+  );
   let i = 0;
-  while (countTemplates(data) < 40) {
-    const line = extras[i % extras.length];
+  while (countTemplates(data) < 160 && i < extras.length) {
+    const line = extras[i];
+    i += 1;
+    if (!line || have.has(line)) continue;
+    have.add(line);
     const need = [];
     if (line.includes('{n1}')) need.push('n1');
+    if (line.includes('{n2}')) need.push('n2');
     if (line.includes('{vorbitor}')) need.push('vorbitor');
     if (line.includes('{aliat}')) need.push('aliat');
+    if (line.includes('{acuzator}')) need.push('acuzator');
+    if (line.includes('{tinta}')) need.push('tinta');
+    if (line.includes('{rezultat}')) need.push('rezultat');
     data.filler.push(T(line, need.length ? need : undefined));
-    i += 1;
-    if (i > 80) break;
   }
   return data;
 }
@@ -950,8 +974,57 @@ const idMap = {
   chitarist: 'chitarist',
 };
 
+for (const [cat, list] of Object.entries(pack2.swears)) {
+  mergeUnique(swears[cat], list);
+}
+for (const [cat, list] of Object.entries(pack3.swears)) {
+  mergeUnique(swears[cat], list);
+}
+for (const [cat, list] of Object.entries(pack2.general)) {
+  if (!general[cat]) general[cat] = [];
+  mergeUnique(general[cat], list);
+}
+for (const [cat, list] of Object.entries(pack3.general)) {
+  if (!general[cat]) general[cat] = [];
+  mergeUnique(general[cat], list);
+}
+
+function mergeDefense(base, extra) {
+  if (!extra) return base;
+  mergeUnique(base.generic, extra.generic);
+  mergeUnique(base.self, extra.self);
+  mergeUnique(base.attack, extra.attack);
+  if (!base.roles) base.roles = {};
+  for (const [id, list] of Object.entries(extra.roles || {})) {
+    if (!base.roles[id]) base.roles[id] = [];
+    mergeUnique(base.roles[id], list);
+  }
+  return base;
+}
+
+const defense = mergeDefense(
+  {
+    generic: [...(pack2.defense.generic || [])],
+    self: [...(pack2.defense.self || [])],
+    attack: [...(pack2.defense.attack || [])],
+    roles: Object.fromEntries(
+      Object.entries(pack2.defense.roles || {}).map(([id, list]) => [id, list.slice()]),
+    ),
+  },
+  pack3.defense,
+);
+
+for (const [id, groups] of Object.entries(pack3.roles || {})) {
+  if (!roles[id]) continue;
+  for (const [group, list] of Object.entries(groups)) {
+    if (!roles[id][group]) roles[id][group] = [];
+    mergeUnique(roles[id][group], list);
+  }
+}
+
 writeJson('swears.json', swears);
 writeJson('general.json', general);
+writeJson('defense.json', defense);
 for (const [id, data] of Object.entries(roles)) {
   const outId = idMap[id] || id;
   padRole(outId, data);
@@ -960,8 +1033,10 @@ for (const [id, data] of Object.entries(roles)) {
 
 const swearCount = countTemplates(swears);
 const generalCount = countTemplates(general);
+const defenseCount = countTemplates(defense);
 console.log(`swears: ${swearCount}`);
 console.log(`general: ${generalCount}`);
+console.log(`defense: ${defenseCount}`);
 for (const [id, data] of Object.entries(roles)) {
   console.log(`role ${id}: ${countTemplates(data)}`);
 }

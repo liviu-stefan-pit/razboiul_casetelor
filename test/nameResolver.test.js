@@ -7,6 +7,8 @@ const {
   resolveMentions,
   detectPolarity,
   shortenName,
+  mentionAliases,
+  findMentionRanges,
 } = require('../src/nameResolver');
 const { noteChat, suspicionScore } = require('../src/botMemory');
 
@@ -117,6 +119,23 @@ describe('nameResolver', () => {
     }
     assert.ok(seen.has('Gina Basistă'));
     assert.ok([...seen].some((s) => s === 'Gina' || s === 'Basistă' || s === 'gina basista'));
+  });
+
+  it('mentionAliases covers full name, first name, stage name and ascii', () => {
+    const aliases = mentionAliases('Gina Basistă');
+    assert.ok(aliases.includes('Gina Basistă'));
+    assert.ok(aliases.includes('Gina'));
+    assert.ok(aliases.includes('Basistă'));
+    assert.ok(aliases.includes('Basista'));
+  });
+
+  it('findMentionRanges bolds mention names without swallowing nearby words', () => {
+    const players = roster();
+    const text = 'Gina e curată, dar Vali Playback minte.';
+    const ranges = findMentionRanges(text, players, ['gina', 'vali1']);
+    const bits = ranges.map((r) => text.slice(r.start, r.end));
+    assert.deepEqual(bits, ['Gina', 'Vali Playback']);
+    assert.equal(findMentionRanges('dansează pe scenă', players).length, 0);
   });
 
   it('fold taie diacriticele', () => {

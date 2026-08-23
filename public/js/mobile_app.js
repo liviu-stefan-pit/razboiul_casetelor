@@ -22,6 +22,7 @@ const PHASE_LABELS = {
   lobby: 'Lobby',
   night: 'Noapte',
   day: 'Zi',
+  defense: 'Apărare',
   resolve: 'Bilanț',
   gameover: 'Final',
 };
@@ -186,9 +187,7 @@ function renderMorning() {
   const panel = $('morning-panel');
   const body = $('morning-body');
   const priv = view.privateResults || [];
-  const bulletin = (view.events || []).filter((e) =>
-    e.type === 'death' || e.type === 'morning',
-  ).slice(-6);
+  const bulletin = view.lastNightBulletin || [];
   const visible = view.phase === 'day' && (priv.length > 0 || bulletin.length > 0);
   show(panel, visible);
   if (!visible) return;
@@ -281,12 +280,23 @@ function renderNight() {
 function renderDay() {
   const you = view.you;
   const panel = $('day-panel');
+  const isDefense = view.phase === 'defense';
   const isDay = view.phase === 'day' && you.alive;
-  show(panel, isDay);
-  if (!isDay) return;
+  show(panel, isDay || isDefense);
+  if (!isDay && !isDefense) return;
+
+  const accused = view.defenseTarget;
+  const prompt = $('day-prompt');
+  if (isDefense && accused) {
+    prompt.textContent = accused.id === you.id
+      ? 'Ai 20–30 de secunde să te aperi. Votul încă se poate schimba.'
+      : `${accused.name} se apără. Poți schimba votul dacă te convinge — sau dacă apare alt vinovat.`;
+  } else {
+    prompt.textContent = 'Votează un artist. Poți schimba sau retrage votul până la final.';
+  }
 
   const myVote = you.vote;
-  show($('retract-vote'), !!myVote);
+  show($('retract-vote'), (isDay || isDefense) && !!myVote);
   const box = $('vote-list');
   box.innerHTML = '';
   const counts = view.voteCounts || {};
@@ -297,6 +307,7 @@ function renderDay() {
     btn.className = 'vote-row';
     btn.dataset.id = p.id;
     if (myVote === p.id) btn.classList.add('selected');
+    if (accused && accused.id === p.id) btn.classList.add('accused');
     const name = document.createElement('span');
     name.textContent = p.id === you.id ? `${p.name} (tu)` : p.name;
     const count = document.createElement('span');
@@ -322,11 +333,20 @@ function renderResolve() {
   }
 }
 
+const CHAT_PIN_SLACK = 48;
+let lastChatKey = '';
+
+function chatNearBottom(log) {
+  if (!log || !log.clientHeight) return true;
+  return log.scrollHeight - log.scrollTop - log.clientHeight <= CHAT_PIN_SLACK;
+}
+
 function renderChat() {
   const panel = $('chat-panel');
   const allowed = (view.allowedChat || []);
   const livingNightMafia = view.phase === 'night' && view.you.alive && allowed.includes('mafia');
-  const livingDay = view.phase === 'day' && view.you.alive && allowed.includes('public');
+  const livingDay = (view.phase === 'day' || view.phase === 'defense')
+    && view.you.alive && allowed.includes('public');
   const dead = !view.you.alive && allowed.includes('dead');
   const showChat = livingNightMafia || livingDay || dead;
   show(panel, showChat);
@@ -337,11 +357,16 @@ function renderChat() {
   else $('chat-title').textContent = 'Chat public';
 
   const log = $('chat-log');
+  const chatKey = `${view.phase}|${allowed.join(',')}|${!!view.you.alive}`;
+  const switched = chatKey !== lastChatKey;
+  lastChatKey = chatKey;
+  const pinned = switched || !log.childElementCount || chatNearBottom(log);
+  const keepTop = log.scrollTop;
   log.innerHTML = '';
   for (const msg of view.chat || []) {
     appendChatLine(log, msg);
   }
-  log.scrollTop = log.scrollHeight;
+  log.scrollTop = pinned ? log.scrollHeight : keepTop;
 
   const form = $('chat-form');
   show(form, allowed.length > 0);
@@ -357,14 +382,17 @@ function appendChatLine(log, msg) {
   const from = document.createElement('span');
   from.className = 'from';
   from.textContent = `${msg.from}: `;
-  div.append(chan, from, document.createTextNode(msg.text || ''));
+  div.append(chan, from);
+  const players = (view && view.players) || [];
+  ChatFormat.appendHighlightedText(div, msg.text || '', players, msg.mentions);
   log.appendChild(div);
 }
 
 function canSeeChatMessage(msg) {
   if (!view || !view.you || !msg) return false;
   if (msg.channel === 'public') {
-    return !view.you.alive || view.phase === 'day' || view.phase === 'resolve' || view.phase === 'gameover';
+    return !view.you.alive || view.phase === 'day' || view.phase === 'defense'
+      || view.phase === 'resolve' || view.phase === 'gameover';
   }
   if (msg.channel === 'mafia') return view.you.alive && view.you.faction === 'cartel';
   if (msg.channel === 'dead') return !view.you.alive;
@@ -450,6 +478,11 @@ function render(next) {
     setStatus('Noapte. Alege ținta sau așteaptă dimineața.');
   } else if (view.phase === 'day') {
     setStatus('Zi. Chat public și huiduială simultană.');
+  } else if (view.phase === 'defense') {
+    const accused = view.defenseTarget;
+    setStatus(accused && accused.id === view.you.id
+      ? 'Te aperi. Vorbește — voturile încă se pot schimba.'
+      : `Apărare: ${accused ? accused.name : 'cineva'} vorbește. Mai poți schimba votul.`);
   } else {
     setStatus('Se rezolvă runda…');
   }
@@ -538,8 +571,9 @@ socket.on('chatBroadcast', (msg) => {
   if (!canSeeChatMessage(msg)) return;
   const log = $('chat-log');
   if (!log || $('chat-panel').hidden) return;
+  const pinned = chatNearBottom(log);
   appendChatLine(log, msg);
-  log.scrollTop = log.scrollHeight;
+  if (pinned) log.scrollTop = log.scrollHeight;
 });
 
 socket.on('privateMessage', () => {

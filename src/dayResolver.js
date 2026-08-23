@@ -12,6 +12,28 @@ function cloneState(state) {
   return cloned;
 }
 
+function lynchLeaders(voteCounts) {
+  let max = 0;
+  const leaders = [];
+  for (const [id, count] of Object.entries(voteCounts || {})) {
+    if (count > max) {
+      max = count;
+      leaders.length = 0;
+      leaders.push(id);
+    } else if (count === max) {
+      leaders.push(id);
+    }
+  }
+  return { max, leaders };
+}
+
+function peekLynchTarget(state, votes) {
+  const voteCounts = tallyVotes(state, votes != null ? votes : state.votes);
+  const { max, leaders } = lynchLeaders(voteCounts);
+  if (leaders.length !== 1 || max <= 0) return null;
+  return state.players.find((p) => p.id === leaders[0] && p.alive) || null;
+}
+
 function tallyVotes(state, votes = {}) {
   const voteCounts = {};
   const cancelled = new Set(state.cancelledVoteIds || []);
@@ -39,18 +61,7 @@ function tallyVotes(state, votes = {}) {
 function resolveVotes(state, votes = {}) {
   const newState = cloneState(state);
   const voteCounts = tallyVotes(newState, votes);
-
-  let max = 0;
-  const leaders = [];
-  for (const [id, count] of Object.entries(voteCounts)) {
-    if (count > max) {
-      max = count;
-      leaders.length = 0;
-      leaders.push(id);
-    } else if (count === max) {
-      leaders.push(id);
-    }
-  }
+  const { max, leaders } = lynchLeaders(voteCounts);
 
   const tied = leaders.length > 1;
   let eliminated = null;
@@ -86,4 +97,5 @@ function resolveVotes(state, votes = {}) {
 module.exports = {
   resolveVotes,
   tallyVotes,
+  peekLynchTarget,
 };

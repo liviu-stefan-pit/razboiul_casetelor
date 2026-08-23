@@ -3,6 +3,7 @@
   "playerCount": 20,
   "nightDurationSec": 60,
   "dayDurationSec": 120,
+  "defenseDurationSec": 25,
   "botVoteWindowSec": 10,
   "botChatChance": 0.3,
   "botChat": {
@@ -13,7 +14,8 @@
     "lieChance": 0.28,
     "accusedBoost": 0.35,
     "reactChance": 1,
-    "maxReactPerDay": 2,
+    "maxReactPerDay": 3,
+    "addressedCooldownMs": 4000,
     "styleChance": 0.35,
     "beliefNoise": 0.25,
     "heatDecay": 0.7

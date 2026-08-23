@@ -44,6 +44,7 @@ describe('playthrough 1 om + 19 boți', () => {
       ...configJson,
       nightDurationSec: 0.25,
       dayDurationSec: 0.4,
+      defenseDurationSec: 0.2,
       botVoteWindowSec: 0.15,
     };
     const state = createGameState(config);
@@ -140,6 +141,7 @@ describe('playthrough 1 om + 19 boți', () => {
       ...configJson,
       nightDurationSec: 2,
       dayDurationSec: 8,
+      defenseDurationSec: 0.3,
       botVoteWindowSec: 1,
     };
     const state = createGameState(config);

@@ -5,11 +5,23 @@
       "need": [
         "n1"
       ]
+    },
+    {
+      "t": "N-am putere noaptea. Am gura. Gura tot zice {n1}.",
+      "need": [
+        "n1"
+      ]
     }
   ],
   "lie": [
     {
       "t": "Am visat că {n1} e vinovat. Visul meu e politică publică acum.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Am visat că {n1} e vinovat. Visul a devenit politică. Așa e la noi în sat.",
       "need": [
         "n1"
       ]
@@ -103,46 +115,13 @@
       ]
     },
     {
-      "t": "Trei corzi, zero puteri, o gură. Ajunge pentru {n1}.",
+      "t": "Prost de serviciu, da' văd că {n1} e strâmb.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Io zic {n1} că așa simt, {inj}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Nu știu note, știu fețe. {n1} e fals.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Acompaniez, nu omor. {n1} invers.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Stomacu' zice {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Dacă tăcem, câștigă ăia. Deci {n1}.",
-      "need": [
-        "n1"
-      ]
-    },
-    {
-      "t": "Chitară, nu mixer. Degetu' tot arată."
-    },
-    {
-      "t": "Visul meu e politică: {n1} e vinovat.",
+      "t": "Nu știu note, știu fețe. Fața lu' {n1} e falsă.",
       "need": [
         "n1"
       ]
@@ -193,31 +172,793 @@
       ]
     },
     {
-      "t": "Trei corzi, zero puteri, o gură. Ajunge pentru {n1}.",
+      "t": "N-am solo noaptea. Am ochi ziua. {n1}.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Io zic {n1} că așa simt, {inj}.",
+      "t": "O coardă, un nume. {n1}.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Nu știu note, știu fețe. {n1} e fals.",
+      "t": "Acorduri simple: {n1} e fals.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Acompaniez, nu omor. {n1} invers.",
+      "t": "Io acordez. Voi votați. Votați {n1}.",
       "need": [
         "n1"
       ]
     },
     {
-      "t": "Stomacu' zice {n1}.",
+      "t": "Chitaristul tace. Tăcerea mea nu e vină. A lu' {n1} e.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "N-am informație. Am bănuială. Îmi ajunge pentru {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} e strâmb și sala e oarbă.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} e strâmb și sala e oarbă. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} e strâmb și sala e oarbă. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} e strâmb și sala e oarbă. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} e strâmb și sala e oarbă. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} e strâmb și sala e oarbă. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: nu-l înghit pe {n1} nici cu zahăr.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: nu-l înghit pe {n1} nici cu zahăr. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: nu-l înghit pe {n1} nici cu zahăr. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: nu-l înghit pe {n1} nici cu zahăr. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: nu-l înghit pe {n1} nici cu zahăr. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: nu-l înghit pe {n1} nici cu zahăr. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} tace ca o casetă goală.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} tace ca o casetă goală. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} tace ca o casetă goală. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} tace ca o casetă goală. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} tace ca o casetă goală. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} tace ca o casetă goală. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: dacă tăceți, câștigă {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: dacă tăceți, câștigă {n1}. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: dacă tăceți, câștigă {n1}. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: dacă tăceți, câștigă {n1}. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: dacă tăceți, câștigă {n1}. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: dacă tăceți, câștigă {n1}. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} are față de noapte, io am față de meserie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} are față de noapte, io am față de meserie. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} are față de noapte, io am față de meserie. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} are față de noapte, io am față de meserie. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} are față de noapte, io am față de meserie. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} are față de noapte, io am față de meserie. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Azi.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Gata.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Fără poezie.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Scurt.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: lăsați-l pe {aliat}, luați-l pe {n1}. Am zis.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {vorbitor} trage-n gol, {n1} e ținta.",
+      "need": [
+        "n1",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Azi.",
+      "need": [
+        "n1",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Gata.",
+      "need": [
+        "n1",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Fără poezie.",
+      "need": [
+        "n1",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Scurt.",
+      "need": [
+        "n1",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {vorbitor} trage-n gol, {n1} e ținta. Am zis.",
+      "need": [
+        "n1",
+        "vorbitor"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Azi.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Gata.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Fără poezie.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Scurt.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: gura lu' {acuzator} e ieftină, {n1} e scump de vină. Am zis.",
+      "need": [
+        "n1",
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: am somn prost și un nume: {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: am somn prost și un nume: {n1}. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: am somn prost și un nume: {n1}. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: am somn prost și un nume: {n1}. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: am somn prost și un nume: {n1}. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: am somn prost și un nume: {n1}. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: dacă pic io, rămâne {n1}. Gândiți.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: dacă pic io, rămâne {n1}. Gândiți. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: dacă pic io, rămâne {n1}. Gândiți. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: dacă pic io, rămâne {n1}. Gândiți. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: dacă pic io, rămâne {n1}. Gândiți. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: dacă pic io, rămâne {n1}. Gândiți. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} e vesel la cadavre. Nu-mi place.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} e vesel la cadavre. Nu-mi place. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} e vesel la cadavre. Nu-mi place. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} e vesel la cadavre. Nu-mi place. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} e vesel la cadavre. Nu-mi place. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n1} e vesel la cadavre. Nu-mi place. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n2} e momeală, {n1} e treaba serioasă.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n2} e momeală, {n1} e treaba serioasă. Azi.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n2} e momeală, {n1} e treaba serioasă. Gata.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n2} e momeală, {n1} e treaba serioasă. Fără poezie.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n2} e momeală, {n1} e treaba serioasă. Scurt.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: {n2} e momeală, {n1} e treaba serioasă. Am zis.",
+      "need": [
+        "n1",
+        "n2"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: țineți {lider} ori luați-l pe {n1}, nu stați pe egal. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Azi.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Gata.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Fără poezie.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Scurt.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: apăr pe {aliat} și acuz pe {n1}. Asta e tot. Am zis.",
+      "need": [
+        "n1",
+        "aliat"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: trei corzi, zero informații, un nume: {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: trei corzi, zero informații, un nume: {n1}. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: trei corzi, zero informații, un nume: {n1}. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: trei corzi, zero informații, un nume: {n1}. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: trei corzi, zero informații, un nume: {n1}. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: trei corzi, zero informații, un nume: {n1}. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: acompaniez orice, mai puțin minciuna lu' {n1}.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: acompaniez orice, mai puțin minciuna lu' {n1}. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: acompaniez orice, mai puțin minciuna lu' {n1}. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: acompaniez orice, mai puțin minciuna lu' {n1}. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: acompaniez orice, mai puțin minciuna lu' {n1}. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: acompaniez orice, mai puțin minciuna lu' {n1}. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: stomacu' zice {n1} e greu de digerat.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: stomacu' zice {n1} e greu de digerat. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: stomacu' zice {n1} e greu de digerat. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: stomacu' zice {n1} e greu de digerat. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: stomacu' zice {n1} e greu de digerat. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "Io, chitaristu', zic clar: stomacu' zice {n1} e greu de digerat. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: {n1} e strâmb și sala e oarbă.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: {n1} e strâmb și sala e oarbă. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: {n1} e strâmb și sala e oarbă. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: {n1} e strâmb și sala e oarbă. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: {n1} e strâmb și sala e oarbă. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: {n1} e strâmb și sala e oarbă. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: nu-l înghit pe {n1} nici cu zahăr.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: nu-l înghit pe {n1} nici cu zahăr. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: nu-l înghit pe {n1} nici cu zahăr. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: nu-l înghit pe {n1} nici cu zahăr. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: nu-l înghit pe {n1} nici cu zahăr. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: nu-l înghit pe {n1} nici cu zahăr. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: {n1} tace ca o casetă goală.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: {n1} tace ca o casetă goală. Azi.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: {n1} tace ca o casetă goală. Gata.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: {n1} tace ca o casetă goală. Fără poezie.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: {n1} tace ca o casetă goală. Scurt.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: {n1} tace ca o casetă goală. Am zis.",
+      "need": [
+        "n1"
+      ]
+    },
+    {
+      "t": "chitaristu' raportează: dacă tăceți, câștigă {n1}.",
       "need": [
         "n1"
       ]
@@ -238,6 +979,18 @@
     },
     {
       "t": "Dacă mă scoateți, pierdeți un vot cinstit. Felicitări, {acuzator}.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "{acuzator} dă în chitarist. Ăla fără putere e țapul. Classic de turmă.",
+      "need": [
+        "acuzator"
+      ]
+    },
+    {
+      "t": "Dorm ca un bou. N-am cum omorî. {acuzator} minte ca un solo.",
       "need": [
         "acuzator"
       ]

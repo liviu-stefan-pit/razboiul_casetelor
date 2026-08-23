@@ -46,6 +46,7 @@ describe('socket payload (jucător viu)', () => {
       ...require('../config/game_config.json'),
       nightDurationSec: 8,
       dayDurationSec: 8,
+      defenseDurationSec: 0.3,
       botVoteWindowSec: 2,
     };
     const app = express();
